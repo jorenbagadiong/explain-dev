@@ -1,5 +1,7 @@
 # ED-022 verification
 
+The tables below retain the original implementation run. The later authorized implementation commit is `7353dd2`. See [final-audit.md](final-audit.md) for the 2026-11-12 rerun, verified corrections, revised test counts and exact follow-up commit scope. New generated evidence is kept outside the repository.
+
 ## Baseline and final commands
 
 Baseline at clean `main` / `aefb368`: `yarn lint`, `yarn typecheck`, `yarn test` (2,119 tests in 40 files) and `yarn build` passed. Final: all four commands pass; **2,151 tests in 43 files**, lint zero warnings, complete static production build including the four added challenge routes. `next-env.d.ts` was restored byte-for-byte before final typecheck. `git diff --check` passes. Logs are the corresponding `baseline-*.log` and `{lint,typecheck,tests,build}.log` files here. Yarn cache/global-folder notices are environmental, not lint warnings. No dependency installation occurred.

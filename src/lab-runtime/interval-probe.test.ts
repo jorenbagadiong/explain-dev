@@ -16,6 +16,22 @@ describe('sandbox interval lifecycle instrumentation', () => {
     probe.advance(3000); expect(tick).toHaveBeenCalledTimes(4); target.clearInterval(id); expect(probe.snapshot().active).toBe(0);
     probe.advance(10000); expect(tick).toHaveBeenCalledTimes(4); probe.dispose();
   });
+  it('invokes ordinary callbacks with the sandbox Window as receiver', () => {
+    const { target, probe } = setup(); const callback = vi.fn(function (this: Window, value: string) { return [this, value]; });
+    target.setInterval(callback, 1000, 'tick'); probe.advance(1000);
+    expect(callback.mock.contexts).toEqual([target]); expect(callback).toHaveReturnedWith([target, 'tick']); probe.dispose();
+  });
+  it.each(['clearInterval', 'clearTimeout'] as const)('%s applies browser timer-handle conversion', method => {
+    const { target, probe, nativeTimeout } = setup(); const callback = vi.fn(); const id = target.setInterval(callback, 1000);
+    Reflect.apply(target[method], target, [String(id)]);
+    expect(probe.snapshot().active).toBe(0); expect(nativeTimeout).toHaveBeenCalledWith(id);
+    probe.advance(2000); expect(callback).not.toHaveBeenCalled(); probe.dispose();
+  });
+  it('exposes the next deadline so React can flush between interval tasks', () => {
+    const { target, probe } = setup(); target.setInterval(() => {}, 1000); const other = target.setInterval(() => {}, 1500);
+    expect(probe.nextDelay()).toBe(1000); probe.advance(1000); expect(probe.nextDelay()).toBe(500);
+    target.clearInterval(other); expect(probe.nextDelay()).toBe(1000); probe.dispose(); expect(probe.nextDelay()).toBeNull();
+  });
   it('distinguishes absent DOM updates from an actually cleared interval', () => {
     const { target, probe } = setup(); let mounted = true, updates = 0;
     target.setInterval(() => { if (mounted) updates++; }, 1000); probe.advance(1000); mounted = false; probe.advance(3000);

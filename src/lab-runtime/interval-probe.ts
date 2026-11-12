@@ -13,10 +13,19 @@ export function installIntervalProbe(target: Window) {
     // Reserve a real positive handle in the shared native timer pool. Its inert callback
     // is far beyond the grading deadline; holding it prevents native ID collisions.
     const period = Math.max(1, Math.trunc(Number(delay)) || 1), id = nativeSetTimeout(() => {}, 2_147_483_647);
-    intervals.set(id, { callback: () => handler(...args), delay: period, next: clock + period }); return id;
+    intervals.set(id, { callback: () => Reflect.apply(handler, target, args), delay: period, next: clock + period }); return id;
   };
-  const clearInterval = (id?: number) => { if (id !== undefined && intervals.delete(id)) { nativeClearTimeout(id); return; } nativeClearInterval(id); };
-  const clearTimeout = (id?: number) => { if (id !== undefined && intervals.delete(id)) { nativeClearTimeout(id); return; } nativeClearTimeout(id); };
+  const clearInterval = (id?: number) => {
+    // Match Web IDL's signed-long conversion, including numeric-string handles.
+    const handle = (id ?? 0) | 0;
+    if (intervals.delete(handle)) { nativeClearTimeout(handle); return; }
+    nativeClearInterval(handle);
+  };
+  const clearTimeout = (id?: number) => {
+    const handle = (id ?? 0) | 0;
+    if (intervals.delete(handle)) { nativeClearTimeout(handle); return; }
+    nativeClearTimeout(handle);
+  };
   Object.defineProperties(target, {
     setInterval: { configurable: true, writable: true, value: register },
     clearInterval: { configurable: true, writable: true, value: clearInterval },
@@ -24,6 +33,7 @@ export function installIntervalProbe(target: Window) {
   });
   return {
     snapshot: () => ({ active: intervals.size, delays: [...intervals.values()].map(timer => timer.delay), fired }),
+    nextDelay: () => intervals.size ? Math.max(0, Math.min(...[...intervals.values()].map(timer => timer.next)) - clock) : null,
     advance(ms: number) {
       if (!Number.isFinite(ms) || ms < 0) throw new Error('Invalid virtual duration.');
       const end = clock + ms; let calls = 0;

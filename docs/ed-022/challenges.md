@@ -8,7 +8,7 @@ All five routes share one real TSX editor, preview and behavioral Run Tests flow
 | Controlled Input | `react-controlled-input` / `controlled-input` | Controlled inputs · Beginner | `controlled-inputs` | `controlled-input-behavior-v1` |
 | List Filtering | `react-list-filtering` / `list-filtering` | Derived state and lists · Beginner | `rendering-lists` | `list-filtering-behavior-v1` |
 | Conditional Rendering | `react-conditional-rendering` / `conditional-rendering` | Conditional mounting · Beginner | `conditional-rendering` | `conditional-rendering-behavior-v1` |
-| useEffect Cleanup | `react-effect-cleanup` / `effect-cleanup` | Effect lifecycle and cleanup · Intermediate | `use-effect` | `effect-cleanup-behavior-v1` |
+| useEffect Cleanup | `react-effect-cleanup` / `effect-cleanup` | Effect lifecycle and cleanup · Intermediate | `use-effect` | `effect-cleanup-behavior-v2` |
 
 Routes begin `/practice/react/`. Starter revisions are `<slug>-starter-v1`, except the preserved `counter-starter-v1`.
 
@@ -31,3 +31,7 @@ The existing `explain-dev:v1:challenge-progress:<id>` storage service is reused 
 Progress is Not Started, In Progress or historically Completed for the current revision, with current-draft Last verified separately labelled. Reset selects the latest starter as one undoable transaction and keeps history. Confirmed Clear removes code/history/assistance and resets undo, retaining only a data-free revision marker. Clear for one challenge cannot alter another key. First-owner Web Locks and explicit conflict resolution remain ED-021 policy; no device sync or backend.
 
 The Practice index lists title, concept, difficulty, link and read-only progress without creating editor leases, writing drafts or mounting editors. Hints reveal a persisted prefix, one at a time. References require a warning then reveal, never overwrite the editor, and can be explicitly copied. Viewing/copying cannot complete a challenge.
+
+## Final-audit revision update (2026-11-12)
+
+Cleanup grading advances from v1 to v2 after verified corrections for the native callback Window receiver, signed-long cancellation handles, and React flushing between interval deadlines. An old completion remains historical; its draft, hints and solution-view flag are retained, while current verification/best score are invalidated. The new read-only browser migration regression checks this transition and confirms another challenge key is unchanged. See [final-audit.md](final-audit.md).

@@ -6,7 +6,7 @@ export const effectCleanupChallenge = {
   "technologyId": "react",
   "lessonId": "use-effect",
   "revision": "v1",
-  "gradingRevision": "effect-cleanup-behavior-v1",
+  "gradingRevision": "effect-cleanup-behavior-v2",
   "starterRevision": "effect-cleanup-starter-v1",
   "title": "useEffect Cleanup",
   "description": "Create an interval that ticks while mounted and is released when its component unmounts.",

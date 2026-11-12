@@ -69,7 +69,17 @@ async function cleanupTest(container: HTMLElement, id: string, probe: ReturnType
     assert(displays.length === 1 && Number(parse(displays[0])![1]) === expected, `Expected one readable Ticks: ${expected} display.`);
   };
   const active = () => { const observation = probe.snapshot(); assert(observation.active === 1 && observation.delays[0] === 1000, `Expected one live 1,000 ms interval; observed ${observation.active} with delays [${observation.delays.join(', ')}].`); };
-  const advance = async (ms: number) => { await act(async () => probe.advance(ms)); };
+  const advance = async (ms: number) => {
+    // A native interval gets a separate task/update flush for each deadline.
+    // Permit effects to clean up and resubscribe between ticks instead of batching them together.
+    let remaining = ms, steps = 0;
+    do {
+      if (++steps > 100) throw new BehaviorFailure('Too many interval deadlines in a test.');
+      const slice = Math.min(remaining, probe.nextDelay() ?? remaining);
+      await act(async () => probe.advance(slice));
+      remaining -= slice;
+    } while (remaining > 0);
+  };
   const idle = async () => { const before = probe.snapshot(); assert(before.active === 0, `Unmount left ${before.active} live interval(s). Cancel the interval in cleanup.`); await advance(5000); assert(probe.snapshot().fired === before.fired, 'An interval callback ran after unmount.'); };
   ticks(0); active();
   if (id === 'effect-setup') return;

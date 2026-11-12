@@ -64,3 +64,9 @@ add('react-use-state-counter','class counter alternative',require('../../ed-020/
 add('react-list-filtering','class filter alternative',`import {Component} from "react";const fruits=["Apple","Apricot","Banana","Blueberry","Cherry","Grape","Pineapple"];export default class App extends Component{state={query:""};render(){const found=fruits.filter(fruit=>fruit.toUpperCase().indexOf(this.state.query.toUpperCase())>=0);return <main><input aria-label="Search fruits" value={this.state.query} onChange={event=>this.setState({query:event.target.value})}/><ol aria-label="Fruits">{found.map(fruit=><li key={fruit}>{fruit}</li>)}</ol>{found.length===0?<output aria-label="Results">No fruits found.</output>:null}</main>}}`,'pass');
 
 add('react-effect-cleanup','positive browser handle alternative',cleanup.replace('return ()=>clearInterval(id)','return ()=>{if(id>0)clearInterval(id)}'),'pass');
+
+// Native-timer compatibility regressions found in the ED-022 final audit.
+add('react-effect-cleanup','window callback receiver alternative',cleanup.replace('()=>setTicks(previous=>previous+1)', 'function(){if(this!==window)throw new Error("Wrong interval receiver");setTicks(previous=>previous+1)}'),'pass');
+add('react-effect-cleanup','numeric-string cancellation alternative',cleanup.replace('clearInterval(id)', 'clearInterval(String(id))'),'pass');
+
+add('react-effect-cleanup','effect resubscribes after state change',cleanup.replace('setTicks(previous=>previous+1)','setTicks(ticks+1)').replace('},[])','},[ticks])'),'pass');

@@ -2,7 +2,7 @@
 
 ## Git and scope
 
-Started on clean `main` at `aefb368`. ED-021 `ed2cfbf`, ED-020 `5d3ab5b`, ED-015 `d38b295` and ED-019 `d728f77` were verified. `next-env.d.ts` was already committed in its development form; its initial bytes were snapshotted and restored after production build generation. No unrelated dirty work or conflicts existed. Nothing is committed, pushed, merged or deployed for ED-022. No reset, stash or clean was used.
+Started on clean `main` at `aefb368`. ED-021 `ed2cfbf`, ED-020 `5d3ab5b`, ED-015 `d38b295` and ED-019 `d728f77` were verified. `next-env.d.ts` was already committed in its development form; its initial bytes were snapshotted and restored after production build generation. No unrelated dirty work or conflicts existed. The implementation was subsequently committed as `7353dd2` at the user’s request. This document’s original verification describes that implementation snapshot; the 2026-11-12 final audit and its source-only follow-up are recorded in [final-audit.md](final-audit.md). No push, merge or deployment was performed. No reset, stash or clean was used.
 
 `files.txt` is the exact modified/new source inventory; `evidence-files.txt` lists new documentation, runners, reports, logs and screenshots. `preservation.json` compares all 344 baseline source hashes: 15 deliberate modifications, 329 unchanged and 21 new source files. Outside source, only the new ED-022 documentation/evidence directory is added. Package/lockfile, ED-015 articles/visuals, lesson content/registries, existing preferences, ED-021 storage service/schema, compiler, security headers, host policies and prior milestone docs/runners are unchanged.
 
