@@ -6,6 +6,7 @@ import { ChallengeProgressStatus } from "@/components/lab/challenge-progress-sta
 import { challengeProgressDefinition } from "@/lib/lab/progress-definition";
 import { PrototypeNotice } from "@/components/lab/prototype-notice";
 import { getLabChallengeContext, labChallenges, type LabChallengeContext } from "@/lib/lab/challenges";
+import { getPracticeLessons } from "@/lib/learning/lesson-practice";
 
 export const metadata: Metadata = {
   title: "Practice | Explain Dev",
@@ -44,7 +45,9 @@ export default function PracticePage() {
               <ChallengeProgressStatus definition={{ ...challengeProgressDefinition(challenge), starterCode: "" }} />
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{challenge.description}</p>
               <p className="mt-3 text-sm">
-                <Link href={lesson.href} className="inline-flex min-h-11 items-center gap-1.5 text-primary underline-offset-4 hover:underline"><BookOpen aria-hidden="true" className="size-4" />Lesson: {lesson.title}</Link>
+                {getPracticeLessons(challenge.id, labChallenges).map((associatedLesson) => (
+                  <Link key={associatedLesson.id} href={associatedLesson.href} prefetch={false} className="mr-4 inline-flex min-h-11 items-center gap-1.5 rounded-md text-primary underline-offset-4 hover:underline"><BookOpen aria-hidden="true" className="size-4 shrink-0" />{associatedLesson.id === lesson.id ? "Lesson:" : "Also covered in:"} {associatedLesson.title}</Link>
+                ))}
               </p>
             </li>
           ))}

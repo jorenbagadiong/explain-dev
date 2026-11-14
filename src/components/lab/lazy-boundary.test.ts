@@ -49,6 +49,15 @@ function pages(dir: string): string[] {
 const ordinaryEntries = [path.join(src, "app/layout.tsx"), path.join(src, "app/page.tsx"), path.join(src, "app/practice/page.tsx"), ...pages(path.join(src, "app/frontend"))];
 
 describe("Coding Lab lazy-loading boundary", () => {
+  it.each(["components/lab/lesson-challenge-progress.tsx", "components/lab/challenge-progress-status.tsx"])("%s keeps progress decoding independent of grading and starter registries", (entry) => {
+    const { files, packages } = reachable(path.join(src, entry));
+    expect(packages.filter((name) => SANDBOX_PACKAGES.test(name))).toEqual([]);
+    expect(files.filter((file) => LAB_MODULES.some((module) => file.startsWith(module)))).toEqual([]);
+    expect(files).not.toContain("lib/lab/grading.ts");
+    expect(files).not.toContain("lib/lab/challenges.ts");
+    expect(files.some((file) => file.startsWith("content/labs/"))).toBe(false);
+    expect(files).toContain("lib/lab/progress-read.ts");
+  });
   it("covers the layout, home, Practice index and every frontend page", () => {
     expect(ordinaryEntries.length).toBeGreaterThanOrEqual(123);
   });

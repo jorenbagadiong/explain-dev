@@ -6,6 +6,7 @@ import { BackToTop } from "@/components/navigation/back-to-top";
 import { ArticleModes } from "@/components/learning/article-modes";
 import { InterviewPanel, QuickReviewPanel } from "@/components/learning/article-panels";
 import { CodeBlock } from "@/components/learning/code-block";
+import { LessonPractice } from "@/components/learning/lesson-practice";
 import { categories } from "@/components/navigation/categories";
 import type { ArticleSection as SectionContent, ArticleSource, ArticleQuickReview, CodeExample, ComparisonColumn, InterviewQuestion } from "@/content/react/article-types";
 import { frontendTechnologies } from "@/lib/learning/frontend-technologies";
@@ -57,6 +58,7 @@ export function ArticleLayout({ topic, heading, eyebrow, sections, sources, quic
                 </ol>
               </nav>
               {children}
+              <LessonPractice lessonId={topic.id} />
             </>
           }
           review={<QuickReviewPanel review={quickReview} />}

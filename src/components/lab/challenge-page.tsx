@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { BookOpen, ChevronRight, ListChecks } from "lucide-react";
 
 import type { LabChallengeContext } from "@/lib/lab/challenges";
-import { PRACTICE_HREF } from "@/lib/lab/challenges";
+import { labChallenges, PRACTICE_HREF } from "@/lib/lab/challenges";
+import { getPracticeLessons } from "@/lib/learning/lesson-practice";
 import { PracticeWorkspaceLoader } from "./practice-workspace-loader";
 import { PrototypeNotice } from "./prototype-notice";
+import { ReturnToLesson } from "./return-to-lesson";
 
 import { challengeProgressDefinition } from "@/lib/lab/progress-definition";
 
@@ -14,6 +17,7 @@ const DIFFICULTY_LABEL = { beginner: "Beginner", intermediate: "Intermediate", a
 export function ChallengePage({ context }: { context: LabChallengeContext }) {
   const { challenge, lesson, technology, group } = context;
   const progressDefinition = challengeProgressDefinition(challenge);
+  const returnLessons = getPracticeLessons(challenge.id, labChallenges).map(({ id, title, href }) => ({ id, title, href }));
   const headingId = "challenge-heading";
 
   return (
@@ -36,6 +40,7 @@ export function ChallengePage({ context }: { context: LabChallengeContext }) {
             <div className="flex items-center gap-2"><dt className="text-muted-foreground">Difficulty</dt><dd className="font-medium">{DIFFICULTY_LABEL[challenge.difficulty]}</dd></div>
             <div className="flex items-center gap-2"><dt className="text-muted-foreground">Lesson</dt><dd><Link href={lesson.href} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline" data-lab-lesson-link=""><BookOpen aria-hidden="true" className="size-4" />{lesson.title}</Link></dd></div>
           </dl>
+          <Suspense fallback={null}><ReturnToLesson lessons={returnLessons} /></Suspense>
         </header>
 
         <section aria-label="Learning objectives" className="mt-8 text-sm leading-7 text-muted-foreground"><h2 className="font-medium text-foreground">What you’ll practice</h2><ul className="mt-2 list-disc pl-5">{challenge.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
