@@ -8,6 +8,8 @@ ED-015 adds a CSS-first cinematic exploration layer: a layered homepage workspac
 
 The approved ED-001/ED-002 foundation, responsive shell, typography, and themes are preserved. ED-003 provides the browser preferences repository and storage tests; there is still no bookmark, reading progress, or settings UI.
 
+ED-023 hardens the five-challenge Coding Lab with protocol v5 compatibility verification before source transfer, production configuration gating, and editor/save-announcement accessibility fixes. See the [local verification and release limitations](docs/ed-023/verification.md) and [release checklist](docs/ed-023/release-checklist.md). WebKit is blocked by missing system libraries; real Safari, devices, assistive technology and deployed-host validation remain outstanding. This is not production release approval.
+
 ## Prerequisites
 
 - A supported Node.js LTS release. This project was verified with Node **22.20.0**; `.nvmrc` selects the Node 22 LTS line. Use the latest available patch of Node 22. Node 24 and 26 LTS also satisfy the declared engine range.
@@ -30,6 +32,8 @@ yarn dev
 ```
 
 Open http://localhost:3000.
+
+`yarn dev` explicitly enables the loopback-only Coding Lab fallback. For an isolated local preview, use `yarn dev:isolated`. To test a local production build with fallback, run `NEXT_PUBLIC_LAB_PREVIEW_MODE=local yarn build`, then `yarn start`. An ordinary `yarn build` blocks code execution unless exact, separate-site HTTPS `NEXT_PUBLIC_LAB_APP_ORIGIN` and `NEXT_PUBLIC_LAB_PREVIEW_ORIGIN` are configured. Reading, editing and local progress remain available when execution is blocked. See [configuration and architecture](docs/ed-023/architecture.md); never enable the local profile for a public release.
 
 | Route | Current behavior |
 | --- | --- |

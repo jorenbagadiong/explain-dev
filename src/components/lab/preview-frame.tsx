@@ -3,9 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { GRADING_TIMEOUT_MS, type ChallengeId, type GradingResult } from "@/lib/lab/grading";
-import { LAB_PREVIEW_TARGET } from "@/lib/lab/preview-target";
+import { LAB_PREVIEW_TARGET, previewTargetAllowed } from "@/lib/lab/preview-target";
 import {
   isHelloMessage,
+  isReadyMessage,
+  LAB_BUILD_ID,
   isIncompatibleHello,
   isPreviewMessage,
   LAB_CHANNEL,
@@ -33,7 +35,7 @@ export type PreviewFrameEvent =
   | { type: "compile-error"; kind: CompileErrorKind; diagnostic: LabDiagnostic }
   | { type: "runtime-error"; kind: RuntimeErrorKind; diagnostic: LabDiagnostic }
   | { type: "stopped"; reason: "loop-guard" | "timeout" | "unresponsive" | "navigated" | "protocol-violation"; diagnostic?: LabDiagnostic }
-  | { type: "failed"; reason: "unavailable" | "incompatible" };
+  | { type: "failed"; reason: "unavailable" | "incompatible" | "configuration" };
 
 /** Per-frame capability. crypto.randomUUID needs a secure context, so fall back to getRandomValues. */
 export function createSession(): string {
@@ -84,13 +86,16 @@ export function PreviewFrame({ runId, file, theme, title, gradingChallengeId, ow
     current.port.postMessage(message);
   }, [theme, runId]);
 
+  const targetAllowed = typeof window !== "undefined" && previewTargetAllowed(LAB_PREVIEW_TARGET, window.location.origin);
+
   // Layout effect: listeners exist before the frame can load or post anything.
   useLayoutEffect(() => {
     const frame = frameRef.current;
+    if (!targetAllowed) { onEventRef.current({ type: "failed", reason: "configuration" }); return; }
     if (!frame) return;
     const session = createSession();
     const mountedAt = performance.now();
-    let phase: "loading" | "connected" | "settled" | "closed" = "loading";
+    let phase: "loading" | "verifying" | "connected" | "settled" | "closed" = "loading";
     let loads = 0;
     let rejected = 0;
     let lastBeat = mountedAt;
@@ -152,6 +157,17 @@ export function PreviewFrame({ runId, file, theme, title, gradingChallengeId, ow
     const onPortMessage = (event: MessageEvent) => {
       const data: unknown = event.data;
       if (phase === "closed") return;
+      if (phase === "verifying") {
+        if (!isReadyMessage(data) || data.session !== session || data.runId !== runId || data.buildId !== LAB_BUILD_ID) { markRejected(); return; }
+        phase = "connected"; window.clearTimeout(helloTimer);
+        connection.current = { port: port!, session };
+        const init: InitMessage = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "init", buildId: LAB_BUILD_ID, session, runId, theme: themeRef.current, file: { name: file.name, code: file.code }, ...(gradingChallengeId ? { gradingChallengeId } : {}) };
+        port!.postMessage(init);
+        lastBeat = performance.now();
+        renderTimer = window.setTimeout(() => { if (phase === "connected") terminate({ type: "stopped", reason: "timeout" }); }, gradingChallengeId ? GRADING_TIMEOUT_MS : RENDER_TIMEOUT_MS);
+        emit({ type: "connected", readyMs: performance.now() - mountedAt });
+        return;
+      }
       if (!isPreviewMessage(data) || data.session !== session || data.runId !== runId) {
         markRejected();
         return;
@@ -202,20 +218,11 @@ export function PreviewFrame({ runId, file, theme, title, gradingChallengeId, ow
         markRejected();
         return;
       }
-      phase = "connected";
-      window.clearTimeout(helloTimer);
+      phase = "verifying";
       const channel = new MessageChannel();
-      port = channel.port1;
-      port.onmessage = onPortMessage;
-      connection.current = { port, session };
-      const init: InitMessage = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "init", session, runId, theme: themeRef.current, file: { name: file.name, code: file.code }, ...(gradingChallengeId ? { gradingChallengeId } : {}) };
-      // An opaque-origin document can only be addressed with "*". The private port is transferred to this frame only.
-      frame.contentWindow?.postMessage(init, "*", [channel.port2]);
-      lastBeat = performance.now();
-      renderTimer = window.setTimeout(() => {
-        if (phase === "connected") terminate({ type: "stopped", reason: "timeout" });
-      }, gradingChallengeId ? GRADING_TIMEOUT_MS : RENDER_TIMEOUT_MS);
-      emit({ type: "connected", readyMs: performance.now() - mountedAt });
+      port = channel.port1; port.onmessage = onPortMessage;
+      // No learner text is transferred until this nonce-bound port proves compatibility.
+      frame.contentWindow?.postMessage({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "probe", buildId: LAB_BUILD_ID, session, runId }, "*", [channel.port2]);
     };
 
     const onLoad = () => {
@@ -239,7 +246,7 @@ export function PreviewFrame({ runId, file, theme, title, gradingChallengeId, ow
     };
 
     const helloTimer = window.setTimeout(() => {
-      if (phase === "loading") terminate({ type: "failed", reason: "unavailable" });
+      if (phase === "loading" || phase === "verifying") terminate({ type: "failed", reason: "unavailable" });
     }, HELLO_TIMEOUT_MS);
     // Hidden tabs throttle timers in both documents, so only judge responsiveness while visible.
     const watchdog = window.setInterval(() => {
@@ -257,14 +264,14 @@ export function PreviewFrame({ runId, file, theme, title, gradingChallengeId, ow
     document.addEventListener("securitypolicyviolation", onPolicyViolation);
     frame.addEventListener("load", onLoad);
     return close;
-  }, [runId, file, gradingChallengeId]);
+  }, [runId, file, gradingChallengeId, targetAllowed]);
 
   return (
-    <div ref={wrapperRef} data-preview-frame="" data-grading-frame={gradingChallengeId ? "" : undefined} data-preview-mode={LAB_PREVIEW_TARGET.mode} data-run-id={runId} className="h-full">
-      {active ? (
+    <div ref={wrapperRef} data-preview-frame="" data-grading-frame={gradingChallengeId ? "" : undefined} data-preview-mode={LAB_PREVIEW_TARGET.mode} data-build-id={LAB_BUILD_ID} data-run-id={runId} className="h-full">
+      {active && targetAllowed ? (
         <iframe
           ref={frameRef}
-          src={LAB_PREVIEW_TARGET.url}
+          src={LAB_PREVIEW_TARGET.url ?? undefined}
           sandbox={LAB_PREVIEW_SANDBOX}
           referrerPolicy="no-referrer"
           title={title}

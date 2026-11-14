@@ -6,6 +6,7 @@ import {
   isInitMessage,
   isParentPortMessage,
   isPreviewMessage,
+  LAB_BUILD_ID,
   LAB_CHANNEL,
   LAB_PREVIEW_SANDBOX,
   LAB_PROTOCOL_VERSION,
@@ -17,7 +18,7 @@ import {
 
 const session = "0b6f4a2e-3c1d-4e5f-8a9b-0c1d2e3f4a5b";
 const envelope = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, session, runId: 3 };
-const init = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "init", session, runId: 3, theme: "dark", file: { name: "App.tsx", code: "export default 1;" } };
+const init = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "init", buildId: LAB_BUILD_ID, session, runId: 3, theme: "dark", file: { name: "App.tsx", code: "export default 1;" } };
 
 describe("Coding Lab message protocol", () => {
   it("never grants the preview same-origin access", () => {
@@ -26,17 +27,17 @@ describe("Coding Lab message protocol", () => {
   });
 
   it("accepts only the exact hello shape", () => {
-    expect(isHelloMessage({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello" })).toBe(true);
+    expect(isHelloMessage({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello", buildId: LAB_BUILD_ID })).toBe(true);
     for (const forged of [
-      { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello", extra: 1 },
-      { channel: "other", version: LAB_PROTOCOL_VERSION, type: "hello" },
-      { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION + 1, type: "hello" },
-      { channel: LAB_CHANNEL, version: String(LAB_PROTOCOL_VERSION), type: "hello" },
+      { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello", buildId: LAB_BUILD_ID, extra: 1 },
+      { channel: "other", version: LAB_PROTOCOL_VERSION, type: "hello", buildId: LAB_BUILD_ID },
+      { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION + 1, type: "hello", buildId: LAB_BUILD_ID },
+      { channel: LAB_CHANNEL, version: String(LAB_PROTOCOL_VERSION), type: "hello", buildId: LAB_BUILD_ID },
       [LAB_CHANNEL, 1, "hello"],
       "hello",
       null,
       undefined,
-      Object.assign(Object.create({ polluted: true }), { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello" }),
+      Object.assign(Object.create({ polluted: true }), { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello", buildId: LAB_BUILD_ID }),
     ]) expect(isHelloMessage(forged)).toBe(false);
   });
 

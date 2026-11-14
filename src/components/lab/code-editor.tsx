@@ -94,6 +94,7 @@ export function CodeEditor({ value, onChange, onRun, label, describedBy, onReady
           }),
           EditorView.contentAttributes.of({
             "aria-label": label,
+            tabindex: "0",
             ...(describedBy ? { "aria-describedby": describedBy } : {}),
             autocapitalize: "off",
             autocorrect: "off",

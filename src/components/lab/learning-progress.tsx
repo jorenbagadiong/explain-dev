@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Copy, Lightbulb, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { challengeStatus, MAX_DRAFT_LENGTH } from "@/lib/lab/progress";
@@ -35,6 +35,13 @@ export function LearningProgress({ session, snapshot, hints, onReset, onClear, o
   const [solution, setSolution] = useState<ReferenceSolution | null>(null);
   const [solutionState, setSolutionState] = useState("");
   const [copyState, setCopyState] = useState("");
+  const [savedAnnouncement, setSavedAnnouncement] = useState({ revision: -1, message: "" });
+  useEffect(() => {
+    if (snapshot.saveState !== "saved") return;
+    const timer = setTimeout(() => setSavedAnnouncement({ revision: data.writeRevision, message: "Draft saved in this browser." }), 2000);
+    return () => clearTimeout(timer);
+  }, [snapshot.saveState, data.writeRevision]);
+
   const reveal = async () => {
     setSolutionState("Loading reference solution…");
     try {
@@ -56,8 +63,9 @@ export function LearningProgress({ session, snapshot, hints, onReset, onClear, o
         <div><dt className="text-muted-foreground">Challenge status</dt><dd className="mt-1 font-medium" data-progress-status="">{statusNames[challengeStatus(data)]}</dd></div>
         <div><dt className="text-muted-foreground">Current draft</dt><dd className="mt-1" data-draft-verification="">{data.verification ? `Last verified: ${data.verification.passedCount}/${data.totalTests} passed` : "Not verified. Run Tests to check this draft."}</dd></div>
         <div><dt className="text-muted-foreground">Best verified result for this revision</dt><dd className="mt-1" data-best-result="">{data.bestPassedCount}/{data.totalTests} passed</dd></div>
-        <div><dt className="text-muted-foreground">Local save</dt><dd className="mt-1"><span role="status" aria-atomic="true" data-save-status="">{snapshot.saveState === "saving" ? "Saving…" : snapshot.saveState === "saved" ? "Saved in this browser" : snapshot.saveState === "error" ? "Not saved — see the message below" : "No draft changes to save"}</span>{data.savedAt ? <time className="mt-1 block text-xs text-muted-foreground" dateTime={data.savedAt}>Last saved {new Date(data.savedAt).toLocaleTimeString()}</time> : null}</dd></div>
+        <div><dt className="text-muted-foreground">Local save</dt><dd className="mt-1"><span role="status" aria-live="off" aria-atomic="true" data-save-status="">{snapshot.saveState === "saving" ? "Saving…" : snapshot.saveState === "saved" ? "Saved in this browser" : snapshot.saveState === "error" ? "Not saved — see the message below" : "No draft changes to save"}</span>{data.savedAt ? <time className="mt-1 block text-xs text-muted-foreground" dateTime={data.savedAt}>Last saved {new Date(data.savedAt).toLocaleTimeString()}</time> : null}</dd></div>
       </dl>
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-save-announcement="">{snapshot.error ? errors[snapshot.error] : snapshot.saveState === "saved" && savedAnnouncement.revision === data.writeRevision ? savedAnnouncement.message : ""}</p>
       {data.completion ? <p className="mt-3 text-xs leading-6 text-muted-foreground" data-historical-completion="">{data.completion.revision === data.gradingRevision ? "Completed this challenge revision" : "Completed an earlier challenge revision"} on {new Date(data.completion.at).toLocaleString()}. Later edits keep this history; they do not verify the current draft.</p> : null}
       {snapshot.notice === "restored" ? <p className="mt-3 text-sm leading-6" data-draft-restored="">Saved draft restored as text. Select Run or Run Tests when ready; restoring does not update the preview.</p> : null}
       {snapshot.notice === "invalid" ? <p className="mt-3 text-sm leading-6">Saved progress was unreadable. Nothing was deleted and the editor is kept. A new edit or explicit retry can replace the invalid record.</p> : null}

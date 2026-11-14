@@ -15,6 +15,8 @@ import { compileLearnerModule, wrapModule } from "@/lib/lab/compiler";
 import { findModuleLine, summarizeComponentStack } from "@/lib/lab/diagnostics";
 import {
   isInitMessage,
+  isProbeMessage,
+  LAB_BUILD_ID,
   isParentPortMessage,
   LAB_CHANNEL,
   LAB_PROTOCOL_VERSION,
@@ -29,6 +31,7 @@ import { gradeChallenge } from "./challenge-grader";
 import { createExecutionGuard, ExecutionLimitError } from "./execution-guard";
 
 /** Exact parent origins compiled in by the dedicated-host build; null in the same-origin fallback build. */
+declare const __LAB_LOCAL_FALLBACK__: boolean;
 declare const __LAB_PARENT_ORIGINS__: readonly string[] | null;
 
 const HEARTBEAT_MS = 1_000;
@@ -248,19 +251,28 @@ function boot() {
     return;
   }
 
-  const parentOrigins = __LAB_PARENT_ORIGINS__ ?? [new URL(location.href).origin];
+  const ownOrigin = new URL(location.href).origin;
+  const local = ["localhost", "127.0.0.1"].includes(new URL(ownOrigin).hostname);
+  const parentOrigins = __LAB_PARENT_ORIGINS__ ?? (__LAB_LOCAL_FALLBACK__ && local ? [ownOrigin] : []);
+  if (!parentOrigins.length) { showNotice("Preview execution is not configured for this environment."); return; }
   let initialized = false;
   const onMessage = (event: MessageEvent) => {
     if (initialized || event.source !== window.parent || !parentOrigins.includes(event.origin)) return;
-    if (!isInitMessage(event.data) || event.ports.length !== 1) return;
+    if (!isProbeMessage(event.data) || event.data.buildId !== LAB_BUILD_ID || event.ports.length !== 1) return;
     initialized = true;
     window.removeEventListener("message", onMessage);
-    start(event.data, event.ports[0]);
+    const probe = event.data, port = event.ports[0];
+    let started = false;
+    port.onmessage = ({ data }: MessageEvent) => {
+      if (started || !isInitMessage(data) || data.session !== probe.session || data.runId !== probe.runId || data.buildId !== LAB_BUILD_ID) return;
+      started = true; start(data, port);
+    };
+    port.postMessage({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "ready", buildId: LAB_BUILD_ID, session: probe.session, runId: probe.runId });
   };
   window.addEventListener("message", onMessage);
-  const hello: HelloMessage = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello" };
-  // Only a parent whose origin is allowlisted receives the hello; other targets are dropped by the browser.
+  const hello: HelloMessage = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello", buildId: LAB_BUILD_ID };
   for (const origin of parentOrigins) window.parent.postMessage(hello, origin);
+
 }
 
 boot();

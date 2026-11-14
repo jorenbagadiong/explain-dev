@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import { labBuildIdentity } from "./scripts/lab-build.mjs";
 import { defineConfig } from "vite";
 
 // Builds the sandboxed Coding Lab preview runtime as one classic script: public/lab-runtime/runtime.js.
@@ -13,6 +14,8 @@ export default defineConfig({
     // null = same-origin fallback (parent origin is the preview's own origin). The dedicated host build
     // (scripts/build-preview-host.mjs) replaces this with its exact LAB_PARENT_ORIGINS allowlist.
     __LAB_PARENT_ORIGINS__: "null",
+    "process.env.NEXT_PUBLIC_LAB_BUILD_ID": JSON.stringify(labBuildIdentity()),
+    __LAB_LOCAL_FALLBACK__: JSON.stringify(process.env.NEXT_PUBLIC_LAB_PREVIEW_MODE === "local" && !process.env.VERCEL_ENV && !process.env.VERCEL),
   },
   build: {
     outDir: fileURLToPath(new URL("./public/lab-runtime", import.meta.url)),

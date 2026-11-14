@@ -15,7 +15,7 @@ import {
   renderDedicatedPreviewHtml,
 } from "../../../preview-host/policy.mjs";
 import { createPreviewHostServer } from "../../../preview-host/server.mjs";
-import { isIncompatibleHello, LAB_CHANNEL, LAB_PROTOCOL_VERSION } from "./protocol";
+import { isIncompatibleHello, LAB_CHANNEL, LAB_BUILD_ID, LAB_PROTOCOL_VERSION } from "./protocol";
 import { resolvePreviewTarget } from "./preview-target";
 
 const RUNTIME = "runtime.0123456789abcdef.js";
@@ -127,29 +127,30 @@ describe("local preview host server", () => {
 });
 
 describe("preview target selection", () => {
-  it("falls back to the same-origin preview when no host is configured", () => {
-    expect(resolvePreviewTarget(undefined)).toEqual({ mode: "same-origin", origin: null, url: "/lab-runtime/preview.html" });
-    expect(resolvePreviewTarget("  ")).toEqual({ mode: "same-origin", origin: null, url: "/lab-runtime/preview.html" });
+  it("allows an unconfigured fallback only with the explicit local profile", () => {
+    expect(resolvePreviewTarget(undefined, "local")).toEqual({ mode: "same-origin", origin: null, url: "/lab-runtime/preview.html" });
+    expect(resolvePreviewTarget("  ", "local").mode).toBe("blocked");
   });
 
   it("uses the dedicated host's preview document when configured", () => {
-    expect(resolvePreviewTarget("https://lab.example.dev")).toEqual({ mode: "dedicated", origin: "https://lab.example.dev", url: "https://lab.example.dev/preview.html" });
-    expect(() => resolvePreviewTarget("https://lab.example.dev/path")).toThrow();
+    expect(resolvePreviewTarget("https://lab.example.dev", "production", "https://explain-dev.example")).toEqual({ mode: "dedicated", origin: "https://lab.example.dev", appOrigin: "https://explain-dev.example", url: "https://lab.example.dev/preview.html" });
+    expect(resolvePreviewTarget("https://lab.example.dev/path", "production", "https://explain-dev.example").mode).toBe("blocked");
   });
 });
 
 describe("protocol version skew", () => {
   it("recognizes a hello from a different protocol version, but not the current one or junk", () => {
-    expect(isIncompatibleHello({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION - 1, type: "hello" })).toBe(true);
-    expect(isIncompatibleHello({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello" })).toBe(false);
-    expect(isIncompatibleHello({ channel: "other", version: 1, type: "hello" })).toBe(false);
-    expect(isIncompatibleHello({ channel: LAB_CHANNEL, version: "1", type: "hello" })).toBe(false);
+    expect(isIncompatibleHello({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION - 1, type: "hello", buildId: LAB_BUILD_ID })).toBe(true);
+    expect(isIncompatibleHello({ channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, type: "hello", buildId: LAB_BUILD_ID })).toBe(false);
+    expect(isIncompatibleHello({ channel: "other", version: 1, type: "hello", buildId: LAB_BUILD_ID })).toBe(false);
+    expect(isIncompatibleHello({ channel: LAB_CHANNEL, version: "1", type: "hello", buildId: LAB_BUILD_ID })).toBe(true);
   });
 });
 
 describe("dedicated-mode application headers", () => {
   it("restricts Practice framing to the configured preview host and keeps the fallback headers", async () => {
     vi.stubEnv("NEXT_PUBLIC_LAB_PREVIEW_ORIGIN", "https://lab.example.dev");
+    vi.stubEnv("NEXT_PUBLIC_LAB_APP_ORIGIN", "https://explain-dev.example");
     vi.resetModules();
     const { default: config } = await import("../../../next.config");
     const rules = await config.headers!();
@@ -158,10 +159,12 @@ describe("dedicated-mode application headers", () => {
     vi.unstubAllEnvs();
   });
 
-  it("fails the build for an invalid preview origin", async () => {
+  it("blocks execution for an invalid preview origin while retaining the build", async () => {
     vi.stubEnv("NEXT_PUBLIC_LAB_PREVIEW_ORIGIN", "https://lab.example.dev/preview.html");
     vi.resetModules();
-    await expect(import("../../../next.config")).rejects.toThrow(/NEXT_PUBLIC_LAB_PREVIEW_ORIGIN/);
+    const { default: config } = await import("../../../next.config");
+    expect((await config.headers!())[1].headers[0].value).toBe("frame-src 'none'");
+    expect(JSON.parse(config.env!.NEXT_PUBLIC_LAB_PREVIEW_CONFIGURATION as string).mode).toBe("blocked");
     vi.unstubAllEnvs();
   });
 });

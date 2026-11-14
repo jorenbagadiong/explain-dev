@@ -11,7 +11,7 @@ const wait = (child) => new Promise((resolve, reject) => child.on("exit", (code)
 
 await wait(run(["build:lab-runtime"]));
 await wait(run(["build:preview-host:dev"]));
-const children = [run(["preview-host"]), run(["next", "dev"], { NEXT_PUBLIC_LAB_PREVIEW_ORIGIN: DEV_PREVIEW_ORIGIN })];
+const children = [run(["preview-host"]), run(["next", "dev"], { NEXT_PUBLIC_LAB_PREVIEW_MODE: "local", NEXT_PUBLIC_LAB_PREVIEW_ORIGIN: DEV_PREVIEW_ORIGIN })];
 const stop = () => { for (const child of children) child.kill("SIGTERM"); };
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);

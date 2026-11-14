@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COUNTER_CHALLENGE_ID, COUNTER_TESTS, isGradingResult, MAX_GRADING_FEEDBACK } from "./grading";
-import { isInitMessage, isPreviewMessage, LAB_CHANNEL, LAB_PROTOCOL_VERSION } from "./protocol";
+import { isInitMessage, isPreviewMessage, LAB_CHANNEL, LAB_BUILD_ID, LAB_PROTOCOL_VERSION } from "./protocol";
 const envelope = { channel: LAB_CHANNEL, version: LAB_PROTOCOL_VERSION, session: "00000000-0000-4000-8000-000000000001", runId: 2 };
 const valid = () => ({ challengeId: COUNTER_CHALLENGE_ID, runId: 2, results: COUNTER_TESTS.map((test) => ({ id: String(test.id), status: "passed", feedback: "Matched.", durationMs: 2 })), completed: true, durationMs: 20 });
 describe("untrusted grading result validation", () => {
@@ -46,7 +46,7 @@ describe("untrusted grading result validation", () => {
     expect(isPreviewMessage({ ...message, session: "spoofed" })).toBe(false);
   });
   it("permits only the supported challenge in grading init", () => {
-    const init = { ...envelope, type: "init", theme: "dark", file: { name: "App.tsx", code: "" } };
+    const init = { ...envelope, type: "init", buildId: LAB_BUILD_ID, theme: "dark", file: { name: "App.tsx", code: "" } };
     expect(isInitMessage(init)).toBe(true);
     expect(isInitMessage({ ...init, gradingChallengeId: COUNTER_CHALLENGE_ID })).toBe(true);
     expect(isInitMessage({ ...init, gradingChallengeId: "unknown" })).toBe(false);

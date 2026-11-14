@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { CircleCheck, FileCode2, LoaderCircle, ListChecks, Play, RotateCcw, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { LAB_PREVIEW_TARGET, previewTargetAllowed } from "@/lib/lab/preview-target";
 import { getGradingTests, type ChallengeId } from "@/lib/lab/grading";
 import { LearningProgress } from "./learning-progress";
 import { useChallengeProgress } from "./use-challenge-progress";
@@ -23,7 +24,7 @@ export type PreviewStatus =
   | { kind: "compile-error"; errorKind: CompileErrorKind; diagnostic: LabDiagnostic }
   | { kind: "runtime-error" }
   | { kind: "stopped"; reason: "loop-guard" | "timeout" | "unresponsive" | "navigated" | "protocol-violation"; diagnostic?: LabDiagnostic }
-  | { kind: "failed"; reason: "unavailable" | "incompatible" };
+  | { kind: "failed"; reason: "unavailable" | "incompatible" | "configuration" };
 
 interface RuntimeProblem {
   id: number;
@@ -52,7 +53,8 @@ const STOPPED_MESSAGE: Record<Extract<PreviewStatus, { kind: "stopped" }>["reaso
 
 const FAILED_MESSAGE: Record<Extract<PreviewStatus, { kind: "failed" }>["reason"], string> = {
   unavailable: "The preview couldn't start. Check your connection, then run again.",
-  incompatible: "The preview service is a different version from this page. Reload the page; if this persists, the Coding Lab is being updated.",
+  incompatible: "The preview service is a different version from this page. Reload the page or run again after the Coding Lab update finishes.",
+  configuration: "Code execution is unavailable because an isolated preview service is not configured safely. Your local editor, drafts, progress and lessons remain available.",
 };
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
@@ -75,7 +77,7 @@ export function statusLabel(status: PreviewStatus, dirty: boolean): string {
     case "compile-error": return status.diagnostic.line ? `Compile error on line ${status.diagnostic.line}.` : "Compile error.";
     case "runtime-error": return "Runtime error. See Problems.";
     case "stopped": return status.reason === "loop-guard" ? "Stopped: possible infinite loop." : status.reason === "navigated" ? "Stopped: navigation blocked." : status.reason === "protocol-violation" ? "Stopped: unexpected messages." : "Stopped: the preview didn't respond.";
-    case "failed": return status.reason === "incompatible" ? "Preview unavailable: version mismatch." : "The preview couldn't start.";
+    case "failed": return status.reason === "configuration" ? "Code execution is unavailable. Your local draft remains accessible." : status.reason === "incompatible" ? "Preview unavailable: version mismatch." : "The preview couldn't start.";
   }
 }
 
@@ -140,6 +142,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
   const { resolvedTheme } = useTheme();
   const theme: LabTheme = resolvedTheme === "light" ? "light" : "dark";
 
+  const executionAvailable = typeof window !== "undefined" && previewTargetAllowed(LAB_PREVIEW_TARGET, window.location.origin);
   const code = snapshot.data.draftCode;
   // Only trusted static starter text is automatically sent to the initial preview. Never initialize this from the draft.
   const [run, setRun] = useState<{ id: number; file: LabFile }>(() => ({ id: 1, file: { name: starterFile.name, code: starterFile.code } }));
@@ -168,13 +171,14 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
     session.edit(next);
   }, [invalidateGrading, session]);
   const runTests = useCallback(() => {
+    if (!executionAvailable) return;
     session.attempt();
     const id = ++gradingSequence.current;
     activeGrading.current = id;
     policyOwner.current = id;
     setGrading({ kind: "running" });
     setGradingJob({ id, file: { name: starterFile.name, code } });
-  }, [code, starterFile.name, session]);
+  }, [code, starterFile.name, session, executionAvailable]);
   const onGradingEvent = useCallback((event: PreviewFrameEvent, id: number, source: string) => {
     if (activeGrading.current !== id || event.type === "connected" || event.type === "rendered") return;
     activeGrading.current = null;
@@ -195,6 +199,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
   }, [session]);
 
   const runCode = useCallback((source: string) => {
+    if (!executionAvailable) return;
     invalidateGrading();
     policyOwner.current = "preview";
     setRun((previous) => ({ id: previous.id + 1, file: { name: starterFile.name, code: source } }));
@@ -202,7 +207,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
     setProblems([]);
     setNotice("");
     if (!window.matchMedia(DESKTOP_QUERY).matches) setPanel("preview");
-  }, [starterFile.name, invalidateGrading]);
+  }, [starterFile.name, invalidateGrading, executionAvailable]);
 
   const runCurrent = useCallback(() => runCode(code), [runCode, code]);
 
@@ -273,7 +278,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
     <section aria-label={`${challengeTitle} workspace`} className={styles.workspace} data-lab-workspace="" data-preview-status={status.kind}>
       <div className={styles.toolbar}>
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" onClick={runCurrent} aria-describedby={`${baseId}-run-shortcut`} data-lab-run="">
+          <Button type="button" onClick={runCurrent} disabled={!executionAvailable} aria-describedby={`${baseId}-run-shortcut`} data-lab-run="">
             {busy ? <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : <Play aria-hidden="true" />}
             Run
           </Button>
@@ -281,7 +286,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
             <RotateCcw aria-hidden="true" />
             Reset
           </Button>
-          <Button type="button" variant="outline" onClick={runTests} data-lab-tests="">
+          <Button type="button" variant="outline" onClick={runTests} disabled={!executionAvailable} data-lab-tests="">
             <ListChecks aria-hidden="true" />Run Tests
           </Button>
           <span id={`${baseId}-run-shortcut`} className="hidden text-xs text-muted-foreground sm:inline">Ctrl+Enter / ⌘+Enter in the editor</span>
@@ -294,6 +299,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
           {notice ? <span className="sr-only"> {notice}</span> : null}
         </p>
       </div>
+      {!executionAvailable ? <p role="alert" className="mb-3 rounded-lg border p-3 text-sm leading-6" data-execution-unavailable="">{FAILED_MESSAGE.configuration}</p> : null}
       {notice ? <p className="px-1 pb-3 text-xs text-muted-foreground" data-lab-notice="">{notice}</p> : null}
 
       {!isDesktop ? (
@@ -372,7 +378,7 @@ function WorkspaceEditor({ challengeId, challengeTitle, starterFile, hints, onMe
                 ))}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Button type="button" onClick={runCurrent}><Play aria-hidden="true" />Run again</Button>
+                <Button type="button" onClick={runCurrent} disabled={!executionAvailable}><Play aria-hidden="true" />Run again</Button>
                 <Button type="button" variant="outline" onClick={reset}><RotateCcw aria-hidden="true" />Reset to starter</Button>
               </div>
             </div>

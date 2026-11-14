@@ -21,8 +21,8 @@ describe("Coding Lab sandbox configuration", () => {
     expect(rules).toHaveLength(2);
     expect(rules[0].source).toBe("/lab-runtime/:path*");
     expect(LAB_PREVIEW_PATH.startsWith("/lab-runtime/")).toBe(true);
-    // ED-019: the same-origin fallback restricts Practice framing (and preview self-navigation) to this origin.
-    expect(rules[1]).toEqual({ source: "/practice/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-src 'self'" }] });
+    // ED-023: an unconfigured production build blocks Practice framing entirely.
+    expect(rules[1]).toEqual({ source: "/practice/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-src 'none'" }] });
   });
 
   it("sends a CSP that sandboxes, denies network access and forbids eval", async () => {
@@ -58,14 +58,13 @@ describe("Coding Lab sandbox configuration", () => {
     expect(html).not.toMatch(/\son[a-z]+=/i);
   });
 
-  it("renders the preview iframe with only allow-scripts", () => {
+  it("does not server-render an iframe before configuration and compatibility can be verified", () => {
     const html = renderToStaticMarkup(createElement(PreviewFrame, { runId: 1, file: { name: "App.tsx", code: "" }, theme: "dark", title: "Preview of App.tsx", onEvent: () => {} }));
-    const iframe = html.match(/<iframe\b([^>]*)>/)![1];
-    expect(iframe).toContain('sandbox="allow-scripts"');
-    expect(iframe).toContain(`src="${LAB_PREVIEW_PATH}"`);
-    expect(iframe).toContain('referrerPolicy="no-referrer"');
-    expect(iframe).toContain('title="Preview of App.tsx"');
-    expect(iframe).not.toMatch(/allow-same-origin|allow="/);
+    expect(html).not.toContain("<iframe");
+    const source = readFileSync(path.join(root, "src/components/lab/preview-frame.tsx"), "utf8");
+    expect(source).toContain('sandbox={LAB_PREVIEW_SANDBOX}');
+    expect(source).toContain('referrerPolicy="no-referrer"');
+    expect(source).not.toMatch(/allow-same-origin|allow-top-navigation/);
   });
 
   it("creates unguessable version 4 session capabilities", () => {

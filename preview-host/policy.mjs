@@ -21,15 +21,15 @@ export function parseOrigin(value, name = "origin") {
   if (typeof value !== "string" || !value.trim()) throw new Error(`${name} must be a non-empty origin`);
   const origin = value.trim();
   if (!(HTTPS_ORIGIN.test(origin) || LOOPBACK_ORIGIN.test(origin))) {
-    throw new Error(`${name} must be an exact https:// origin (or http://localhost / http://127.0.0.1 for development): ${JSON.stringify(origin)}`);
+    throw new Error(`${name} must be an exact https:// origin (or http://localhost / http://127.0.0.1 for development)`);
   }
   let parsed;
   try {
     parsed = new URL(origin);
   } catch {
-    throw new Error(`${name} is not a valid URL: ${JSON.stringify(origin)}`);
+    throw new Error(`${name} is not a valid URL`);
   }
-  if (parsed.origin !== origin) throw new Error(`${name} must be written exactly as its origin (${parsed.origin}): ${JSON.stringify(origin)}`);
+  if (parsed.origin !== origin) throw new Error(`${name} must be written exactly as its origin`);
   return origin;
 }
 

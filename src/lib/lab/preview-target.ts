@@ -1,19 +1,27 @@
-import { LAB_PREVIEW_PATH } from "./protocol";
+import { isLoopbackOrigin, resolvePreviewConfiguration } from "../../../preview-host/config.mjs";
 
-// Where the sandboxed preview document is loaded from.
-// - "dedicated": NEXT_PUBLIC_LAB_PREVIEW_ORIGIN names a separate preview host (a different site). Recommended.
-// - "same-origin": fallback when the variable is unset; the app serves /lab-runtime/ itself (ED-018 behaviour).
-// next.config.ts validates the variable at build time; Next.js inlines it into the client bundle.
-
+export { resolvePreviewConfiguration };
 export type PreviewTarget =
-  | { mode: "dedicated"; origin: string; url: string }
-  | { mode: "same-origin"; origin: null; url: string };
+  | { mode: "dedicated"; origin: string; appOrigin: string; url: string }
+  | { mode: "dedicated-local"; origin: string; url: string }
+  | { mode: "same-origin"; origin: null; url: string }
+  | { mode: "blocked"; origin: null; url: null; reason: string };
 
-export function resolvePreviewTarget(origin: string | undefined): PreviewTarget {
-  const value = origin?.trim();
-  if (!value) return { mode: "same-origin", origin: null, url: LAB_PREVIEW_PATH };
-  if (!/^https?:\/\/[^/?#\s]+$/.test(value)) throw new Error(`NEXT_PUBLIC_LAB_PREVIEW_ORIGIN must be an exact origin: ${JSON.stringify(value)}`);
-  return { mode: "dedicated", origin: value, url: `${value}/preview.html` };
+// Compatibility export for callers/tests. Defaults fail closed; local fallback requires explicit mode.
+export function resolvePreviewTarget(origin: string | undefined, mode?: string, appOrigin?: string): PreviewTarget {
+  return resolvePreviewConfiguration({ previewOrigin: origin, mode, appOrigin });
 }
-
-export const LAB_PREVIEW_TARGET = resolvePreviewTarget(process.env.NEXT_PUBLIC_LAB_PREVIEW_ORIGIN);
+function configuredTarget(): PreviewTarget {
+  try {
+    const value: unknown = JSON.parse(process.env.NEXT_PUBLIC_LAB_PREVIEW_CONFIGURATION ?? 'null');
+    if (!value || typeof value !== 'object' || !('mode' in value)) return { mode: 'blocked', origin: null, url: null, reason: 'missing-origin' };
+    if (!["blocked", "same-origin", "dedicated-local", "dedicated"].includes(String(value.mode))) return { mode: "blocked", origin: null, url: null, reason: "configuration" };
+    const input = value as PreviewTarget;
+    if (input.mode === 'blocked') return { mode: 'blocked', origin: null, url: null, reason: 'configuration' };
+    return resolvePreviewTarget(input.origin ?? undefined, input.mode === 'dedicated' ? 'production' : 'local', input.mode === 'dedicated' ? input.appOrigin : undefined);
+  } catch { return { mode: 'blocked', origin: null, url: null, reason: 'configuration' }; }
+}
+export const LAB_PREVIEW_TARGET = configuredTarget();
+export function previewTargetAllowed(target: PreviewTarget, parentOrigin: string): boolean {
+  return target.mode === 'dedicated' ? parentOrigin === target.appOrigin : target.mode !== 'blocked' && isLoopbackOrigin(parentOrigin);
+}

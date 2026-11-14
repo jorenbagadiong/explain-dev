@@ -2,15 +2,16 @@ import { isChallengeId, isGradingResult, type ChallengeId, type GradingResult } 
 
 // Message protocol between the Coding Lab (parent, trusted) and the preview runtime (sandboxed, untrusted).
 //
-// Handshake (window.postMessage, one message each way per preview frame):
-//   preview → parent  { channel, version, type: "hello" }
-//   parent  → preview { channel, version, type: "init", session, runId, theme, file } + one transferred MessagePort
-// After the handshake, all traffic uses the private MessagePort and must carry the same session and runId.
+// Handshake: window hello advertises the source-build identity; the parent transfers a private
+// MessagePort with a source-free probe. A build/session/run-bound ready reply is verified before
+// init (theme, file, grading ID) is sent over that port. Only then can compilation/execution start.
+// After the handshake, all traffic uses the private MessagePort and the same session/run capability.
 // Everything received from the preview is untrusted: it is schema-checked, size-capped and only ever shown as text.
 
 export const LAB_CHANNEL = "explain-dev-lab";
-// Version 4 (ED-022): a closed five-challenge grading allowlist. Deploy app and preview host together.
-export const LAB_PROTOCOL_VERSION = 4;
+// Version 5 (ED-023): build-verified, nonce-bound private-port handshake before source transfer.
+export const LAB_PROTOCOL_VERSION = 5;
+export const LAB_BUILD_ID = process.env.NEXT_PUBLIC_LAB_BUILD_ID ?? "";
 export const LAB_PREVIEW_PATH = "/lab-runtime/preview.html";
 /** The only sandbox token the preview frame receives. Never add allow-same-origin. */
 export const LAB_PREVIEW_SANDBOX = "allow-scripts";
@@ -31,12 +32,19 @@ export interface HelloMessage {
   channel: typeof LAB_CHANNEL;
   version: typeof LAB_PROTOCOL_VERSION;
   type: "hello";
+  buildId: string;
 }
+
+export interface ProbeMessage {
+  channel: typeof LAB_CHANNEL; version: typeof LAB_PROTOCOL_VERSION; type: "probe"; buildId: string; session: string; runId: number;
+}
+export interface ReadyMessage extends Omit<ProbeMessage, "type"> { type: "ready" }
 
 export interface InitMessage {
   channel: typeof LAB_CHANNEL;
   version: typeof LAB_PROTOCOL_VERSION;
   type: "init";
+  buildId: string;
   session: string;
   runId: number;
   theme: LabTheme;
@@ -110,18 +118,24 @@ function isEnvelope(value: UnknownRecord): boolean {
   return value.channel === LAB_CHANNEL && value.version === LAB_PROTOCOL_VERSION && isSession(value.session) && isPositiveInteger(value.runId);
 }
 
+export const isBuildId = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 export function isHelloMessage(value: unknown): value is HelloMessage {
-  return isRecord(value) && hasExactKeys(value, ["channel", "version", "type"]) && value.channel === LAB_CHANNEL && value.version === LAB_PROTOCOL_VERSION && value.type === "hello";
+  return isRecord(value) && hasExactKeys(value, ["channel", "version", "type", "buildId"]) && value.channel === LAB_CHANNEL && value.version === LAB_PROTOCOL_VERSION && value.type === "hello" && isBuildId(value.buildId);
 }
-
-/** A hello from a preview built for a different protocol version (app and preview host out of sync). */
+/** Recognized but incompatible/unverified hello. No source is sent in response. */
 export function isIncompatibleHello(value: unknown): boolean {
-  return isRecord(value) && value.channel === LAB_CHANNEL && value.type === "hello" && value.version !== LAB_PROTOCOL_VERSION && Number.isInteger(value.version);
+  return isRecord(value) && value.channel === LAB_CHANNEL && value.type === "hello" && (!isHelloMessage(value) || value.buildId !== LAB_BUILD_ID);
+}
+export function isProbeMessage(value: unknown): value is ProbeMessage {
+  return isRecord(value) && hasExactKeys(value, ["channel", "version", "type", "buildId", "session", "runId"]) && value.type === "probe" && isEnvelope(value) && isBuildId(value.buildId);
+}
+export function isReadyMessage(value: unknown): value is ReadyMessage {
+  return isRecord(value) && hasExactKeys(value, ["channel", "version", "type", "buildId", "session", "runId"]) && value.type === "ready" && isEnvelope(value) && isBuildId(value.buildId);
 }
 
 export function isInitMessage(value: unknown): value is InitMessage {
-  if (!isRecord(value) || !hasExactKeys(value, ["channel", "version", "type", "session", "runId", "theme", "file"], ["gradingChallengeId"])) return false;
-  if (value.type !== "init" || !isEnvelope(value) || !isTheme(value.theme) || (value.gradingChallengeId !== undefined && !isChallengeId(value.gradingChallengeId))) return false;
+  if (!isRecord(value) || !hasExactKeys(value, ["channel", "version", "type", "buildId", "session", "runId", "theme", "file"], ["gradingChallengeId"])) return false;
+  if (value.type !== "init" || !isBuildId(value.buildId) || !isEnvelope(value) || !isTheme(value.theme) || (value.gradingChallengeId !== undefined && !isChallengeId(value.gradingChallengeId))) return false;
   const file = value.file;
   return isRecord(file) && hasExactKeys(file, ["name", "code"]) && isText(file.name, MAX_FILE_NAME) && /^[\w-]+\.tsx$/.test(file.name) && isText(file.code, MAX_SOURCE_LENGTH, true);
 }

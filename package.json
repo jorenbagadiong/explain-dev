@@ -7,7 +7,7 @@
     "node": "^22.20.0 || ^24.0.0 || ^26.0.0"
   },
   "scripts": {
-    "dev": "yarn build:lab-runtime && next dev",
+    "dev": "NEXT_PUBLIC_LAB_PREVIEW_MODE=local yarn build:lab-runtime && NEXT_PUBLIC_LAB_PREVIEW_MODE=local next dev",
     "dev:isolated": "node scripts/dev-isolated.mjs",
     "build": "yarn build:lab-runtime && next build",
     "build:lab-runtime": "vite build --config vite.lab-runtime.config.mts",
