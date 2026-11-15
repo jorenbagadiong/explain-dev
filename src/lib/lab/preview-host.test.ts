@@ -154,8 +154,11 @@ describe("dedicated-mode application headers", () => {
     vi.resetModules();
     const { default: config } = await import("../../../next.config");
     const rules = await config.headers!();
-    expect(rules.map((rule) => rule.source)).toEqual(["/lab-runtime/:path*", "/practice/:path*"]);
-    expect(rules[1].headers).toEqual([{ key: "Content-Security-Policy", value: "frame-src https://lab.example.dev" }]);
+    // ED-025: one application rule (covering Practice) carries the frame-src; the fallback rule remains.
+    expect(rules.map((rule) => rule.source)).toEqual(["/:path((?!lab-runtime/).*)", "/lab-runtime/:path*"]);
+    const practiceCsp = rules[0].headers.find((header) => header.key === "Content-Security-Policy")!;
+    expect(practiceCsp.value).toMatch(/(^|; )frame-src https:\/\/lab\.example\.dev$/);
+    expect(rules.find((rule) => rule.source === "/lab-runtime/:path*")!.headers).toEqual(previewSecurityHeaders(["'self'"]));
     vi.unstubAllEnvs();
   });
 
@@ -163,7 +166,8 @@ describe("dedicated-mode application headers", () => {
     vi.stubEnv("NEXT_PUBLIC_LAB_PREVIEW_ORIGIN", "https://lab.example.dev/preview.html");
     vi.resetModules();
     const { default: config } = await import("../../../next.config");
-    expect((await config.headers!())[1].headers[0].value).toBe("frame-src 'none'");
+    const app = (await config.headers!()).find((rule) => rule.source === "/:path((?!lab-runtime/).*)")!;
+    expect(app.headers.find((header) => header.key === "Content-Security-Policy")!.value).toMatch(/(^|; )frame-src 'none'$/);
     expect(JSON.parse(config.env!.NEXT_PUBLIC_LAB_PREVIEW_CONFIGURATION as string).mode).toBe("blocked");
     vi.unstubAllEnvs();
   });

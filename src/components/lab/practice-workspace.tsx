@@ -12,6 +12,7 @@ import { useChallengeProgress } from "./use-challenge-progress";
 import type { ChallengeProgressSession, ProgressSnapshot } from "@/lib/storage/challenge-progress";
 import { GradingResults, type GradingState } from "./grading-results";
 import { createCodeFrame } from "@/lib/lab/diagnostics";
+import { ScrollablePre } from "./scrollable-pre";
 import type { CompileErrorKind, LabDiagnostic, LabFile, LabTheme, RuntimeErrorKind } from "@/lib/lab/protocol";
 import { CodeEditor } from "./code-editor";
 import { PreviewFrame, RENDER_TIMEOUT_MS, type PreviewFrameEvent } from "./preview-frame";
@@ -98,22 +99,22 @@ class EditorBoundary extends Component<{ onRecover: () => void; children: ReactN
   }
 }
 
-function DiagnosticView({ diagnostic, source }: { diagnostic: LabDiagnostic; source: string }) {
+export function DiagnosticView({ diagnostic, source }: { diagnostic: LabDiagnostic; source: string }) {
   const frame = createCodeFrame(source, diagnostic.line);
   return (
     <div className="min-w-0">
       <p className="text-sm leading-6"><span className="font-semibold">{diagnostic.name}:</span> {diagnostic.message}</p>
       {diagnostic.line ? <p className="mt-1 text-xs text-muted-foreground">Line {diagnostic.line}{diagnostic.column ? `, column ${diagnostic.column}` : ""}</p> : null}
       {frame.length ? (
-        <pre className={styles.codeFrame} aria-label={`Code around line ${diagnostic.line}`}>
+        <ScrollablePre className={styles.codeFrame} label={`Code around line ${diagnostic.line}`}>
           {frame.map((line) => (
             <span key={line.number} className={line.highlighted ? styles.codeFrameHighlight : undefined}>
-              <span className={styles.codeFrameNumber} aria-hidden="true">{line.number}</span>{line.text || " "}{"\n"}
+              <span className={styles.codeFrameNumber} aria-hidden="true">{line.number}</span>{line.highlighted ? <span className="sr-only">Line {line.number}, reported line: </span> : null}{line.text || " "}{"\n"}
             </span>
           ))}
-        </pre>
+        </ScrollablePre>
       ) : null}
-      {diagnostic.detail ? <pre className={styles.componentStack}>{diagnostic.detail}</pre> : null}
+      {diagnostic.detail ? <ScrollablePre className={styles.componentStack} label={`${diagnostic.name} details`}>{diagnostic.detail}</ScrollablePre> : null}
     </div>
   );
 }

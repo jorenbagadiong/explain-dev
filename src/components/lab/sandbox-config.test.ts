@@ -12,17 +12,22 @@ const root = process.cwd();
 
 async function previewHeaders() {
   const rules = await nextConfig.headers!();
-  return { rules, headers: Object.fromEntries(rules[0].headers.map((header) => [header.key, header.value])) };
+  const preview = rules.filter((rule) => rule.source === "/lab-runtime/:path*");
+  expect(preview).toHaveLength(1);
+  return { rules, headers: Object.fromEntries(preview[0].headers.map((header) => [header.key, header.value])) };
 }
 
 describe("Coding Lab sandbox configuration", () => {
-  it("scopes security headers to the preview path and frame restrictions to Practice routes only", async () => {
+  it("scopes the preview policy to the preview path and keeps Practice framing blocked by default", async () => {
     const { rules } = await previewHeaders();
-    expect(rules).toHaveLength(2);
-    expect(rules[0].source).toBe("/lab-runtime/:path*");
+    // ED-025 adds one application rule (all pages, including Practice) that excludes /lab-runtime/ entirely.
+    expect(rules.map((rule) => rule.source)).toEqual(["/:path((?!lab-runtime/).*)", "/lab-runtime/:path*"]);
     expect(LAB_PREVIEW_PATH.startsWith("/lab-runtime/")).toBe(true);
     // ED-023: an unconfigured production build blocks Practice framing entirely.
-    expect(rules[1]).toEqual({ source: "/practice/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-src 'none'" }] });
+    const csp = rules[0].headers.filter((header) => header.key === "Content-Security-Policy");
+    expect(csp).toHaveLength(1);
+    expect(csp[0].value).toMatch(/(^|; )frame-src 'none'$/);
+    expect(csp[0].value).toContain("frame-ancestors 'none'");
   });
 
   it("sends a CSP that sandboxes, denies network access and forbids eval", async () => {

@@ -221,7 +221,9 @@ function start(init: InitMessage, port: MessagePort) {
 /**
  * WebRTC is not governed by CSP (connect-src does not apply and the proposed `webrtc` directive is not implemented),
  * so a peer connection can send STUN/TURN traffic to any host. Remove the constructors before learner code exists.
- * Defense in depth only: the other RTC interfaces cannot be constructed, and new realms (frames, workers) are blocked by CSP.
+ * Defense in depth only (application-level, same realm): the other RTC interfaces cannot be constructed. Workers and
+ * frame navigations are blocked by CSP; a src-less child frame is still created, but the browser gives it a separate
+ * opaque origin, so its constructors are unreachable (ED-025 probe, Chromium/Firefox). Not verified in WebKit.
  */
 function disableWebRtc() {
   const scope = self as unknown as Record<string, unknown>;

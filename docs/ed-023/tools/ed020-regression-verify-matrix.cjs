@@ -6,7 +6,8 @@
 //   ENGINE=chromium MODE=dedicated node docs/ed-023/tools/ed020-regression-verify-matrix.cjs
 //   ENGINE=firefox MODE=fallback node docs/ed-023/tools/ed020-regression-verify-matrix.cjs
 // Both profiles require NEXT_PUBLIC_LAB_PREVIEW_MODE=local at app build time. Dedicated also requires
-// NEXT_PUBLIC_LAB_PREVIEW_ORIGIN=http://127.0.0.1:4100 and a host built with LAB_PARENT_ORIGINS=http://localhost:3118.
+// NEXT_PUBLIC_LAB_PREVIEW_ORIGIN=http://127.0.0.1:4100 and a host built with
+// LAB_PARENT_ORIGINS=http://localhost:3118 yarn build:preview-host:local (ED-025 explicit local profile).
 // Fallback requires NEXT_PUBLIC_LAB_PREVIEW_ORIGIN to be unset. Run only one matrix at a time.
 const fs = require("node:fs");
 const http = require("node:http");
@@ -318,7 +319,8 @@ async function suiteIsolationAndFunction(browser) {
   check(`iframe loads the ${MODE} preview document`, (await iframe.getAttribute("src")) === expectedSrc, await iframe.getAttribute("src"));
   check("preview mode attribute", (await page.locator("[data-preview-frame]").getAttribute("data-preview-mode")) === (MODE === "dedicated" ? "dedicated-local" : "same-origin"));
   const practiceCsp = (await page.request.get(APP + ROUTE, { headers: { "user-agent": HARNESS_UA } })).headers()["content-security-policy"];
-  check("Practice route restricts frames (and preview navigation) to the preview origin", practiceCsp === `frame-src ${MODE === "dedicated" ? HOST : "'self'"}`, practiceCsp);
+  // ED-025: the single application CSP adds framing/plugin/base/form directives; frame-src stays exact.
+  check("Practice route restricts frames (and preview navigation) to the preview origin", practiceCsp === `base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; frame-src ${MODE === "dedicated" ? HOST : "'self'"}`, practiceCsp);
   const initial = await page.evaluate(() => ({ url: location.href, title: document.title, preferences: localStorage.getItem("explain-dev:v1:preferences"), theme: localStorage.getItem("theme"), cookie: document.cookie }));
 
   // Functional

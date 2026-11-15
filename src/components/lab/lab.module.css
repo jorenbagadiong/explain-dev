@@ -61,6 +61,7 @@
 .problems { padding: 1rem; border-top: 1px solid color-mix(in oklch, var(--destructive) 35%, var(--border)); background: color-mix(in oklch, var(--destructive) 6%, var(--background)); overflow-wrap: anywhere; }
 .codeFrame, .componentStack { margin-top: 0.75rem; max-width: 100%; overflow-x: auto; padding: 0.625rem 0; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--background); font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
 .componentStack { padding: 0.625rem 0.75rem; color: var(--muted-foreground); }
+.codeFrame:focus-visible, .componentStack:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .codeFrame > span { display: block; padding-right: 0.75rem; }
 .codeFrameNumber { display: inline-block; width: 3rem; padding-right: 0.75rem; text-align: right; color: var(--muted-foreground); user-select: none; }
 .codeFrameHighlight { background: color-mix(in oklch, var(--destructive) 14%, transparent); box-shadow: inset 3px 0 var(--destructive); }

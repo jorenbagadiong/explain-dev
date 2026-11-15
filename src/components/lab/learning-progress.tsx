@@ -105,7 +105,7 @@ export function LearningProgress({ session, snapshot, hints, onReset, onClear, o
         </div> : null}
         <p role="status" className="mt-2 text-xs text-muted-foreground">{solutionState}</p>
         {solution ? <>
-          <pre className={styles.referenceCode} tabIndex={0} aria-label="Challenge reference solution"><code>{solution.code}</code></pre>
+          <pre className={styles.referenceCode} role="group" tabIndex={0} aria-label="Challenge reference solution"><code>{solution.code}</code></pre>
           <Button type="button" variant="outline" className="mt-3" onClick={() => { void copy(); }}><Copy aria-hidden="true" />Copy solution</Button>
           <p role="status" className="mt-2 text-xs text-muted-foreground">{copyState}</p>
           <dl className="mt-4 space-y-3">{solution.explanation.map((item) => <div key={item.title}><dt className="text-sm font-medium">{item.title}</dt><dd className="mt-1 text-sm leading-7 text-muted-foreground">{item.body}</dd></div>)}</dl>
