@@ -58,6 +58,31 @@ describe("Coding Lab lazy-loading boundary", () => {
     expect(files.some((file) => file.startsWith("content/labs/"))).toBe(false);
     expect(files).toContain("lib/lab/progress-read.ts");
   });
+  // ED-026: modules the future /progress dashboard may load on the client.
+  const DASHBOARD_MODULES = ["lib/storage/local-environment.ts", "lib/storage/lesson-activity.ts", "lib/progress/resume.ts", "lib/progress/backup.ts", "lib/progress/restore.ts"];
+  it.each(DASHBOARD_MODULES)("%s stays free of editor, compiler, grading, registries and the server catalog", (entry) => {
+    const { files, packages } = reachable(path.join(src, entry));
+    expect(packages).toEqual([]);
+    expect(files.filter((file) => LAB_MODULES.some((module) => file.startsWith(module)))).toEqual([]);
+    for (const forbidden of ["lib/lab/grading.ts", "lib/lab/progress.ts", "lib/lab/progress-definition.ts", "lib/lab/challenges.ts", "lib/learning/react-topics.ts", "lib/progress/catalog.ts", "lib/storage/preferences.ts"]) {
+      expect(files).not.toContain(forbidden);
+    }
+    expect(files.some((file) => file.startsWith("content/") || file.startsWith("lab-runtime/") || file.startsWith("components/"))).toBe(false);
+  });
+  it("keeps the registry-reading catalog server-side and out of client components", () => {
+    const clientFiles = readdirSync(src, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.tsx?$/.test(entry.name) && !entry.name.includes(".test."))
+      .map((entry) => path.join(entry.parentPath, entry.name))
+      .filter((file) => /^\s*["']use client["']/.test(readFileSync(file, "utf8")));
+    for (const file of clientFiles) expect(reachable(file).files, path.relative(src, file)).not.toContain("lib/progress/catalog.ts");
+  });
+  it("adds no lesson-activity or backup code to existing pages until a page opts in", () => {
+    for (const entry of ordinaryEntries) {
+      const { files } = reachable(entry);
+      expect(files.filter((file) => file.startsWith("lib/progress/") || file === "lib/storage/lesson-activity.ts"), path.relative(src, entry)).toEqual([]);
+    }
+  });
+
   it("covers the layout, home, Practice index and every frontend page", () => {
     expect(ordinaryEntries.length).toBeGreaterThanOrEqual(123);
   });
