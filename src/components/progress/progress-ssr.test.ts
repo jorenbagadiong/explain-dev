@@ -4,8 +4,23 @@ import { describe, expect, it } from "vitest"
 import { buildProgressCatalog } from "@/lib/progress/catalog"
 import { ProgressDashboard } from "./progress-dashboard"
 import { LessonActivityControl } from "@/components/learning/lesson-activity-control"
+import { BackupRecovery } from "./backup-recovery"
 
 describe("deterministic progress hydration", () => {
+  it("renders only the backup launcher before an explicit action, without file or restore tools", () => {
+    const html = renderToStaticMarkup(
+      createElement(BackupRecovery, {
+        catalog: buildProgressCatalog(),
+        onProgressChanged: () => {},
+      }),
+    )
+    expect(html).toContain("Backup &amp; Recovery")
+    expect(html).toContain("Manage backups")
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).not.toMatch(
+      /type="file"|role="dialog"|data-backup-tools|Restore Selected Progress/,
+    )
+  })
   it("server-renders all five navigable challenge cards with loading, not invented zero progress", () => {
     const html = renderToStaticMarkup(
       createElement(ProgressDashboard, { catalog: buildProgressCatalog() }),

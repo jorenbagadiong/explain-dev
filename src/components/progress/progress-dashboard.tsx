@@ -8,6 +8,7 @@ import type { ProgressCatalog } from "@/lib/progress/catalog"
 import { challengeStates, summarizeDashboard } from "@/lib/progress/dashboard-summary"
 import { refreshLessonActivity, useLessonActivity } from "./use-lesson-activity"
 import { useChallengeRecords } from "./use-challenge-records"
+import { BackupRecovery } from "./backup-recovery"
 
 const linkClass =
   "inline-flex min-h-11 items-center rounded-md text-sm text-primary underline underline-offset-4"
@@ -277,6 +278,13 @@ export function ProgressDashboard({ catalog }: { catalog: ProgressCatalog }) {
           Explore the React curriculum
         </Link>
       </section>
+      <BackupRecovery
+        catalog={catalog}
+        onProgressChanged={() => {
+          refreshLessonActivity()
+          refresh()
+        }}
+      />
     </div>
   )
 }

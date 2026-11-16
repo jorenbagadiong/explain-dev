@@ -167,6 +167,7 @@ describe("Coding Lab lazy-loading boundary", () => {
   it.each([
     "components/progress/progress-dashboard.tsx",
     "components/learning/lesson-activity-control.tsx",
+    "components/progress/backup-recovery.tsx",
   ])("%s never reaches execution or grading code", (entry) => {
     const { files, packages } = reachable(path.join(src, entry))
     expect(packages.filter((name) => SANDBOX_PACKAGES.test(name))).toEqual([])
@@ -182,6 +183,34 @@ describe("Coding Lab lazy-loading boundary", () => {
     ]) {
       expect(files).not.toContain(forbidden)
     }
+  })
+
+  it("loads canonical backup/restore only in the opt-in tools, without execution dependencies", () => {
+    const { files, packages } = reachable(
+      path.join(src, "components/progress/backup-recovery-tools.tsx"),
+    )
+    expect(files).toContain("lib/progress/backup.ts")
+    expect(files).toContain("lib/progress/restore.ts")
+    expect(packages.filter((name) => SANDBOX_PACKAGES.test(name))).toEqual([])
+    expect(files.filter((file) => LAB_MODULES.some((module) => file.startsWith(module)))).toEqual(
+      [],
+    )
+    for (const forbidden of [
+      "lib/progress/catalog.ts",
+      "lib/lab/challenges.ts",
+      "lib/lab/grading.ts",
+      "lib/storage/preferences.ts",
+    ])
+      expect(files).not.toContain(forbidden)
+    const counter = reachable(path.join(src, "app/practice/react/use-state-counter/page.tsx"))
+    expect(
+      counter.files.filter(
+        (file) =>
+          file.includes("backup-recovery") ||
+          file === "lib/progress/backup.ts" ||
+          file === "lib/progress/restore.ts",
+      ),
+    ).toEqual([])
   })
 
   it("covers the layout, home, Practice index and every frontend page", () => {
