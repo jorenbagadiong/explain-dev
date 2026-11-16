@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -24,7 +24,8 @@ export const lesson: LessonArticle = {
 export function Badge({ label, tone = "neutral" }: BadgeProps) {
   return <span data-tone={tone}>{label}</span>;
 }`,
-          description: "A union of strings allows only meaningful values, so <Badge tone=\"green\" /> is a compile error rather than a silent styling bug.",
+          description:
+            'A union of strings allows only meaningful values, so <Badge tone="green" /> is a compile error rather than a silent styling bug.',
         },
       ],
     },
@@ -55,7 +56,8 @@ export function ActionButton({ icon, children, type = "button", ...buttonProps }
     </button>
   );
 }`,
-          description: "Callers get onClick, disabled, aria attributes, and the rest automatically. The rest props are checked against what a button accepts.",
+          description:
+            "Callers get onClick, disabled, aria attributes, and the rest automatically. The rest props are checked against what a button accepts.",
         },
       ],
     },
@@ -90,7 +92,8 @@ export function Retry() {
     </div>
   );
 }`,
-          description: "message only exists on the failed variant, and TypeScript allows reading it only after that check.",
+          description:
+            "message only exists on the failed variant, and TypeScript allows reading it only after that check.",
         },
       ],
     },
@@ -156,7 +159,8 @@ export function Greeting() {
 
   return <p>Hello, {user.name}</p>;
 }`,
-          description: "The null check narrows the type, so callers of useUser have a User with no checks of their own, and a missing provider produces a clear error.",
+          description:
+            "The null check narrows the type, so callers of useUser have a User with no checks of their own, and a missing provider produces a clear error.",
         },
       ],
     },
@@ -182,7 +186,8 @@ function isLesson(value: unknown): value is Lesson {
 export function readTitle(data: unknown) {
   return isLesson(data) ? data.title : "Untitled";
 }`,
-          description: "unknown forces a check before use, and this check is real code that runs, unlike a type assertion.",
+          description:
+            "unknown forces a check before use, and this check is real code that runs, unlike a type assertion.",
         },
       ],
     },
@@ -191,31 +196,36 @@ export function readTitle(data: unknown) {
     {
       id: "any-everywhere",
       heading: "Using any to make errors go away",
-      problem: "any turns off checking for that value and everything derived from it. The compiler then stops catching typos and wrong shapes, and the bug appears at runtime, which is the exact thing TypeScript was meant to prevent.",
+      problem:
+        "any turns off checking for that value and everything derived from it. The compiler then stops catching typos and wrong shapes, and the bug appears at runtime, which is the exact thing TypeScript was meant to prevent.",
       correction: "Use a specific type, or unknown with a real check.",
     },
     {
       id: "trusting-fetch",
       heading: "Assuming that an annotation validates a response",
-      problem: "await response.json() as User only changes what the compiler believes. If the server sends something else, the code still runs, and it fails later somewhere else, far from the actual cause.",
+      problem:
+        "await response.json() as User only changes what the compiler believes. If the server sends something else, the code still runs, and it fails later somewhere else, far from the actual cause.",
       correction: "Validate outside data at the boundary, with a check that runs.",
     },
     {
       id: "non-null-ref",
       heading: "Overusing the non-null assertion on refs",
-      problem: "ref.current! tells the compiler that the value exists, whether or not it does. If it runs before the element attaches or after removal, the app crashes in exactly the place the type was warning you about.",
+      problem:
+        "ref.current! tells the compiler that the value exists, whether or not it does. If it runs before the element attaches or after removal, the app crashes in exactly the place the type was warning you about.",
       correction: "Check for null, or use optional chaining.",
     },
     {
       id: "fc-children",
       heading: "Assuming that all components accept children",
-      problem: "Modern React types do not add children implicitly, so passing children to a component that does not declare them is a compile error. Older tutorials may show code relying on the old behavior.",
+      problem:
+        "Modern React types do not add children implicitly, so passing children to a component that does not declare them is a compile error. Older tutorials may show code relying on the old behavior.",
       correction: "Declare children: ReactNode in the props where you need it.",
     },
     {
       id: "optional-instead-of-union",
       heading: "Making everything optional",
-      problem: "A status with optional data and error fields allows every combination, including none of them. Each consumer must then handle cases that should never occur, and the type no longer documents what is true.",
+      problem:
+        "A status with optional data and error fields allows every combination, including none of them. Each consumer must then handle cases that should never occur, and the type no longer documents what is true.",
       correction: "Use a discriminated union that describes each real state.",
     },
   ],
@@ -223,32 +233,38 @@ export function readTitle(data: unknown) {
     {
       id: "ts-children",
       question: "What is the difference between ReactNode and ReactElement?",
-      answer: "ReactNode is anything renderable: elements, strings, numbers, null, undefined, booleans, and arrays of those. ReactElement is only a JSX element. For children, ReactNode is usually right, since a component rarely cares what kind of thing it is rendering.",
+      answer:
+        "ReactNode is anything renderable: elements, strings, numbers, null, undefined, booleans, and arrays of those. ReactElement is only a JSX element. For children, ReactNode is usually right, since a component rarely cares what kind of thing it is rendering.",
     },
     {
       id: "ts-events",
       question: "How do you type an event handler?",
-      answer: "Inline handlers get their type from context, so no annotation is needed. A separate handler uses a type such as ChangeEvent<HTMLInputElement>. Hovering over the attribute shows the right type in an editor. currentTarget then has the specific element type.",
+      answer:
+        "Inline handlers get their type from context, so no annotation is needed. A separate handler uses a type such as ChangeEvent<HTMLInputElement>. Hovering over the attribute shows the right type in an editor. currentTarget then has the specific element type.",
     },
     {
       id: "ts-state-null",
       question: "How do you type state that starts as null?",
-      answer: "Pass a type argument, such as useState<User | null>(null), since inference from null alone would be too narrow. TypeScript then requires a check before reading properties. For states with several shapes, a discriminated union is often better than separate nullable fields.",
+      answer:
+        "Pass a type argument, such as useState<User | null>(null), since inference from null alone would be too narrow. TypeScript then requires a check before reading properties. For states with several shapes, a discriminated union is often better than separate nullable fields.",
     },
     {
       id: "ts-runtime",
       question: "Does TypeScript validate data at runtime?",
-      answer: "No. Types are erased, so they say nothing about what a server actually returns. Annotating a fetch result only makes the compiler believe it. If the data matters, validate it at runtime, at the point where it enters the application.",
+      answer:
+        "No. Types are erased, so they say nothing about what a server actually returns. Annotating a fetch result only makes the compiler believe it. If the data matters, validate it at runtime, at the point where it enters the application.",
     },
     {
       id: "ts-context",
       question: "How do you type a context that has no sensible default?",
-      answer: "Use createContext<T | null>(null), and write a custom Hook that throws when the value is null. The check narrows the type, so consumers get T directly, and a missing provider gives a clear message rather than a confusing error elsewhere.",
+      answer:
+        "Use createContext<T | null>(null), and write a custom Hook that throws when the value is null. The check narrows the type, so consumers get T directly, and a missing provider gives a clear message rather than a confusing error elsewhere.",
     },
     {
       id: "ts-wrap",
       question: "How do you type a component that wraps a native element?",
-      answer: "Use ComponentProps with the element name, intersected with any custom props, then spread the rest onto the element. Callers get every native attribute, checked against that element. In React 19, ref is included as a normal prop, without forwardRef.",
+      answer:
+        "Use ComponentProps with the element name, intersected with any custom props, then spread the rest onto the element. Callers get every native attribute, checked against that element. In React 19, ref is included as a normal prop, without forwardRef.",
     },
   ],
   takeaways: [
@@ -258,7 +274,8 @@ export function readTitle(data: unknown) {
     "Types are erased, so validate outside data at runtime.",
   ],
   quickReview: {
-    definition: "TypeScript with React means modelling props, events, state, and refs with types that describe what is actually true.",
+    definition:
+      "TypeScript with React means modelling props, events, state, and refs with types that describe what is actually true.",
     keyPoints: [
       "useState infers from its initial value.",
       "useRef<HTMLInputElement>(null) needs null checks.",
@@ -282,7 +299,8 @@ export function Panel({ children }: { children: ReactNode }) {
       "Assuming an annotation validates a response.",
       "Overusing ! on refs.",
     ],
-    interviewTrap: "“Since I annotated the fetch result, is the data safe?” No. Types are erased at runtime, so nothing has been checked.",
+    interviewTrap:
+      "“Since I annotated the fetch result, is the data safe?” No. Types are erased at runtime, so nothing has been checked.",
     takeaway: "A type is only useful if it is true, so make it true.",
   },
   sources: [
@@ -292,4 +310,4 @@ export function Panel({ children }: { children: ReactNode }) {
     { label: "useReducer reference", href: "https://react.dev/reference/react/useReducer" },
     { label: "React 19 release post", href: "https://react.dev/blog/2024/12/05/react-19" },
   ],
-};
+}

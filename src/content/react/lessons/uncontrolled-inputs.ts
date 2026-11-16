@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -39,7 +39,8 @@ export default function FeedbackForm({ onSend }: { onSend: (message: string, sub
     </form>
   );
 }`,
-          description: "No state is involved. Each input’s name becomes its key in the form data, and an unticked checkbox simply has no entry.",
+          description:
+            "No state is involved. Each input’s name becomes its key in the form data, and an unticked checkbox simply has no entry.",
         },
       ],
     },
@@ -53,12 +54,22 @@ export default function FeedbackForm({ onSend }: { onSend: (message: string, sub
         {
           id: "fits",
           title: "Uncontrolled fits",
-          items: ["Values are read only on submit.", "Simple forms with no interdependent fields.", "Form actions that receive FormData.", "File inputs, which are always uncontrolled."],
+          items: [
+            "Values are read only on submit.",
+            "Simple forms with no interdependent fields.",
+            "Form actions that receive FormData.",
+            "File inputs, which are always uncontrolled.",
+          ],
         },
         {
           id: "does-not-fit",
           title: "Controlled fits better",
-          items: ["Live validation or formatting.", "One field affects another.", "A parent must set or reset the value.", "The value drives other UI as the user types."],
+          items: [
+            "Live validation or formatting.",
+            "One field affects another.",
+            "A parent must set or reset the value.",
+            "The value drives other UI as the user types.",
+          ],
         },
       ],
     },
@@ -100,7 +111,8 @@ export default function QuickAdd({ onAdd }: { onAdd: (title: string) => void }) 
     </>
   );
 }`,
-          description: "Writing to value is safe here, because React is not controlling it. A controlled input must not be written to this way.",
+          description:
+            "Writing to value is safe here, because React is not controlling it. A controlled input must not be written to this way.",
         },
       ],
     },
@@ -121,31 +133,38 @@ export default function QuickAdd({ onAdd }: { onAdd: (title: string) => void }) 
     {
       id: "missing-name",
       heading: "Forgetting the name attribute",
-      problem: "An input with no name does not appear in FormData, even though the user filled it in. The submitted data is missing that field, with no error to point at the cause.",
+      problem:
+        "An input with no name does not appear in FormData, even though the user filled it in. The submitted data is missing that field, with no error to point at the cause.",
       correction: "Give every input you want to read a name, which becomes its key.",
     },
     {
       id: "default-updates",
       heading: "Expecting defaultValue to update",
-      problem: "Passing a new defaultValue when a different record loads leaves the old text in the field, because the input already has its own value. The form then shows stale data alongside the new record.",
-      correction: "Add a key based on the record’s ID, so the input remounts, or make the field controlled.",
+      problem:
+        "Passing a new defaultValue when a different record loads leaves the old text in the field, because the input already has its own value. The form then shows stale data alongside the new record.",
+      correction:
+        "Add a key based on the record’s ID, so the input remounts, or make the field controlled.",
     },
     {
       id: "value-without-state",
       heading: "Using value instead of defaultValue",
-      problem: "value=\"Ana\" with no onChange gives a read-only field, because value makes an input controlled. It looks like an uncontrolled input with a starting value, but typing does nothing.",
+      problem:
+        'value="Ana" with no onChange gives a read-only field, because value makes an input controlled. It looks like an uncontrolled input with a starting value, but typing does nothing.',
       correction: "Use defaultValue for a starting value on an uncontrolled input.",
     },
     {
       id: "checkbox-formdata",
       heading: "Misreading checkboxes in FormData",
-      problem: "An unticked checkbox has no entry in form data, and a ticked one defaults to the string on. Code checking for true or false gets it wrong, and may treat every submission the same.",
-      correction: "Test for presence, as in formData.get(\"subscribe\") === \"on\", or set a value attribute and compare to it.",
+      problem:
+        "An unticked checkbox has no entry in form data, and a ticked one defaults to the string on. Code checking for true or false gets it wrong, and may treat every submission the same.",
+      correction:
+        'Test for presence, as in formData.get("subscribe") === "on", or set a value attribute and compare to it.',
     },
     {
       id: "reading-ref-render",
       heading: "Reading the input during rendering",
-      problem: "Displaying inputRef.current?.value while rendering shows stale text, because typing does not request a render and the ref may not be set yet. The screen looks partly updated at random.",
+      problem:
+        "Displaying inputRef.current?.value while rendering shows stale text, because typing does not request a render and the ref may not be set yet. The screen looks partly updated at random.",
       correction: "If the screen depends on the value, make the input controlled.",
     },
   ],
@@ -153,32 +172,38 @@ export default function QuickAdd({ onAdd }: { onAdd: (title: string) => void }) 
     {
       id: "ui-what",
       question: "What is an uncontrolled input?",
-      answer: "One where the browser holds the current value, with defaultValue or defaultChecked setting only where it starts. You read it when needed, usually through FormData on submit or a ref. Typing causes no React renders.",
+      answer:
+        "One where the browser holds the current value, with defaultValue or defaultChecked setting only where it starts. You read it when needed, usually through FormData on submit or a ref. Typing causes no React renders.",
     },
     {
       id: "ui-read",
       question: "How do you read values from uncontrolled inputs?",
-      answer: "On submit, create a FormData from the form, or receive it directly in a form action. Each named input appears under its name. Object.fromEntries can turn it into an object. For a single input, a ref works, read in an event handler.",
+      answer:
+        "On submit, create a FormData from the form, or receive it directly in a form action. Each named input appears under its name. Object.fromEntries can turn it into an object. For a single input, a ref works, read in an event handler.",
     },
     {
       id: "ui-when",
       question: "When would you prefer an uncontrolled input over a controlled one?",
-      answer: "When nothing needs the value until submit, because that means less code and no render per keystroke. It also pairs well with form actions and works before JavaScript loads with Server Functions. Live validation or dependent fields favor controlled.",
+      answer:
+        "When nothing needs the value until submit, because that means less code and no render per keystroke. It also pairs well with form actions and works before JavaScript loads with Server Functions. Live validation or dependent fields favor controlled.",
     },
     {
       id: "ui-reset",
       question: "How do you reset an uncontrolled form?",
-      answer: "Use a reset button or call reset on the form, which restores defaults. Successful function form actions also reset uncontrolled fields automatically. Changing a key remounts the component, which also applies a new defaultValue.",
+      answer:
+        "Use a reset button or call reset on the form, which restores defaults. Successful function form actions also reset uncontrolled fields automatically. Changing a key remounts the component, which also applies a new defaultValue.",
     },
     {
       id: "ui-file",
       question: "Why can’t a file input be controlled?",
-      answer: "Browsers do not let scripts set its value for security reasons, because otherwise a page could choose files on your behalf. So you read the selected files from the input or from FormData, and it stays uncontrolled.",
+      answer:
+        "Browsers do not let scripts set its value for security reasons, because otherwise a page could choose files on your behalf. So you read the selected files from the input or from FormData, and it stays uncontrolled.",
     },
     {
       id: "ui-switch",
       question: "Can you switch an input between controlled and uncontrolled?",
-      answer: "No. An input should stay one or the other for its whole life, and React warns if value changes between undefined and a defined value. If you truly need both behaviors, change its key to create a new input.",
+      answer:
+        "No. An input should stay one or the other for its whole life, and React warns if value changes between undefined and a defined value. If you truly need both behaviors, change its key to create a new input.",
     },
   ],
   takeaways: [
@@ -188,7 +213,8 @@ export default function QuickAdd({ onAdd }: { onAdd: (title: string) => void }) 
     "Choose uncontrolled when nothing needs the value until submit.",
   ],
   quickReview: {
-    definition: "An uncontrolled input keeps its own value in the DOM, which you read when you need it.",
+    definition:
+      "An uncontrolled input keeps its own value in the DOM, which you read when you need it.",
     keyPoints: [
       "Use defaultValue and defaultChecked for starting values.",
       "FormData collects values by name.",
@@ -211,14 +237,16 @@ export default function QuickAdd({ onAdd }: { onAdd: (title: string) => void }) 
     </form>
   );
 }`,
-      description: "There is no state and no preventDefault, because the action receives the form data directly.",
+      description:
+        "There is no state and no preventDefault, because the action receives the form data directly.",
     },
     commonMistakes: [
       "Leaving out name, so the field never appears in FormData.",
       "Expecting a new defaultValue to update the field.",
       "Using value when defaultValue was intended.",
     ],
-    interviewTrap: "“Is uncontrolled an anti-pattern?” No. It is a good fit when nothing needs the value until submit, and it works naturally with form actions.",
+    interviewTrap:
+      "“Is uncontrolled an anti-pattern?” No. It is a good fit when nothing needs the value until submit, and it works naturally with form actions.",
     takeaway: "If nothing is watching the value, let the browser look after it.",
   },
   sources: [
@@ -226,4 +254,4 @@ export default function QuickAdd({ onAdd }: { onAdd: (title: string) => void }) 
     { label: "form reference", href: "https://react.dev/reference/react-dom/components/form" },
     { label: "useRef reference", href: "https://react.dev/reference/react/useRef" },
   ],
-};
+}

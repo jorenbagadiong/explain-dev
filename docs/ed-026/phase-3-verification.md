@@ -4,16 +4,16 @@ Verified 2026-11-16, Asia/Taipei, after scope cleanup. Baseline/final branch `ma
 
 ## Static checks
 
-| Check | Actual result |
-| --- | --- |
-| Fresh initial working-tree baseline | 2,496 tests passed / 60 files |
-| Final `yarn test` | **2,501 passed / 61 files** |
-| `yarn lint` | Passed, zero warnings |
-| `yarn typecheck` | Passed after restoring original `next-env.d.ts` |
-| `yarn format:check` | Passed on explicit new-file scope, `semi: false` |
-| Local-profile production build | Passed, 132 static outputs |
-| Default production build | Passed, 132 static outputs |
-| `git diff --check` | Passed |
+| Check                               | Actual result                                    |
+| ----------------------------------- | ------------------------------------------------ |
+| Fresh initial working-tree baseline | 2,496 tests passed / 60 files                    |
+| Final `yarn test`                   | **2,501 passed / 61 files**                      |
+| `yarn lint`                         | Passed, zero warnings                            |
+| `yarn typecheck`                    | Passed after restoring original `next-env.d.ts`  |
+| `yarn format:check`                 | Passed on explicit new-file scope, `semi: false` |
+| Local-profile production build      | Passed, 132 static outputs                       |
+| Default production build            | Passed, 132 static outputs                       |
+| `git diff --check`                  | Passed                                           |
 
 The committed Phase 2 baseline has 2,484 tests. Phase 3 retains those and adds 17: canonical summary/publication/loading/error/status/revision/resume cases, deterministic SSR, import boundaries and storage checkpoint ordering. This audit added fully completed/unknown-record tests and three checkpoint tests. Restoring formatter-only fixtures also restored the original stricter source-sensitive assertions.
 
@@ -21,25 +21,25 @@ The committed Phase 2 baseline has 2,484 tests. Phase 3 retains those and adds 1
 
 Node 22.20.0, Yarn 1.22.22, installed Playwright core 1.64.1; Chromium 156.0.8078.4 and Firefox 157.0. All execution regressions below ran against the rebuilt local profile after the concurrency correction. Native storage builds and runs the actual canonical modules on an isolated secure loopback origin.
 
-| Suite | Chromium | Firefox |
-| --- | ---: | ---: |
-| Phase 3 dashboard/control UI | **131/131** | **131/131** |
-| Original native-storage matrix | **40/40** | **40/40** |
-| Native stress, `RACE_REPEATS=1000` | **2,038/2,038** | **2,038/2,038** |
-| Isolated stale-write/tombstone guards | 3/3 aggregate checks | 3/3 aggregate checks |
-| Lesson/practice integration | 231/231 | 231/231 |
-| Experience, persistence and assistance | 136/136 | 136/136 |
-| Grading programs | 63/63 | 63/63 |
-| Protocol v5, stale/forged results | 65/65 | 65/65 |
-| Curriculum and learning modes | 24/24 | 24/24 |
-| Navigation and responsive themes | 171/171 | 171/171 |
-| Existing accessibility scenarios | 9/9 | 9/9 |
-| Compatibility/retry | 35/35 | 35/35 |
-| Cleanup revision migration | 5/5 | 5/5 |
-| ED-025 headers/diagnostics | 30/30 | 30/30 |
-| ED-025 WebRTC realm restrictions | 10/10 | 10/10 |
-| Passive tracking, local profile | 18/18 | 18/18 |
-| Passive tracking, default profile | 18/18 | 18/18 |
+| Suite                                  |             Chromium |              Firefox |
+| -------------------------------------- | -------------------: | -------------------: |
+| Phase 3 dashboard/control UI           |          **131/131** |          **131/131** |
+| Original native-storage matrix         |            **40/40** |            **40/40** |
+| Native stress, `RACE_REPEATS=1000`     |      **2,038/2,038** |      **2,038/2,038** |
+| Isolated stale-write/tombstone guards  | 3/3 aggregate checks | 3/3 aggregate checks |
+| Lesson/practice integration            |              231/231 |              231/231 |
+| Experience, persistence and assistance |              136/136 |              136/136 |
+| Grading programs                       |                63/63 |                63/63 |
+| Protocol v5, stale/forged results      |                65/65 |                65/65 |
+| Curriculum and learning modes          |                24/24 |                24/24 |
+| Navigation and responsive themes       |              171/171 |              171/171 |
+| Existing accessibility scenarios       |                  9/9 |                  9/9 |
+| Compatibility/retry                    |                35/35 |                35/35 |
+| Cleanup revision migration             |                  5/5 |                  5/5 |
+| ED-025 headers/diagnostics             |                30/30 |                30/30 |
+| ED-025 WebRTC realm restrictions       |                10/10 |                10/10 |
+| Passive tracking, local profile        |                18/18 |                18/18 |
+| Passive tracking, default profile      |                18/18 |                18/18 |
 
 The isolated guards perform 1,000 stale revision attempts and 1,000 stale-after-clear attempts per engine; these are three aggregate assertions, not 2,000 separately counted checks. Native stress repeats the strict different-lesson race and explicit retry assertions 1,000 times, then runs the remaining original checks. There is no retry-until-pass wrapper or relaxed success predicate.
 

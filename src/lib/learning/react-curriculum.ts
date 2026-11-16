@@ -6,13 +6,13 @@ export type ReactCurriculumGroupId =
   | "forms-interaction"
   | "performance-rendering"
   | "advanced-react"
-  | "testing-best-practices";
+  | "testing-best-practices"
 
 export interface ReactCurriculumGroup {
-  id: ReactCurriculumGroupId;
-  title: string;
-  description: string;
-  order: number;
+  id: ReactCurriculumGroupId
+  title: string
+  description: string
+  order: number
 }
 
 // Learning groups within React; these are not global navigation categories.
@@ -50,19 +50,22 @@ export const reactCurriculumGroups = [
   {
     id: "performance-rendering",
     title: "Performance & Rendering",
-    description: "Understand rendering costs, measure bottlenecks, and choose useful optimizations.",
+    description:
+      "Understand rendering costs, measure bottlenecks, and choose useful optimizations.",
     order: 6,
   },
   {
     id: "advanced-react",
     title: "Advanced React",
-    description: "Explore rendering boundaries, external systems, and version-sensitive React features.",
+    description:
+      "Explore rendering boundaries, external systems, and version-sensitive React features.",
     order: 7,
   },
   {
     id: "testing-best-practices",
     title: "Testing & Best Practices",
-    description: "Test behavior, debug problems, and keep React applications accessible and maintainable.",
+    description:
+      "Test behavior, debug problems, and keep React applications accessible and maintainable.",
     order: 8,
   },
-] as const satisfies readonly ReactCurriculumGroup[];
+] as const satisfies readonly ReactCurriculumGroup[]

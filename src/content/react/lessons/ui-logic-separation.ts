@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -21,15 +21,24 @@ export const lesson: LessonArticle = {
         {
           id: "plain-functions",
           title: "Plain functions",
-          items: ["Calculations with no React in them.", "Formatting, validation, sorting.", "The easiest to test and reuse."],
+          items: [
+            "Calculations with no React in them.",
+            "Formatting, validation, sorting.",
+            "The easiest to test and reuse.",
+          ],
         },
         {
           id: "custom-hooks",
           title: "Custom Hooks and reducers",
-          items: ["Logic that uses state or Effects.", "Reusable across components.", "Reducers isolate transitions too."],
+          items: [
+            "Logic that uses state or Effects.",
+            "Reusable across components.",
+            "Reducers isolate transitions too.",
+          ],
         },
       ],
-      closing: "Child components are the third option, when a piece of UI deserves its own name and logic together.",
+      closing:
+        "Child components are the third option, when a piece of UI deserves its own name and logic together.",
     },
     {
       id: "before-and-after",
@@ -68,7 +77,8 @@ export default function CartSummary({ items }: { items: readonly CartItem[] }) {
     </section>
   );
 }`,
-          description: "The component reads as presentation. The rules can be tested without rendering anything.",
+          description:
+            "The component reads as presentation. The rules can be tested without rendering anything.",
         },
       ],
     },
@@ -113,7 +123,8 @@ export default function LessonSearch({ lessons }: { lessons: readonly string[] }
     </>
   );
 }`,
-          description: "The Hook owns how filtering works, and the component owns how it looks. A different component could present the same behavior differently.",
+          description:
+            "The Hook owns how filtering works, and the component owns how it looks. A different component could present the same behavior differently.",
         },
       ],
     },
@@ -130,59 +141,71 @@ export default function LessonSearch({ lessons }: { lessons: readonly string[] }
     {
       id: "rules-in-jsx",
       heading: "Burying rules inside JSX",
-      problem: "Long conditions and calculations written inline make markup hard to scan. The rule can only be tested by rendering the component, and the same rule is often copied elsewhere with small differences.",
+      problem:
+        "Long conditions and calculations written inline make markup hard to scan. The rule can only be tested by rendering the component, and the same rule is often copied elsewhere with small differences.",
       correction: "Give it a name, and move it above the return or into a plain function.",
     },
     {
       id: "hook-for-pure-logic",
       heading: "Writing a Hook for logic that uses no Hooks",
-      problem: "A useCartTotal that only calculates a number adds a Rules of Hooks restriction for no reason. It cannot be called conditionally, and it suggests state that does not exist.",
+      problem:
+        "A useCartTotal that only calculates a number adds a Rules of Hooks restriction for no reason. It cannot be called conditionally, and it suggests state that does not exist.",
       correction: "Use a plain function, such as getCartTotal.",
     },
     {
       id: "strict-layers",
       heading: "Forcing every component into two files",
-      problem: "Splitting a simple component into a container and a view means two files and one set of props passed between them. For small components, this adds indirection without making anything easier.",
-      correction: "Keep logic and markup together until a concrete reason appears for separating them.",
+      problem:
+        "Splitting a simple component into a container and a view means two files and one set of props passed between them. For small components, this adds indirection without making anything easier.",
+      correction:
+        "Keep logic and markup together until a concrete reason appears for separating them.",
     },
     {
       id: "hook-returning-jsx",
       heading: "Hiding markup inside a Hook",
-      problem: "A Hook that returns JSX blurs the separation you were trying to create. Its returned element is hard to customize, and readers cannot tell what a component renders from its own return statement.",
+      problem:
+        "A Hook that returns JSX blurs the separation you were trying to create. Its returned element is hard to customize, and readers cannot tell what a component renders from its own return statement.",
       correction: "Return data and handlers from the Hook, and keep JSX in components.",
     },
     {
       id: "over-extraction",
       heading: "Extracting everything away from the component",
-      problem: "When each line of behavior lives in another file, a component reads as a list of calls, and understanding it needs five tabs open. The logic was never tangled in the first place.",
-      correction: "Keep simple logic close to where it is used, and extract only when it has weight or repeats.",
+      problem:
+        "When each line of behavior lives in another file, a component reads as a list of calls, and understanding it needs five tabs open. The logic was never tangled in the first place.",
+      correction:
+        "Keep simple logic close to where it is used, and extract only when it has weight or repeats.",
     },
   ],
   interview: [
     {
       id: "sep-why",
       question: "Why separate UI from logic in React?",
-      answer: "So markup stays readable and rules can be tested and reused independently. It does not need to be a rigid layering. React keeps logic and markup together on purpose, so I separate where it improves clarity rather than by default.",
+      answer:
+        "So markup stays readable and rules can be tested and reused independently. It does not need to be a rigid layering. React keeps logic and markup together on purpose, so I separate where it improves clarity rather than by default.",
     },
     {
       id: "sep-where",
       question: "Where would you put business logic in a React application?",
-      answer: "In plain functions when it needs no React, since they are the simplest to test and can be reused anywhere. In custom Hooks or reducers when it needs state or Effects. Components are then left with what to display and which handlers to call.",
+      answer:
+        "In plain functions when it needs no React, since they are the simplest to test and can be reused anywhere. In custom Hooks or reducers when it needs state or Effects. Components are then left with what to display and which handlers to call.",
     },
     {
       id: "sep-container",
       question: "Is the container and presentational pattern still relevant?",
-      answer: "Hooks removed most of its need, because logic can be reused without wrapper components. The underlying idea still helps: components that only take props are easy to test. I would not enforce a two-file split across a whole codebase, though.",
+      answer:
+        "Hooks removed most of its need, because logic can be reused without wrapper components. The underlying idea still helps: components that only take props are easy to test. I would not enforce a two-file split across a whole codebase, though.",
     },
     {
       id: "sep-testing",
       question: "How does this separation help testing?",
-      answer: "Plain functions need only inputs and outputs, and reducers work the same way. Those cover most rules cheaply. Component tests can then focus on behavior from a user’s point of view rather than rechecking every calculation through the UI.",
+      answer:
+        "Plain functions need only inputs and outputs, and reducers work the same way. Those cover most rules cheaply. Component tests can then focus on behavior from a user’s point of view rather than rechecking every calculation through the UI.",
     },
     {
       id: "sep-hook-one-user",
       question: "Is it worth extracting a Hook used by only one component?",
-      answer: "It can be, if the logic is substantial and the component becomes easier to read, or the Hook gives the logic a clear name. For a few lines, it just moves code around. Reuse is not the only reason, but there should be a clear benefit.",
+      answer:
+        "It can be, if the logic is substantial and the component becomes easier to read, or the Hook gives the logic a clear name. For a few lines, it just moves code around. Reuse is not the only reason, but there should be a clear benefit.",
     },
   ],
   takeaways: [
@@ -192,7 +215,8 @@ export default function LessonSearch({ lessons }: { lessons: readonly string[] }
     "Keep simple logic close to the markup it serves.",
   ],
   quickReview: {
-    definition: "Separating UI and logic means moving rules and behavior to where they are easiest to read and test, without forcing layers.",
+    definition:
+      "Separating UI and logic means moving rules and behavior to where they are easiest to read and test, without forcing layers.",
     keyPoints: [
       "Plain functions for rules with no React.",
       "Custom Hooks for logic that uses state or Effects.",
@@ -211,19 +235,27 @@ export default function LessonSearch({ lessons }: { lessons: readonly string[] }
 export default function DueLabel({ dueDate, now }: { dueDate: Date; now: Date }) {
   return <p>{isOverdue(dueDate, now) ? "Overdue" : "On time"}</p>;
 }`,
-      description: "Passing the current time in keeps the function and the component pure, which makes both easy to test.",
+      description:
+        "Passing the current time in keeps the function and the component pure, which makes both easy to test.",
     },
     commonMistakes: [
       "Long conditions inline in JSX.",
       "Writing a Hook when a plain function would do.",
       "Splitting every component into two files.",
     ],
-    interviewTrap: "“Should components contain no logic?” No. React puts logic and markup together by design. Move logic out when that makes things clearer.",
+    interviewTrap:
+      "“Should components contain no logic?” No. React puts logic and markup together by design. Move logic out when that makes things clearer.",
     takeaway: "Move logic to the simplest home that makes the component easier to read.",
   },
   sources: [
-    { label: "Reusing Logic with Custom Hooks", href: "https://react.dev/learn/reusing-logic-with-custom-hooks" },
-    { label: "Extracting State Logic into a Reducer", href: "https://react.dev/learn/extracting-state-logic-into-a-reducer" },
+    {
+      label: "Reusing Logic with Custom Hooks",
+      href: "https://react.dev/learn/reusing-logic-with-custom-hooks",
+    },
+    {
+      label: "Extracting State Logic into a Reducer",
+      href: "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+    },
     { label: "Keeping Components Pure", href: "https://react.dev/learn/keeping-components-pure" },
   ],
-};
+}

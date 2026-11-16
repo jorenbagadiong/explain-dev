@@ -12,13 +12,13 @@ Before any repository cleanup, all 376 paths were copied with their relative pat
 
 ## 2. Complete original classification
 
-| Category | Count | Disposition |
-| --- | ---: | --- |
-| A — Required implementation/tooling | 10 | Retained |
-| B — Required tests/documentation | 11 | Retained, with necessary audit updates |
-| C — Mixed feature and formatting | 4 | Reconstructed from HEAD plus required feature edits |
-| D — Unrelated formatting/support | 351 | All restored exactly first; one subsequently received a confirmed defect fix |
-| E — Unresolved/unsafe | 0 | None after investigation |
+| Category                            | Count | Disposition                                                                  |
+| ----------------------------------- | ----: | ---------------------------------------------------------------------------- |
+| A — Required implementation/tooling |    10 | Retained                                                                     |
+| B — Required tests/documentation    |    11 | Retained, with necessary audit updates                                       |
+| C — Mixed feature and formatting    |     4 | Reconstructed from HEAD plus required feature edits                          |
+| D — Unrelated formatting/support    |   351 | All restored exactly first; one subsequently received a confirmed defect fix |
+| E — Unresolved/unsafe               |     0 | None after investigation                                                     |
 
 [phase-3-scope-classification.tsv](phase-3-scope-classification.tsv) contains all **376 paths**, with category, reason, action and restoration safety. It classifies the original diff, not files newly added by this audit. Its `local-environment.ts` row records the later confirmed-defect exception.
 
@@ -88,24 +88,24 @@ Two summary tests add fully completed 119-lesson and unknown-record coverage. Th
 - Fresh pristine `a2a4131` default build: passed, 131 static outputs (no `/progress`).
 - `git diff --check`: passed. Full retained tracked/new-file scope reviewed, with no unrelated formatter churn or generated output.
 
-| Final browser suite | Chromium | Firefox |
-| --- | ---: | ---: |
-| Phase 3 UI | 131/131 | 131/131 |
-| Native storage | 40/40 | 40/40 |
-| Native 1,000-race stress | 2,038/2,038 | 2,038/2,038 |
+| Final browser suite             |       Chromium |        Firefox |
+| ------------------------------- | -------------: | -------------: |
+| Phase 3 UI                      |        131/131 |        131/131 |
+| Native storage                  |          40/40 |          40/40 |
+| Native 1,000-race stress        |    2,038/2,038 |    2,038/2,038 |
 | Isolated stale/tombstone guards | 3/3 aggregates | 3/3 aggregates |
-| Lesson/practice integration | 231/231 | 231/231 |
-| Experience/persistence | 136/136 | 136/136 |
-| Grading | 63/63 | 63/63 |
-| Protocol v5/stale results | 65/65 | 65/65 |
-| Curriculum/modes | 24/24 | 24/24 |
-| Navigation/themes | 171/171 | 171/171 |
-| Existing accessibility | 9/9 | 9/9 |
-| Compatibility/retry | 35/35 | 35/35 |
-| Cleanup migration | 5/5 | 5/5 |
-| ED-025 headers/diagnostics | 30/30 | 30/30 |
-| ED-025 WebRTC restrictions | 10/10 | 10/10 |
-| Passive tracking, local/default | 18/18 each | 18/18 each |
+| Lesson/practice integration     |        231/231 |        231/231 |
+| Experience/persistence          |        136/136 |        136/136 |
+| Grading                         |          63/63 |          63/63 |
+| Protocol v5/stale results       |          65/65 |          65/65 |
+| Curriculum/modes                |          24/24 |          24/24 |
+| Navigation/themes               |        171/171 |        171/171 |
+| Existing accessibility          |            9/9 |            9/9 |
+| Compatibility/retry             |          35/35 |          35/35 |
+| Cleanup migration               |            5/5 |            5/5 |
+| ED-025 headers/diagnostics      |          30/30 |          30/30 |
+| ED-025 WebRTC restrictions      |          10/10 |          10/10 |
+| Passive tracking, local/default |     18/18 each |     18/18 each |
 
 Final suites report no failures/application errors. Full details and failure history are in [phase-3-verification.md](phase-3-verification.md). These results supersede earlier passing reports; pre-fix failures are not counted as passing.
 
@@ -119,12 +119,12 @@ Both engines passed the new UI checks at **360, 390, 768, 1024 and 1440px**, in 
 
 All figures are raw/gzip script-body bytes, gzip level 9 per script, including framework and existing prefetch loads.
 
-| Route | HEAD → final | Delta raw / gzip |
-| --- | --- | ---: |
-| `/progress` | No dashboard → 575,889 / 174,288 | New route |
-| Representative lesson (all three measured) | 562,409 / 170,758 → 572,920 / 173,901 | **+10,511 / +3,143** |
-| Practice directory | 566,337 / 172,156 → 567,121 / 172,361 | **+784 / +205** |
-| Counter | 1,073,707 / 341,622 → 1,084,002 / 344,716 | **+10,295 / +3,094** |
+| Route                                      | HEAD → final                              |     Delta raw / gzip |
+| ------------------------------------------ | ----------------------------------------- | -------------------: |
+| `/progress`                                | No dashboard → 575,889 / 174,288          |            New route |
+| Representative lesson (all three measured) | 562,409 / 170,758 → 572,920 / 173,901     | **+10,511 / +3,143** |
+| Practice directory                         | 566,337 / 172,156 → 567,121 / 172,361     |      **+784 / +205** |
+| Counter                                    | 1,073,707 / 341,622 → 1,084,002 / 344,716 | **+10,295 / +3,094** |
 
 The final lesson increase is 82 gzip bytes above the previous 3,061-byte report. The lesson-specific chunk likewise differs by +231 raw/+82 gzip from that report, following the checkpoint fix. Compared with HEAD, shared chunks account for +754/+196 and the lesson chunk +9,757/+2,947; their sum exactly matches the lesson delta. Counter's existing canonical-lesson prefetch explains its shared lesson chunk before/after. All remaining directory/Counter changes are accounted for in [phase-3-performance.md](phase-3-performance.md). No heavy dependency appeared in lesson/dashboard graphs or script marker scans. No isolated helper A/B size claim or deployed performance claim is made.
 

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -14,12 +14,20 @@ export const lesson: LessonArticle = {
         {
           id: "ordinary-hooks",
           title: "Ordinary Hooks",
-          items: ["Top level only.", "Same order on every render.", "Not inside conditions or loops."],
+          items: [
+            "Top level only.",
+            "Same order on every render.",
+            "Not inside conditions or loops.",
+          ],
         },
         {
           id: "use-api",
           title: "use",
-          items: ["Inside a component or Hook.", "Allowed in conditions and loops.", "Not allowed in try and catch."],
+          items: [
+            "Inside a component or Hook.",
+            "Allowed in conditions and loops.",
+            "Not allowed in try and catch.",
+          ],
         },
       ],
     },
@@ -48,7 +56,8 @@ export default function Divider({ isVisible }: { isVisible: boolean }) {
 
   return <hr className={"divider-" + theme} />;
 }`,
-          description: "This would break the Rules of Hooks with useContext, because the Hook would come after an early return.",
+          description:
+            "This would break the Rules of Hooks with useContext, because the Hook would come after an early return.",
         },
       ],
     },
@@ -82,7 +91,8 @@ export default function Inbox({ messagePromise }: { messagePromise: Promise<stri
     </Suspense>
   );
 }`,
-          description: "The Promise comes from outside, such as from a Server Component, a router, or a cache. Wrap the area in an Error Boundary as well, for rejected Promises.",
+          description:
+            "The Promise comes from outside, such as from a Server Component, a router, or a cache. Wrap the area in an Error Boundary as well, for rejected Promises.",
         },
       ],
     },
@@ -111,7 +121,8 @@ export function fetchData(url: string): Promise<unknown> {
 
   return promise;
 }`,
-          description: "Calling this with the same URL returns the same Promise, so use(fetchData(url)) is stable. This simple version never expires entries, so a real application needs a proper data library or framework cache.",
+          description:
+            "Calling this with the same URL returns the same Promise, so use(fetchData(url)) is stable. This simple version never expires entries, so a real application needs a proper data library or framework cache.",
         },
       ],
     },
@@ -133,7 +144,8 @@ export function fetchData(url: string): Promise<unknown> {
     .then(response => response.text())
     .catch(() => "The message could not be loaded.");
 }`,
-          description: "The Promise now always resolves, so no Error Boundary is needed for this case. Create it outside of rendering, and cache it as above.",
+          description:
+            "The Promise now always resolves, so no Error Boundary is needed for this case. Create it outside of rendering, and cache it as above.",
         },
       ],
     },
@@ -142,31 +154,37 @@ export function fetchData(url: string): Promise<unknown> {
     {
       id: "promise-in-render",
       heading: "Creating a Promise during rendering",
-      problem: "use(fetch(url)) looks like the natural way to use this API, but each render makes a new Promise. React keeps showing the fallback, and it can loop without the content ever appearing.",
+      problem:
+        "use(fetch(url)) looks like the natural way to use this API, but each render makes a new Promise. React keeps showing the fallback, and it can loop without the content ever appearing.",
       correction: "Create Promises outside rendering, or use a cache, framework, or data library.",
     },
     {
       id: "try-catch-use",
       heading: "Wrapping use in try and catch",
-      problem: "A try and catch seems the obvious way to handle a rejected Promise. But use throws as part of how it suspends, so catching it interferes with that mechanism, and React does not allow it.",
+      problem:
+        "A try and catch seems the obvious way to handle a rejected Promise. But use throws as part of how it suspends, so catching it interferes with that mechanism, and React does not allow it.",
       correction: "Use an Error Boundary, or catch within the Promise itself.",
     },
     {
       id: "thinks-hook",
       heading: "Assuming use follows all Hook rules",
-      problem: "Its name suggests a Hook, so developers avoid calling it conditionally, sometimes restructuring code for no reason. The reverse mistake is assuming it works anywhere, when it still has to be called inside a component or Hook.",
-      correction: "Remember it may be conditional, and it must still be called during rendering of a component or Hook.",
+      problem:
+        "Its name suggests a Hook, so developers avoid calling it conditionally, sometimes restructuring code for no reason. The reverse mistake is assuming it works anywhere, when it still has to be called inside a component or Hook.",
+      correction:
+        "Remember it may be conditional, and it must still be called during rendering of a component or Hook.",
     },
     {
       id: "use-fetching",
       heading: "Treating use as a data-fetching library",
-      problem: "use only reads a Promise that already exists. It does not cache, deduplicate, refetch, or revalidate anything, so building all data loading on it alone means writing that machinery yourself.",
+      problem:
+        "use only reads a Promise that already exists. It does not cache, deduplicate, refetch, or revalidate anything, so building all data loading on it alone means writing that machinery yourself.",
       correction: "Use a framework or data library for caching, and let use read the result.",
     },
     {
       id: "context-in-rsc",
       heading: "Reading context in a Server Component",
-      problem: "Because use works with context, it may seem to work anywhere. Reading context in Server Components is not supported, and a framework will report an error.",
+      problem:
+        "Because use works with context, it may seem to work anywhere. Reading context in Server Components is not supported, and a framework will report an error.",
       correction: "Read the context in a Client Component, and pass data as props from the server.",
     },
   ],
@@ -174,32 +192,38 @@ export function fetchData(url: string): Promise<unknown> {
     {
       id: "ua-what",
       question: "What is the use API?",
-      answer: "A React API that reads a resource during rendering: a context, or a Promise. With a Promise, the component suspends until it resolves, and a rejection goes to an Error Boundary. It can be called conditionally, which is unusual, and it is not a Hook.",
+      answer:
+        "A React API that reads a resource during rendering: a context, or a Promise. With a Promise, the component suspends until it resolves, and a rejection goes to an Error Boundary. It can be called conditionally, which is unusual, and it is not a Hook.",
     },
     {
       id: "ua-vs-usecontext",
       question: "How does use differ from useContext?",
-      answer: "Both read the nearest provider, and use also accepts Promises. The practical difference is that use may be called in conditions and loops, such as after an early return, while useContext has to be at the top level. Otherwise, useContext remains fine.",
+      answer:
+        "Both read the nearest provider, and use also accepts Promises. The practical difference is that use may be called in conditions and loops, such as after an early return, while useContext has to be at the top level. Otherwise, useContext remains fine.",
     },
     {
       id: "ua-uncached",
       question: "Why does use(fetch(url)) not work?",
-      answer: "A new Promise is created on every render. React suspends, retries, and gets a different Promise, so the content never appears, and React warns about an uncached promise. Promises should be created outside rendering, or returned from a cache.",
+      answer:
+        "A new Promise is created on every render. React suspends, retries, and gets a different Promise, so the content never appears, and React warns about an uncached promise. Promises should be created outside rendering, or returned from a cache.",
     },
     {
       id: "ua-errors",
       question: "How do you handle errors with use?",
-      answer: "With an Error Boundary around the component, because a rejection is thrown during rendering. You cannot wrap use in try and catch, as it uses throwing internally. Alternatively, catch inside the Promise, so that it resolves to a fallback value.",
+      answer:
+        "With an Error Boundary around the component, because a rejection is thrown during rendering. You cannot wrap use in try and catch, as it uses throwing internally. Alternatively, catch inside the Promise, so that it resolves to a fallback value.",
     },
     {
       id: "ua-server-client",
       question: "How does use help with server-to-client data?",
-      answer: "A Server Component can start a request without awaiting, and pass the Promise to a Client Component, which reads it with use inside Suspense. The rest of the page does not have to wait. The resolved value must be serializable.",
+      answer:
+        "A Server Component can start a request without awaiting, and pass the Promise to a Client Component, which reads it with use inside Suspense. The rest of the page does not have to wait. The resolved value must be serializable.",
     },
     {
       id: "ua-vs-await",
       question: "When would a component use await rather than use?",
-      answer: "A Server Component can be async, so it simply awaits. Client Components cannot await during rendering, so they use use. In a Server Component, awaiting essential data blocks that subtree, so lower-priority data can be passed along as a Promise instead.",
+      answer:
+        "A Server Component can be async, so it simply awaits. Client Components cannot await during rendering, so they use use. In a Server Component, awaiting essential data blocks that subtree, so lower-priority data can be passed along as a Promise instead.",
     },
   ],
   takeaways: [
@@ -209,7 +233,8 @@ export function fetchData(url: string): Promise<unknown> {
     "It reads data, and something else has to fetch and cache it.",
   ],
   quickReview: {
-    definition: "use reads a context or a Promise during rendering, suspending while a Promise is pending.",
+    definition:
+      "use reads a context or a Promise during rendering, suspending while a Promise is pending.",
     keyPoints: [
       "It is not a Hook, though it must be in a component or Hook.",
       "Conditions and loops are allowed.",
@@ -222,7 +247,10 @@ export function fetchData(url: string): Promise<unknown> {
       title: "Reading a stable Promise",
       language: "tsx",
       code: `const user = use(userPromise);`,
-      typecheckContext: { before: `import { use } from "react";\nexport function Profile({ userPromise }: { userPromise: Promise<string> }) {`, after: "return <p>{user}</p>;\n}" },
+      typecheckContext: {
+        before: `import { use } from "react";\nexport function Profile({ userPromise }: { userPromise: Promise<string> }) {`,
+        after: "return <p>{user}</p>;\n}",
+      },
       description: "The Promise is a prop, so it stays the same between renders.",
     },
     commonMistakes: [
@@ -230,13 +258,17 @@ export function fetchData(url: string): Promise<unknown> {
       "Wrapping it in try and catch.",
       "Reading context with it in a Server Component.",
     ],
-    interviewTrap: "“Is use a Hook?” No. It can be called conditionally, although it still has to be called within a component or Hook.",
+    interviewTrap:
+      "“Is use a Hook?” No. It can be called conditionally, although it still has to be called within a component or Hook.",
     takeaway: "use only reads a resource, and the resource has to be stable before you read it.",
   },
   sources: [
     { label: "use reference", href: "https://react.dev/reference/react/use" },
     { label: "React 19 release notes", href: "https://react.dev/blog/2024/12/05/react-19" },
-    { label: "Server Components reference", href: "https://react.dev/reference/rsc/server-components" },
+    {
+      label: "Server Components reference",
+      href: "https://react.dev/reference/rsc/server-components",
+    },
     { label: "React 19.3 release notes", href: "https://react.dev/blog/2026/09/09/react-19-3" },
   ],
-};
+}

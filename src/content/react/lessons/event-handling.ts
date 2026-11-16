@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -31,7 +31,8 @@ export default function LikeButton() {
     </button>
   );
 }`,
-          description: "By convention, the handler is named handle followed by the event. Use a native button, which is already focusable and responds to Enter and Space.",
+          description:
+            "By convention, the handler is named handle followed by the event. Use a native button, which is already focusable and responds to Enter and Space.",
         },
       ],
     },
@@ -64,7 +65,8 @@ export default function Toolbar() {
 
   return <ActionButton onAction={handleExport}>Print this page</ActionButton>;
 }`,
-          description: "ActionButton owns the styling and behavior of a button, while Toolbar owns the meaning. Calling a browser API is fine here, because handlers do not run during rendering.",
+          description:
+            "ActionButton owns the styling and behavior of a button, while Toolbar owns the meaning. Calling a browser API is fine here, because handlers do not run during rendering.",
         },
       ],
     },
@@ -79,9 +81,19 @@ export default function Toolbar() {
         heading: "The order handlers run in",
         context: "This follows a click on a button inside a clickable card.",
         steps: [
-          { id: "capture", title: "Capture phase", description: "Any onClickCapture handlers run from the top down, even if a child later stops propagation." },
+          {
+            id: "capture",
+            title: "Capture phase",
+            description:
+              "Any onClickCapture handlers run from the top down, even if a child later stops propagation.",
+          },
           { id: "target", title: "Target", description: "The clicked button’s onClick runs." },
-          { id: "bubble", title: "Bubbling", description: "Each ancestor’s onClick runs from the bottom up, unless propagation was stopped." },
+          {
+            id: "bubble",
+            title: "Bubbling",
+            description:
+              "Each ancestor’s onClick runs from the bottom up, unless propagation was stopped.",
+          },
         ],
         note: "Capture handlers are mainly useful for routers and analytics, and most application code only uses the bubbling handlers.",
       },
@@ -113,7 +125,8 @@ export default function SearchCard({ onOpen }: { onOpen: () => void }) {
     </section>
   );
 }`,
-          description: "preventDefault keeps the form from reloading the page. stopPropagation keeps Clear from also triggering the section’s onOpen.",
+          description:
+            "preventDefault keeps the form from reloading the page. stopPropagation keeps Clear from also triggering the section’s onOpen.",
         },
       ],
     },
@@ -130,58 +143,71 @@ export default function SearchCard({ onOpen }: { onOpen: () => void }) {
     {
       id: "calling-handler",
       heading: "Calling the handler instead of passing it",
-      problem: "onClick={handleClick()} looks like it is wiring up the function. It actually runs the function during every render, and if that handler sets state, the result can be an infinite render loop.",
-      correction: "Pass the function itself. To supply arguments, wrap it, as in onClick={() => handleDelete(id)}.",
+      problem:
+        "onClick={handleClick()} looks like it is wiring up the function. It actually runs the function during every render, and if that handler sets state, the result can be an infinite render loop.",
+      correction:
+        "Pass the function itself. To supply arguments, wrap it, as in onClick={() => handleDelete(id)}.",
     },
     {
       id: "clickable-div",
       heading: "Attaching onClick to a div instead of using a button",
-      problem: "A div with onClick responds to a mouse, but it is not focusable, does not respond to Enter or Space, and is not announced as a button. Keyboard and assistive technology users cannot operate it.",
+      problem:
+        "A div with onClick responds to a mouse, but it is not focusable, does not respond to Enter or Space, and is not announced as a button. Keyboard and assistive technology users cannot operate it.",
       correction: "Use a native button or link, and style it as needed.",
     },
     {
       id: "confusing-stop-and-prevent",
       heading: "Mixing up stopPropagation and preventDefault",
-      problem: "Calling stopPropagation in a form’s submit handler does not stop the page reloading, because the browser’s default action is separate from event bubbling. The reverse confusion leaves parent handlers still firing.",
-      correction: "Use preventDefault to stop browser behavior, and stopPropagation to stop ancestors from handling the event.",
+      problem:
+        "Calling stopPropagation in a form’s submit handler does not stop the page reloading, because the browser’s default action is separate from event bubbling. The reverse confusion leaves parent handlers still firing.",
+      correction:
+        "Use preventDefault to stop browser behavior, and stopPropagation to stop ancestors from handling the event.",
     },
     {
       id: "effect-for-event",
       heading: "Using an Effect to respond to an interaction",
-      problem: "Setting a flag in a click handler and sending a request from an Effect that watches the flag adds an extra render and an indirect path. It can also re-send the request if the Effect runs again for another reason.",
-      correction: "Do the work directly in the event handler, since you already know why it is happening.",
+      problem:
+        "Setting a flag in a click handler and sending a request from an Effect that watches the flag adds an extra render and an indirect path. It can also re-send the request if the Effect runs again for another reason.",
+      correction:
+        "Do the work directly in the event handler, since you already know why it is happening.",
     },
   ],
   interview: [
     {
       id: "pass-vs-call",
       question: "What is the difference between onClick={fn} and onClick={fn()}?",
-      answer: "The first passes the function for React to call on click. The second calls it during rendering and passes the return value, which is usually undefined. If that function also sets state, it can cause an infinite render loop.",
+      answer:
+        "The first passes the function for React to call on click. The second calls it during rendering and passes the return value, which is usually undefined. If that function also sets state, it can cause an infinite render loop.",
     },
     {
       id: "bubbling",
       question: "How does event propagation work in React?",
-      answer: "Events bubble from the target up through ancestors, so parent handlers also run. A capture phase runs first from the top down through handlers such as onClickCapture. stopPropagation halts bubbling, and onScroll does not bubble in React.",
+      answer:
+        "Events bubble from the target up through ancestors, so parent handlers also run. A capture phase runs first from the top down through handlers such as onClickCapture. stopPropagation halts bubbling, and onScroll does not bubble in React.",
     },
     {
       id: "stop-vs-prevent",
       question: "What is the difference between stopPropagation and preventDefault?",
-      answer: "stopPropagation prevents ancestors’ handlers from running. preventDefault stops the browser’s built-in action, such as submitting a form or following a link. They address different things, so calling one does not imply the other.",
+      answer:
+        "stopPropagation prevents ancestors’ handlers from running. preventDefault stops the browser’s built-in action, such as submitting a form or following a link. They address different things, so calling one does not imply the other.",
     },
     {
       id: "handler-vs-effect",
       question: "How do you decide between an event handler and an Effect?",
-      answer: "I ask why the code runs. If it is caused by a specific user action, it goes in the handler. If it must run because the component is on screen, to stay synchronized with something outside React, it goes in an Effect.",
+      answer:
+        "I ask why the code runs. If it is caused by a specific user action, it goes in the handler. If it must run because the component is on screen, to stay synchronized with something outside React, it goes in an Effect.",
     },
     {
       id: "state-in-handler",
       question: "Can an event handler call a state setter and then read the new value?",
-      answer: "Not from the state variable in that same call. The setter requests a render with the next value, and the handler keeps the snapshot from the render that created it. If you need the next value immediately, compute it into a local variable first.",
+      answer:
+        "Not from the state variable in that same call. The setter requests a render with the next value, and the handler keeps the snapshot from the render that created it. If you need the next value immediately, compute it into a local variable first.",
     },
     {
       id: "naming-handlers",
       question: "Why are handler props named onSomething and functions named handleSomething?",
-      answer: "It is a convention rather than a requirement. It separates the prop that receives a handler from the function that implements it, and it lets a prop name describe the app’s meaning, such as onPlay, instead of the browser event.",
+      answer:
+        "It is a convention rather than a requirement. It separates the prop that receives a handler from the function that implements it, and it lets a prop name describe the app’s meaning, such as onPlay, instead of the browser event.",
     },
   ],
   takeaways: [
@@ -191,7 +217,8 @@ export default function SearchCard({ onOpen }: { onOpen: () => void }) {
     "Use native interactive elements so keyboards work without extra code.",
   ],
   quickReview: {
-    definition: "An event handler is a function you pass to an element, which React runs in response to an interaction.",
+    definition:
+      "An event handler is a function you pass to an element, which React runs in response to an interaction.",
     keyPoints: [
       "onClick={fn} passes the function, and onClick={fn()} calls it too early.",
       "Events bubble up, and capture handlers run first.",
@@ -210,19 +237,25 @@ export default function SearchCard({ onOpen }: { onOpen: () => void }) {
     </button>
   );
 }`,
-      description: "The arrow function delays the call until the click, and it supplies the argument.",
+      description:
+        "The arrow function delays the call until the click, and it supplies the argument.",
     },
     commonMistakes: [
       "Writing onClick={save()} and running it on every render.",
       "Using a div with onClick instead of a button.",
       "Watching a flag in an Effect to respond to a click.",
     ],
-    interviewTrap: "“Does stopPropagation stop a form from submitting?” No. Bubbling and browser default behavior are separate, so that needs preventDefault.",
-    takeaway: "Handlers run because of what the user did, which is what makes them the right place for side effects.",
+    interviewTrap:
+      "“Does stopPropagation stop a form from submitting?” No. Bubbling and browser default behavior are separate, so that needs preventDefault.",
+    takeaway:
+      "Handlers run because of what the user did, which is what makes them the right place for side effects.",
   },
   sources: [
     { label: "Responding to Events", href: "https://react.dev/learn/responding-to-events" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
     { label: "State as a Snapshot", href: "https://react.dev/learn/state-as-a-snapshot" },
   ],
-};
+}

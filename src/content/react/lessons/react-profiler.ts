@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -21,10 +21,26 @@ export const lesson: LessonArticle = {
         heading: "A simple profiling session",
         context: "This assumes you have a specific interaction that feels slow.",
         steps: [
-          { id: "start", title: "Start recording", description: "Begin in the Profiler panel, right before the interaction." },
-          { id: "act", title: "Perform the interaction once", description: "Type a character, or open the panel. Keep it small." },
-          { id: "stop", title: "Stop, and look at commits", description: "Look for commits that took a long time." },
-          { id: "inspect", title: "Inspect the expensive components", description: "See which rendered, how long they took, and why." },
+          {
+            id: "start",
+            title: "Start recording",
+            description: "Begin in the Profiler panel, right before the interaction.",
+          },
+          {
+            id: "act",
+            title: "Perform the interaction once",
+            description: "Type a character, or open the panel. Keep it small.",
+          },
+          {
+            id: "stop",
+            title: "Stop, and look at commits",
+            description: "Look for commits that took a long time.",
+          },
+          {
+            id: "inspect",
+            title: "Inspect the expensive components",
+            description: "See which rendered, how long they took, and why.",
+          },
         ],
         note: "Development builds are slower than production. Use this to find relative costs, and then confirm with a profiling or production build.",
       },
@@ -80,41 +96,50 @@ export default function App() {
     </Profiler>
   );
 }`,
-          description: "actualDuration is the time spent on this update. baseDuration estimates re-rendering the whole subtree without optimizations. If the first is well below the second, memoization is helping.",
+          description:
+            "actualDuration is the time spent on this update. baseDuration estimates re-rendering the whole subtree without optimizations. If the first is well below the second, memoization is helping.",
         },
       ],
-      closing: "phase says mount, update, or nested-update. startTime and commitTime are also available, and all profilers in one commit share the same commitTime.",
+      closing:
+        "phase says mount, update, or nested-update. startTime and commitTime are also available, and all profilers in one commit share the same commitTime.",
     },
   ],
   mistakes: [
     {
       id: "profile-dev-only",
       heading: "Treating development timings as real numbers",
-      problem: "Development builds include extra checks, so a 40 ms render might be far less in production. Reporting those numbers as actual costs can send you after a problem that users never have.",
-      correction: "Use development profiling to compare, then confirm with a profiling or production build.",
+      problem:
+        "Development builds include extra checks, so a 40 ms render might be far less in production. Reporting those numbers as actual costs can send you after a problem that users never have.",
+      correction:
+        "Use development profiling to compare, then confirm with a profiling or production build.",
     },
     {
       id: "long-recordings",
       heading: "Recording long sessions",
-      problem: "A minute of clicking produces many commits with no clear link to any action. Finding the cause becomes guesswork, and the important commit can be lost among everything else.",
+      problem:
+        "A minute of clicking produces many commits with no clear link to any action. Finding the cause becomes guesswork, and the important commit can be lost among everything else.",
       correction: "Record one small interaction at a time.",
     },
     {
       id: "chasing-renders",
       heading: "Treating every render in the chart as a bug",
-      problem: "Seeing many bars creates an urge to remove them all. Many will be cheap, so preventing them adds memoization that saves no time you could actually feel.",
+      problem:
+        "Seeing many bars creates an urge to remove them all. Many will be cheap, so preventing them adds memoization that saves no time you could actually feel.",
       correction: "Focus on the wide bars, and on commits that take long enough to matter.",
     },
     {
       id: "profiler-production",
       heading: "Leaving Profiler in production and expecting data",
-      problem: "Profiler’s callback does not produce data in a standard production build, since profiling is disabled there by default. Teams may believe they are collecting metrics, when nothing is arriving.",
-      correction: "Use a profiling build where you need this, and check your framework’s documentation.",
+      problem:
+        "Profiler’s callback does not produce data in a standard production build, since profiling is disabled there by default. Teams may believe they are collecting metrics, when nothing is arriving.",
+      correction:
+        "Use a profiling build where you need this, and check your framework’s documentation.",
     },
     {
       id: "ignoring-browser",
       heading: "Only looking at React’s tools",
-      problem: "The Profiler shows only React’s work. If an interaction’s cost is layout, paint, or a third-party script, the chart may look fine while the page still feels slow, and you may stop looking.",
+      problem:
+        "The Profiler shows only React’s work. If an interaction’s cost is layout, paint, or a third-party script, the chart may look fine while the page still feels slow, and you may stop looking.",
       correction: "Also record in the browser’s Performance panel.",
     },
   ],
@@ -122,27 +147,32 @@ export default function App() {
     {
       id: "pr-what",
       question: "What does the React DevTools Profiler show?",
-      answer: "For a recorded interaction, it shows each commit, the components that rendered, how long each took, and, when enabled, why each rendered. It helps you find expensive components and unnecessary work, and it covers only React’s rendering.",
+      answer:
+        "For a recorded interaction, it shows each commit, the components that rendered, how long each took, and, when enabled, why each rendered. It helps you find expensive components and unnecessary work, and it covers only React’s rendering.",
     },
     {
       id: "pr-approach",
       question: "How would you use the Profiler to investigate a slow interaction?",
-      answer: "Record just that interaction, look for the commits that took longest, then find the widest components and check why they rendered. Often the fix is moving state or memoizing one expensive part. Then I would record again to confirm the improvement.",
+      answer:
+        "Record just that interaction, look for the commits that took longest, then find the widest components and check why they rendered. Often the fix is moving state or memoizing one expensive part. Then I would record again to confirm the improvement.",
     },
     {
       id: "pr-actual-base",
       question: "What is the difference between actualDuration and baseDuration?",
-      answer: "actualDuration is the time spent rendering this update. baseDuration estimates how long re-rendering the whole subtree would take without optimizations. Comparing them shows whether memoization is helping, since actual should be well below base after the first render.",
+      answer:
+        "actualDuration is the time spent rendering this update. baseDuration estimates how long re-rendering the whole subtree would take without optimizations. Comparing them shows whether memoization is helping, since actual should be well below base after the first render.",
     },
     {
       id: "pr-prod",
       question: "Can you profile a production build?",
-      answer: "Not with a standard production build, since profiling is disabled for its overhead. A special profiling build, using react-dom/profiling, enables it, and some frameworks have built-in support. Development builds work too, but they inflate the timings.",
+      answer:
+        "Not with a standard production build, since profiling is disabled for its overhead. A special profiling build, using react-dom/profiling, enables it, and some frameworks have built-in support. Development builds work too, but they inflate the timings.",
     },
     {
       id: "pr-vs-performance",
       question: "When would you use the browser’s Performance panel rather than the Profiler?",
-      answer: "When the cause might not be React, such as layout, paint, or other scripts. It shows the whole picture for the main thread, and React Performance tracks can place React’s phases on that timeline. I often start there, then use the Profiler for details.",
+      answer:
+        "When the cause might not be React, such as layout, paint, or other scripts. It shows the whole picture for the main thread, and React Performance tracks can place React’s phases on that timeline. I often start there, then use the Profiler for details.",
     },
   ],
   takeaways: [
@@ -152,7 +182,8 @@ export default function App() {
     "The Profiler shows only React’s work, so check the browser’s tools as well.",
   ],
   quickReview: {
-    definition: "The React DevTools Profiler records which components rendered during an interaction, how long they took, and why.",
+    definition:
+      "The React DevTools Profiler records which components rendered during an interaction, how long they took, and why.",
     keyPoints: [
       "It requires development or a profiling build.",
       "The Profiler component measures in code.",
@@ -167,20 +198,29 @@ export default function App() {
       code: `<Profiler id="app" onRender={handleRender}>
   <App />
 </Profiler>`,
-      typecheckContext: { before: `import { Profiler, type ProfilerOnRenderCallback, type ReactNode } from "react";\ndeclare const handleRender: ProfilerOnRenderCallback;\ndeclare function App(): ReactNode;\nexport const element = (`, after: ");" },
-      description: "React calls handleRender with timings each time something in this tree updates.",
+      typecheckContext: {
+        before: `import { Profiler, type ProfilerOnRenderCallback, type ReactNode } from "react";\ndeclare const handleRender: ProfilerOnRenderCallback;\ndeclare function App(): ReactNode;\nexport const element = (`,
+        after: ");",
+      },
+      description:
+        "React calls handleRender with timings each time something in this tree updates.",
     },
     commonMistakes: [
       "Treating development timings as real numbers.",
       "Trying to remove every render shown.",
       "Stopping at the Profiler when the browser is the real cost.",
     ],
-    interviewTrap: "“Does the Profiler work in a normal production build?” No. Profiling is disabled by default, and it needs a profiling build.",
-    takeaway: "Let measurements choose what you fix, and record again to confirm that you fixed it.",
+    interviewTrap:
+      "“Does the Profiler work in a normal production build?” No. Profiling is disabled by default, and it needs a profiling build.",
+    takeaway:
+      "Let measurements choose what you fix, and record again to confirm that you fixed it.",
   },
   sources: [
     { label: "Profiler reference", href: "https://react.dev/reference/react/Profiler" },
     { label: "React Developer Tools", href: "https://react.dev/learn/react-developer-tools" },
-    { label: "React Performance tracks", href: "https://react.dev/reference/dev-tools/react-performance-tracks" },
+    {
+      label: "React Performance tracks",
+      href: "https://react.dev/reference/dev-tools/react-performance-tracks",
+    },
   ],
-};
+}

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -12,11 +12,25 @@ export const lesson: LessonArticle = {
       ],
       visual: {
         heading: "One component instance over time",
-        context: "This shows the path of a single instance, from appearing on screen to being removed.",
+        context:
+          "This shows the path of a single instance, from appearing on screen to being removed.",
         steps: [
-          { id: "mount", title: "Mount", description: "The instance is added to the tree, and its state is initialized." },
-          { id: "update", title: "Update", description: "It renders again with new props or state. This can repeat any number of times." },
-          { id: "unmount", title: "Unmount", description: "It is removed from the tree, and its state is destroyed." },
+          {
+            id: "mount",
+            title: "Mount",
+            description: "The instance is added to the tree, and its state is initialized.",
+          },
+          {
+            id: "update",
+            title: "Update",
+            description:
+              "It renders again with new props or state. This can repeat any number of times.",
+          },
+          {
+            id: "unmount",
+            title: "Unmount",
+            description: "It is removed from the tree, and its state is destroyed.",
+          },
         ],
         note: "A render is not always an update to the DOM. Also, identity decides whether an instance is kept, so a changed key causes an unmount and a new mount.",
       },
@@ -58,7 +72,8 @@ export default function Panel() {
     </div>
   );
 }`,
-          description: "Hiding the counter unmounts it, and showing it again mounts a new instance that starts at 0.",
+          description:
+            "Hiding the counter unmounts it, and showing it again mounts a new instance that starts at 0.",
         },
       ],
     },
@@ -73,12 +88,20 @@ export default function Panel() {
         {
           id: "component-lifecycle",
           title: "Component lifecycle",
-          items: ["Mount, update, and unmount.", "Describes one instance on screen.", "Happens once per instance, apart from updates."],
+          items: [
+            "Mount, update, and unmount.",
+            "Describes one instance on screen.",
+            "Happens once per instance, apart from updates.",
+          ],
         },
         {
           id: "effect-lifecycle",
           title: "Effect lifecycle",
-          items: ["Start and stop synchronizing.", "Describes one connection to an outside system.", "May run many times while mounted."],
+          items: [
+            "Start and stop synchronizing.",
+            "Describes one connection to an outside system.",
+            "May run many times while mounted.",
+          ],
         },
       ],
       examples: [
@@ -101,7 +124,8 @@ export default function PageTitle({ title }: { title: string }) {
 
   return <h1>{title}</h1>;
 }`,
-          description: "This does not ask whether the component is mounting or updating. It says how to start for this title and how to stop, and React repeats that as the title changes.",
+          description:
+            "This does not ask whether the component is mounting or updating. It says how to start for this title and how to stop, and React repeats that as the title changes.",
         },
       ],
     },
@@ -118,58 +142,72 @@ export default function PageTitle({ title }: { title: string }) {
     {
       id: "effect-as-mount",
       heading: "Treating useEffect with [] as a mount callback",
-      problem: "Reading it as run once on mount encourages leaving out dependencies, so the Effect uses stale values. It also misleads in development, where Strict Mode runs the setup and cleanup cycle an extra time.",
-      correction: "List what the Effect uses, and write it to start and stop safely any number of times.",
+      problem:
+        "Reading it as run once on mount encourages leaving out dependencies, so the Effect uses stale values. It also misleads in development, where Strict Mode runs the setup and cleanup cycle an extra time.",
+      correction:
+        "List what the Effect uses, and write it to start and stop safely any number of times.",
     },
     {
       id: "class-mapping",
       heading: "Mapping class lifecycle methods onto Hooks one by one",
-      problem: "Looking for the Hook version of each old lifecycle method splits one concern across several places. A subscription’s setup, update, and teardown are one idea, and thinking in methods scatters them.",
-      correction: "Group code by what it synchronizes, with one Effect for each independent process.",
+      problem:
+        "Looking for the Hook version of each old lifecycle method splits one concern across several places. A subscription’s setup, update, and teardown are one idea, and thinking in methods scatters them.",
+      correction:
+        "Group code by what it synchronizes, with one Effect for each independent process.",
     },
     {
       id: "expecting-state-to-survive",
       heading: "Expecting state to survive an unmount",
-      problem: "A form inside a conditional seems to forget its contents after being hidden. That is correct behavior rather than a bug, because unmounting destroys the instance, including its state.",
-      correction: "Lift the state above the condition if it must survive, or hide the element with CSS and keep it mounted.",
+      problem:
+        "A form inside a conditional seems to forget its contents after being hidden. That is correct behavior rather than a bug, because unmounting destroys the instance, including its state.",
+      correction:
+        "Lift the state above the condition if it must survive, or hide the element with CSS and keep it mounted.",
     },
     {
       id: "update-means-effect",
       heading: "Assuming every update re-runs every Effect",
-      problem: "An Effect with a dependency array does not run on each update, only when a listed value has changed. Assuming otherwise leads to confusion over why it did not run, or to removing the array altogether.",
-      correction: "Read the dependency list as the reason the Effect re-synchronizes, and keep it accurate.",
+      problem:
+        "An Effect with a dependency array does not run on each update, only when a listed value has changed. Assuming otherwise leads to confusion over why it did not run, or to removing the array altogether.",
+      correction:
+        "Read the dependency list as the reason the Effect re-synchronizes, and keep it accurate.",
     },
   ],
   interview: [
     {
       id: "phases",
       question: "What are the phases of a component’s lifecycle?",
-      answer: "Mounting, when an instance is added to the tree and its state is created. Updating, when it renders again with new props or state, which can repeat. Unmounting, when it is removed and its state is destroyed.",
+      answer:
+        "Mounting, when an instance is added to the tree and its state is created. Updating, when it renders again with new props or state, which can repeat. Unmounting, when it is removed and its state is destroyed.",
     },
     {
       id: "effect-vs-lifecycle",
       question: "Why shouldn’t you think of useEffect as lifecycle methods?",
-      answer: "An Effect describes synchronizing with something outside React: how to start and how to stop. That cycle can repeat while the component is mounted. Thinking in mount and unmount leads to missing dependency updates and to logic split across several ideas.",
+      answer:
+        "An Effect describes synchronizing with something outside React: how to start and how to stop. That cycle can repeat while the component is mounted. Thinking in mount and unmount leads to missing dependency updates and to logic split across several ideas.",
     },
     {
       id: "strict-remount",
       question: "Why does an Effect with an empty array sometimes run twice?",
-      answer: "In development, Strict Mode adds an extra setup and cleanup cycle on mount to test whether cleanup works. It does not happen in production. The fix is correct cleanup, not a flag that prevents the second run.",
+      answer:
+        "In development, Strict Mode adds an extra setup and cleanup cycle on mount to test whether cleanup works. It does not happen in production. The fix is correct cleanup, not a flag that prevents the second run.",
     },
     {
       id: "force-remount",
       question: "How can you force a component to remount?",
-      answer: "Change its key. A different key gives it a new identity, so React unmounts the old instance and mounts a fresh one with new state. It is a clean way to reset a form when the record it edits changes.",
+      answer:
+        "Change its key. A different key gives it a new identity, so React unmounts the old instance and mounts a fresh one with new state. It is a clean way to reset a form when the record it edits changes.",
     },
     {
       id: "when-state-lost",
       question: "When does a component lose its state?",
-      answer: "When it unmounts. That happens if a condition removes it, if a different component type appears at its position, if an ancestor changes type, or if its key changes. Moving position among siblings without keys can also do it.",
+      answer:
+        "When it unmounts. That happens if a condition removes it, if a different component type appears at its position, if an ancestor changes type, or if its key changes. Moving position among siblings without keys can also do it.",
     },
     {
       id: "render-not-mount",
       question: "Is every render of a component a mount?",
-      answer: "No. The first render of an instance is its mount, and later renders are updates to the same instance, with state preserved. Confusing the two leads to surprises, such as expecting useState’s initial value to apply again.",
+      answer:
+        "No. The first render of an instance is its mount, and later renders are updates to the same instance, with state preserved. Confusing the two leads to surprises, such as expecting useState’s initial value to apply again.",
     },
   ],
   takeaways: [
@@ -179,7 +217,8 @@ export default function PageTitle({ title }: { title: string }) {
     "Effects start and stop synchronizing, which is separate from the component lifecycle.",
   ],
   quickReview: {
-    definition: "A component instance mounts, updates through re-renders, and unmounts, and its state lasts exactly that long.",
+    definition:
+      "A component instance mounts, updates through re-renders, and unmounts, and its state lasts exactly that long.",
     keyPoints: [
       "Mount creates state, and unmount destroys it.",
       "A changed key means unmount and a fresh mount.",
@@ -205,12 +244,19 @@ export default function Page({ recordId }: { recordId: string }) {
       "Expecting state to survive being conditionally removed.",
       "Looking for a one-to-one Hook for each class lifecycle method.",
     ],
-    interviewTrap: "“Is useEffect(fn, []) the same as componentDidMount?” Not as a mental model. It describes synchronization, and Strict Mode runs extra cycles in development.",
+    interviewTrap:
+      "“Is useEffect(fn, []) the same as componentDidMount?” Not as a mental model. It describes synchronization, and Strict Mode runs extra cycles in development.",
     takeaway: "Use lifecycle words to describe instances, and start and stop to describe Effects.",
   },
   sources: [
-    { label: "Lifecycle of Reactive Effects", href: "https://react.dev/learn/lifecycle-of-reactive-effects" },
-    { label: "Preserving and Resetting State", href: "https://react.dev/learn/preserving-and-resetting-state" },
+    {
+      label: "Lifecycle of Reactive Effects",
+      href: "https://react.dev/learn/lifecycle-of-reactive-effects",
+    },
+    {
+      label: "Preserving and Resetting State",
+      href: "https://react.dev/learn/preserving-and-resetting-state",
+    },
     { label: "useEffect reference", href: "https://react.dev/reference/react/useEffect" },
   ],
-};
+}

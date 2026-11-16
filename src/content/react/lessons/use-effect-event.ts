@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -56,7 +56,8 @@ export default function ChatRoom({ roomId, isMuted }: { roomId: string; isMuted:
 
   return <h2>Room: {roomId}</h2>;
 }`,
-          description: "Changing roomId reconnects, while changing isMuted does not. When the event fires, it still reads the current isMuted. This stand-in cancels its pending event on disconnect, so an old connection cannot notify after cleanup.",
+          description:
+            "Changing roomId reconnects, while changing isMuted does not. When the event fires, it still reads the current isMuted. This stand-in cancels its pending event on disconnect, so an old connection cannot notify after cleanup.",
         },
       ],
     },
@@ -72,7 +73,8 @@ export default function ChatRoom({ roomId, isMuted }: { roomId: string; isMuted:
         "Do not call it during rendering, and do not pass it to other components or Hooks.",
         "Do not list it in a dependency array.",
       ],
-      closing: "Its identity is deliberately not stable, and it changes on every render. That way, adding it to a dependency array makes the Effect re-run on each render, which reveals the mistake.",
+      closing:
+        "Its identity is deliberately not stable, and it changes on every render. That way, adding it to a dependency array makes the Effect re-run on each render, which reveals the mistake.",
     },
     {
       id: "not-a-dependency-escape",
@@ -84,12 +86,20 @@ export default function ChatRoom({ roomId, isMuted }: { roomId: string; isMuted:
         {
           id: "stays-dependency",
           title: "Keep as a dependency",
-          items: ["The connection’s server URL or room.", "A value that changes what the Effect sets up.", "Anything where a change should restart the work."],
+          items: [
+            "The connection’s server URL or room.",
+            "A value that changes what the Effect sets up.",
+            "Anything where a change should restart the work.",
+          ],
         },
         {
           id: "effect-event",
           title: "Read in an Effect Event",
-          items: ["A notification preference read when an event fires.", "A theme used only to style a message.", "A value used for logging at the moment something happens."],
+          items: [
+            "A notification preference read when an event fires.",
+            "A theme used only to style a message.",
+            "A value used for logging at the moment something happens.",
+          ],
         },
       ],
     },
@@ -105,64 +115,77 @@ export default function ChatRoom({ roomId, isMuted }: { roomId: string; isMuted:
     {
       id: "hiding-dependencies",
       heading: "Using it to avoid listing a real dependency",
-      problem: "Wrapping logic in an Effect Event because the linter complained can silence the warning for a value that should restart the Effect. The Effect then stops re-synchronizing, which is the same bug as omitting the dependency.",
+      problem:
+        "Wrapping logic in an Effect Event because the linter complained can silence the warning for a value that should restart the Effect. The Effect then stops re-synchronizing, which is the same bug as omitting the dependency.",
       correction: "Ask whether a change should restart the work. If yes, keep it as a dependency.",
     },
     {
       id: "in-dependency-array",
       heading: "Listing the Effect Event as a dependency",
-      problem: "Adding it to the array looks like the correct habit. The lint rule reports it, and because its identity changes every render, the Effect would re-run on each render.",
+      problem:
+        "Adding it to the array looks like the correct habit. The lint rule reports it, and because its identity changes every render, the Effect would re-run on each render.",
       correction: "Leave it out of the array. It is designed not to be a dependency.",
     },
     {
       id: "calling-from-handlers",
       heading: "Calling it from an event handler or passing it as a prop",
-      problem: "It can seem like a general way to read the latest value in any callback. The lint rule rejects this, because it can only be called from Effects and Effect Events.",
-      correction: "Use an ordinary function for event handlers, since those already see the latest values for their render.",
+      problem:
+        "It can seem like a general way to read the latest value in any callback. The lint rule rejects this, because it can only be called from Effects and Effect Events.",
+      correction:
+        "Use an ordinary function for event handlers, since those already see the latest values for their render.",
     },
     {
       id: "calling-during-render",
       heading: "Calling it during rendering",
-      problem: "Calling it while rendering reads values through a function that exists for later events, so the lint rule reports that it cannot be called during rendering. It serves no purpose there, since rendering already has the current values.",
+      problem:
+        "Calling it while rendering reads values through a function that exists for later events, so the lint rule reports that it cannot be called during rendering. It serves no purpose there, since rendering already has the current values.",
       correction: "Read values directly when rendering, and call Effect Events only from Effects.",
     },
     {
       id: "wrong-version",
       heading: "Assuming it exists in every React version",
-      problem: "Copying this pattern into a project on an older React version fails because the export does not exist there. Examples online may also show older experimental import names.",
-      correction: "Check the installed version, and import useEffectEvent from react on 19.2 or newer.",
+      problem:
+        "Copying this pattern into a project on an older React version fails because the export does not exist there. Examples online may also show older experimental import names.",
+      correction:
+        "Check the installed version, and import useEffectEvent from react on 19.2 or newer.",
     },
   ],
   interview: [
     {
       id: "uee-what",
       question: "What problem does useEffectEvent solve?",
-      answer: "It lets an Effect read the latest props or state without re-synchronizing when they change. So a chat connection can reconnect on room changes while reading a mute setting only when the connected event fires.",
+      answer:
+        "It lets an Effect read the latest props or state without re-synchronizing when they change. So a chat connection can reconnect on room changes while reading a mute setting only when the connected event fires.",
     },
     {
       id: "uee-reactive",
       question: "How do you decide between a dependency and an Effect Event?",
-      answer: "I ask whether the Effect should restart when the value changes. If the value determines what is synchronized, it is a dependency. If it is only read at the moment something happens, it belongs in an Effect Event.",
+      answer:
+        "I ask whether the Effect should restart when the value changes. If the value determines what is synchronized, it is a dependency. If it is only read at the moment something happens, it belongs in an Effect Event.",
     },
     {
       id: "uee-rules",
       question: "Where can an Effect Event be called?",
-      answer: "Only from inside Effects or other Effect Events in the same component. It cannot be called during rendering, passed to other components, or used as an ordinary event handler. The React Hooks lint rule checks this.",
+      answer:
+        "Only from inside Effects or other Effect Events in the same component. It cannot be called during rendering, passed to other components, or used as an ordinary event handler. The React Hooks lint rule checks this.",
     },
     {
       id: "uee-identity",
       question: "Does useEffectEvent return a stable function?",
-      answer: "No. Its identity intentionally changes on every render. It should never be in a dependency array, and if someone adds it, the Effect re-runs on every render, which makes the mistake visible rather than hiding it.",
+      answer:
+        "No. Its identity intentionally changes on every render. It should never be in a dependency array, and if someone adds it, the Effect re-runs on every render, which makes the mistake visible rather than hiding it.",
     },
     {
       id: "uee-vs-ref",
       question: "How does this compare with storing the latest value in a ref?",
-      answer: "A ref updated in an Effect was the common workaround, and it needs manual syncing. useEffectEvent expresses the intent directly and is understood by the lint rule. On versions without it, a ref is still the practical option.",
+      answer:
+        "A ref updated in an Effect was the common workaround, and it needs manual syncing. useEffectEvent expresses the intent directly and is understood by the lint rule. On versions without it, a ref is still the practical option.",
     },
     {
       id: "uee-handler",
       question: "How is an Effect Event different from a regular event handler?",
-      answer: "An event handler runs because a user interacted, and it is passed to elements. An Effect Event is triggered by something inside an Effect, such as a timer or a connection. Each reads current values, but they serve different triggers and have different rules.",
+      answer:
+        "An event handler runs because a user interacted, and it is passed to elements. An Effect Event is triggered by something inside an Effect, such as a timer or a connection. Each reads current values, but they serve different triggers and have different rules.",
     },
   ],
   takeaways: [
@@ -172,7 +195,8 @@ export default function ChatRoom({ roomId, isMuted }: { roomId: string; isMuted:
     "It is not a tool for hiding real dependencies.",
   ],
   quickReview: {
-    definition: "useEffectEvent creates a function an Effect can call to read the latest values without those values being dependencies.",
+    definition:
+      "useEffectEvent creates a function an Effect can call to read the latest values without those values being dependencies.",
     keyPoints: [
       "It is available from react in 19.2 and newer.",
       "Only Effects and other Effect Events may call it.",
@@ -190,7 +214,10 @@ useEffect(() => {
   const id = setInterval(() => onTick(), 1000);
   return () => clearInterval(id);
 }, []);`,
-      typecheckContext: { before: `import { useEffect, useEffectEvent } from "react";\ndeclare const log: (value: number) => void;\nexport function useExample(count: number) {`, after: "}" },
+      typecheckContext: {
+        before: `import { useEffect, useEffectEvent } from "react";\ndeclare const log: (value: number) => void;\nexport function useExample(count: number) {`,
+        after: "}",
+      },
       description: "The interval is never restarted, yet each tick logs the current count.",
     },
     commonMistakes: [
@@ -198,12 +225,16 @@ useEffect(() => {
       "Adding it to a dependency array.",
       "Calling it from an event handler.",
     ],
-    interviewTrap: "“Is useEffectEvent just a stable callback?” No. Its identity deliberately changes every render, and it can only be called from Effects.",
+    interviewTrap:
+      "“Is useEffectEvent just a stable callback?” No. Its identity deliberately changes every render, and it can only be called from Effects.",
     takeaway: "Ask one question: should this change restart the Effect?",
   },
   sources: [
     { label: "useEffectEvent reference", href: "https://react.dev/reference/react/useEffectEvent" },
     { label: "useEffect reference", href: "https://react.dev/reference/react/useEffect" },
-    { label: "Lifecycle of Reactive Effects", href: "https://react.dev/learn/lifecycle-of-reactive-effects" },
+    {
+      label: "Lifecycle of Reactive Effects",
+      href: "https://react.dev/learn/lifecycle-of-reactive-effects",
+    },
   ],
-};
+}

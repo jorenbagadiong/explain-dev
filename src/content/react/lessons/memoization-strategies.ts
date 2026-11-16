@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -14,7 +14,8 @@ export const lesson: LessonArticle = {
         "useCallback caches a function’s identity between renders.",
         "memo lets a component skip rendering when its props are unchanged.",
       ],
-      closing: "Each of these is an optimization and not a guarantee, so correct behavior must never depend on them.",
+      closing:
+        "Each of these is an optimization and not a guarantee, so correct behavior must never depend on them.",
     },
     {
       id: "how-they-work-together",
@@ -26,9 +27,21 @@ export const lesson: LessonArticle = {
         heading: "What it takes to skip a child’s render",
         context: "All three steps have to hold for React to skip the child.",
         steps: [
-          { id: "wrap", title: "Wrap the child in memo", description: "Otherwise it renders with its parent and never compares props." },
-          { id: "stable-values", title: "Keep object and array props stable", description: "useMemo, or passing primitives instead." },
-          { id: "stable-functions", title: "Keep function props stable", description: "useCallback, or declaring them outside the component." },
+          {
+            id: "wrap",
+            title: "Wrap the child in memo",
+            description: "Otherwise it renders with its parent and never compares props.",
+          },
+          {
+            id: "stable-values",
+            title: "Keep object and array props stable",
+            description: "useMemo, or passing primitives instead.",
+          },
+          {
+            id: "stable-functions",
+            title: "Keep function props stable",
+            description: "useCallback, or declaring them outside the component.",
+          },
         ],
         note: "A context the child reads, or its own state, can still cause it to render.",
       },
@@ -78,7 +91,8 @@ export default function Dashboard({ sales }: { sales: readonly Sale[] }) {
     </>
   );
 }`,
-          description: "Typing skips the calculation and the report. The props are primitives, so they compare easily, without needing to stabilize an object.",
+          description:
+            "Typing skips the calculation and the report. The props are primitives, so they compare easily, without needing to stabilize an object.",
         },
       ],
     },
@@ -126,7 +140,8 @@ export default function Dashboard() {
     </>
   );
 }`,
-          description: "Typing now only renders NoteField, so the report needs no memo. This also keeps working with no dependency lists to maintain.",
+          description:
+            "Typing now only renders NoteField, so the report needs no memo. This also keeps working with no dependency lists to maintain.",
         },
       ],
     },
@@ -143,31 +158,38 @@ export default function Dashboard() {
     {
       id: "half-strategy",
       heading: "Using only part of the strategy",
-      problem: "useCallback for a handler passed to a child that is not in memo does nothing, as the child renders with its parent regardless. The reverse, memo with an unstable prop, fails in the same way, and both add code.",
-      correction: "Decide what you are trying to skip, and make sure each required piece is in place.",
+      problem:
+        "useCallback for a handler passed to a child that is not in memo does nothing, as the child renders with its parent regardless. The reverse, memo with an unstable prop, fails in the same way, and both add code.",
+      correction:
+        "Decide what you are trying to skip, and make sure each required piece is in place.",
     },
     {
       id: "memo-by-default",
       heading: "Memoizing by default",
-      problem: "Writing useMemo and useCallback around everything feels safe, but it adds noise, and each dependency list is a place to introduce stale-value bugs. Most values were never expensive in the first place.",
+      problem:
+        "Writing useMemo and useCallback around everything feels safe, but it adds noise, and each dependency list is a place to introduce stale-value bugs. Most values were never expensive in the first place.",
       correction: "Start without it, and add it when measurement points to a specific cost.",
     },
     {
       id: "unstable-deps",
       heading: "Using dependencies that change on every render",
-      problem: "A useMemo that depends on an object created in the same render recalculates every time, so the cache never hits. It looks optimized, but it costs more than the plain calculation.",
-      correction: "Stabilize the dependency, depend on primitives, or move the object inside the calculation.",
+      problem:
+        "A useMemo that depends on an object created in the same render recalculates every time, so the cache never hits. It looks optimized, but it costs more than the plain calculation.",
+      correction:
+        "Stabilize the dependency, depend on primitives, or move the object inside the calculation.",
     },
     {
       id: "correctness-on-cache",
       heading: "Depending on the cache for correctness",
-      problem: "Creating a resource in useMemo and assuming it stays is unsafe, since React may discard the cache, for example when a component suspends during its first mount. The object is then silently re-created.",
+      problem:
+        "Creating a resource in useMemo and assuming it stays is unsafe, since React may discard the cache, for example when a component suspends during its first mount. The object is then silently re-created.",
       correction: "Use state or a ref for anything that must persist.",
     },
     {
       id: "removing-all-for-compiler",
       heading: "Removing all manual memoization when adopting the compiler",
-      problem: "Deleting existing useMemo calls when turning on the compiler seems tidy, but it can change compiler output, and an Effect that relied on a stable value may start firing more often.",
+      problem:
+        "Deleting existing useMemo calls when turning on the compiler seems tidy, but it can change compiler output, and an Effect that relied on a stable value may start firing more often.",
       correction: "Leave existing calls in place, or remove them carefully, with testing.",
     },
   ],
@@ -175,32 +197,38 @@ export default function Dashboard() {
     {
       id: "ms-together",
       question: "How do memo, useMemo, and useCallback work together?",
-      answer: "memo makes a component compare props, and useMemo and useCallback keep object and function props stable so the comparison can succeed. A child needs memo and stable props for React to skip it. useMemo also stands alone for caching an expensive calculation.",
+      answer:
+        "memo makes a component compare props, and useMemo and useCallback keep object and function props stable so the comparison can succeed. A child needs memo and stable props for React to skip it. useMemo also stands alone for caching an expensive calculation.",
     },
     {
       id: "ms-when",
       question: "How do you decide what to memoize?",
-      answer: "I start from a measured problem, then find which components account for the time. I would try moving state down or passing children first. Memoization goes at boundaries where it skips significant work, with inputs that actually stay stable.",
+      answer:
+        "I start from a measured problem, then find which components account for the time. I would try moving state down or passing children first. Memoization goes at boundaries where it skips significant work, with inputs that actually stay stable.",
     },
     {
       id: "ms-cost",
       question: "What are the costs of memoization?",
-      answer: "More code to read, dependency lists that can produce stale-value bugs when wrong, and comparison work on every render. If inputs change each time, you pay for the comparison and get nothing. That is why applying it everywhere is rarely a net gain.",
+      answer:
+        "More code to read, dependency lists that can produce stale-value bugs when wrong, and comparison work on every render. If inputs change each time, you pay for the comparison and get nothing. That is why applying it everywhere is rarely a net gain.",
     },
     {
       id: "ms-alternatives",
       question: "What can you do before reaching for memoization?",
-      answer: "Move state closer to where it is used, pass JSX as children, pass primitives instead of objects, and remove Effects that set state. These reduce rendering through structure, keep working as the code changes, and need no dependency lists.",
+      answer:
+        "Move state closer to where it is used, pass JSX as children, pass primitives instead of objects, and remove Effects that set state. These reduce rendering through structure, keep working as the code changes, and need no dependency lists.",
     },
     {
       id: "ms-compiler-q",
       question: "Does the React Compiler make manual memoization obsolete?",
-      answer: "Mostly for new code, where the docs recommend relying on it. Manual tools are still useful for precise control, and for code the compiler skips because it breaks the Rules of React. It also has to be enabled in the build, so it is not automatic.",
+      answer:
+        "Mostly for new code, where the docs recommend relying on it. Manual tools are still useful for precise control, and for code the compiler skips because it breaks the Rules of React. It also has to be enabled in the build, so it is not automatic.",
     },
     {
       id: "ms-semantics",
       question: "Why can’t you rely on memoization for correctness?",
-      answer: "React treats it as an optimization and may discard a cache, or re-render a memoized component. If behavior changes depending on whether a cache was hit, that is a bug waiting to appear. State and refs are the tools for values that must persist.",
+      answer:
+        "React treats it as an optimization and may discard a cache, or re-render a memoized component. If behavior changes depending on whether a cache was hit, that is a bug waiting to appear. State and refs are the tools for values that must persist.",
     },
   ],
   takeaways: [
@@ -210,7 +238,8 @@ export default function Dashboard() {
     "The React Compiler automates much of this, where it is enabled.",
   ],
   quickReview: {
-    definition: "A memoization strategy decides where caching actually saves work, using memo, useMemo, and useCallback together.",
+    definition:
+      "A memoization strategy decides where caching actually saves work, using memo, useMemo, and useCallback together.",
     keyPoints: [
       "Skipping a child takes memo and stable props.",
       "A cache whose inputs always change never helps.",
@@ -225,7 +254,10 @@ export default function Dashboard() {
       code: `const handleSave = useCallback(() => save(id), [id]);
 
 return <SlowForm onSave={handleSave} />;`,
-      typecheckContext: { before: `import { memo, useCallback, type ReactNode } from "react";\ndeclare const save: (id: string) => void;\nconst SlowForm = memo(function SlowForm(props: { onSave: () => void }): ReactNode { return <button onClick={props.onSave} />; });\nexport function Example({ id }: { id: string }) {`, after: "}" },
+      typecheckContext: {
+        before: `import { memo, useCallback, type ReactNode } from "react";\ndeclare const save: (id: string) => void;\nconst SlowForm = memo(function SlowForm(props: { onSave: () => void }): ReactNode { return <button onClick={props.onSave} />; });\nexport function Example({ id }: { id: string }) {`,
+        after: "}",
+      },
       description: "SlowForm must also be wrapped in memo for this to skip anything.",
     },
     commonMistakes: [
@@ -233,13 +265,18 @@ return <SlowForm onSave={handleSave} />;`,
       "Memoizing everything by default.",
       "Depending on values that change each render.",
     ],
-    interviewTrap: "“Does useCallback alone stop a child re-rendering?” No. The child must also be wrapped in memo, and all its other props must be stable.",
-    takeaway: "Decide what you want to skip, and check that every piece needed to skip it is in place.",
+    interviewTrap:
+      "“Does useCallback alone stop a child re-rendering?” No. The child must also be wrapped in memo, and all its other props must be stable.",
+    takeaway:
+      "Decide what you want to skip, and check that every piece needed to skip it is in place.",
   },
   sources: [
     { label: "useMemo reference", href: "https://react.dev/reference/react/useMemo" },
     { label: "useCallback reference", href: "https://react.dev/reference/react/useCallback" },
     { label: "memo reference", href: "https://react.dev/reference/react/memo" },
-    { label: "React Compiler introduction", href: "https://react.dev/learn/react-compiler/introduction" },
+    {
+      label: "React Compiler introduction",
+      href: "https://react.dev/learn/react-compiler/introduction",
+    },
   ],
-};
+}

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -21,12 +21,21 @@ export const lesson: LessonArticle = {
         {
           id: "activates",
           title: "Activates a boundary",
-          items: ["lazy for component code.", "use with a cached Promise.", "Data from a Suspense-enabled framework, or Server Components.", "A stylesheet with a precedence prop, while it loads."],
+          items: [
+            "lazy for component code.",
+            "use with a cached Promise.",
+            "Data from a Suspense-enabled framework, or Server Components.",
+            "A stylesheet with a precedence prop, while it loads.",
+          ],
         },
         {
           id: "does-not",
           title: "Does not activate it",
-          items: ["fetch inside useEffect.", "Requests started in event handlers.", "An ordinary loading state you manage yourself."],
+          items: [
+            "fetch inside useEffect.",
+            "Requests started in event handlers.",
+            "An ordinary loading state you manage yourself.",
+          ],
         },
       ],
       examples: [
@@ -58,7 +67,8 @@ export default function ArtistPage({ albumsPromise }: { albumsPromise: Promise<r
     </Suspense>
   );
 }`,
-          description: "The Promise is created outside this component and passed in, because one created during rendering is not stable across retries. A framework or caching library normally provides it.",
+          description:
+            "The Promise is created outside this component and passed in, because one created during rendering is not stable across retries. A framework or caching library normally provides it.",
         },
       ],
     },
@@ -97,7 +107,8 @@ export default function Artist({ bioPromise, albumsPromise }: { bioPromise: Prom
     </Suspense>
   );
 }`,
-          description: "The biography appears first, and the albums follow with their own placeholder.",
+          description:
+            "The biography appears first, and the albums follow with their own placeholder.",
         },
       ],
     },
@@ -127,31 +138,38 @@ export default function Artist({ bioPromise, albumsPromise }: { bioPromise: Prom
     {
       id: "effect-fetch",
       heading: "Expecting Suspense to work with useEffect fetching",
-      problem: "Wrapping a component that fetches in useEffect shows no fallback, because Suspense cannot see that request. The component renders empty and fills in later, while the loading UI never appears.",
-      correction: "Use a Suspense-enabled source, such as framework data, or use with a cached Promise.",
+      problem:
+        "Wrapping a component that fetches in useEffect shows no fallback, because Suspense cannot see that request. The component renders empty and fills in later, while the loading UI never appears.",
+      correction:
+        "Use a Suspense-enabled source, such as framework data, or use with a cached Promise.",
     },
     {
       id: "promise-in-render",
       heading: "Creating the Promise during rendering",
-      problem: "use(fetch(url)) in a component creates a new Promise on each render. Each retry then suspends on another new Promise, which can loop forever, and React reports an uncached promise problem.",
-      correction: "Create the Promise outside the component, or use a library or framework that caches it.",
+      problem:
+        "use(fetch(url)) in a component creates a new Promise on each render. Each retry then suspends on another new Promise, which can loop forever, and React reports an uncached promise problem.",
+      correction:
+        "Create the Promise outside the component, or use a library or framework that caches it.",
     },
     {
       id: "boundary-everywhere",
       heading: "Wrapping every component in a boundary",
-      problem: "A boundary around each small part causes many spinners, popping in at different times. The page keeps rearranging as it loads, which is harder to follow than one coherent loading state.",
+      problem:
+        "A boundary around each small part causes many spinners, popping in at different times. The page keeps rearranging as it loads, which is harder to follow than one coherent loading state.",
       correction: "Place boundaries around units that make sense to appear together.",
     },
     {
       id: "fallback-replaces-content",
       heading: "Letting visible content be replaced by a fallback",
-      problem: "A tab change that suspends can replace the whole page with a spinner, even though the old content was perfectly usable. People lose their context for what might be a short wait.",
+      problem:
+        "A tab change that suspends can replace the whole page with a spinner, even though the old content was perfectly usable. People lose their context for what might be a short wait.",
       correction: "Wrap the update in a Transition, which keeps existing content visible.",
     },
     {
       id: "suspense-catches-errors",
       heading: "Expecting Suspense to handle errors",
-      problem: "A rejected Promise is not a loading state. Suspense does not show its fallback for it, so with no Error Boundary, the error propagates up and can remove the tree.",
+      problem:
+        "A rejected Promise is not a loading state. Suspense does not show its fallback for it, so with no Error Boundary, the error propagates up and can remove the tree.",
       correction: "Pair Suspense with an Error Boundary around the same area.",
     },
   ],
@@ -159,37 +177,44 @@ export default function Artist({ bioPromise, albumsPromise }: { bioPromise: Prom
     {
       id: "rs-what",
       question: "What does Suspense do?",
-      answer: "It shows a fallback while something inside it is not ready to render, then reveals the content when it is. It lets components read data as if it were available, with the loading UI declared by a parent. It does not fetch data itself.",
+      answer:
+        "It shows a fallback while something inside it is not ready to render, then reveals the content when it is. It lets components read data as if it were available, with the loading UI declared by a parent. It does not fetch data itself.",
     },
     {
       id: "rs-activate",
       question: "Does Suspense work with any data fetching?",
-      answer: "No. Only Suspense-enabled sources activate it: lazy, use with a cached Promise, and framework data sources. A fetch inside useEffect or an event handler does not, so the fallback never appears. You would manage that loading state yourself.",
+      answer:
+        "No. Only Suspense-enabled sources activate it: lazy, use with a cached Promise, and framework data sources. A fetch inside useEffect or an event handler does not, so the fallback never appears. You would manage that loading state yourself.",
     },
     {
       id: "rs-nesting",
       question: "How do nested Suspense boundaries behave?",
-      answer: "Each creates a step in a loading sequence. An outer boundary’s content appears first, and an inner fallback shows until its part is ready. Everything inside one boundary appears together. React also throttles reveals, so close-together content appears as one.",
+      answer:
+        "Each creates a step in a loading sequence. An outer boundary’s content appears first, and an inner fallback shows until its part is ready. Everything inside one boundary appears together. React also throttles reveals, so close-together content appears as one.",
     },
     {
       id: "rs-update-hide",
       question: "What happens when already visible content suspends again?",
-      answer: "The boundary shows its fallback, unless the update came from startTransition or useDeferredValue, which keep existing content visible. That is why routers wrap navigation in Transitions. Changing the boundary’s key is how you deliberately show the fallback for new content.",
+      answer:
+        "The boundary shows its fallback, unless the update came from startTransition or useDeferredValue, which keep existing content visible. That is why routers wrap navigation in Transitions. Changing the boundary’s key is how you deliberately show the fallback for new content.",
     },
     {
       id: "rs-server",
       question: "How does Suspense relate to streaming server rendering?",
-      answer: "Boundaries define what can arrive later. React can send a fallback in the initial HTML, then stream the content when it is ready. If a component throws on the server, the fallback is sent, and React retries on the client, so a transient server error may never be visible.",
+      answer:
+        "Boundaries define what can arrive later. React can send a fallback in the initial HTML, then stream the content when it is ready. If a component throws on the server, the fallback is sent, and React retries on the client, so a transient server error may never be visible.",
     },
     {
       id: "rs-errors",
       question: "How do Suspense and Error Boundaries relate?",
-      answer: "Suspense handles the waiting, and Error Boundaries handle the failure. A rejected Promise goes to the nearest Error Boundary, not to the fallback. In practice, you often place both around the same region, so each state has a suitable UI.",
+      answer:
+        "Suspense handles the waiting, and Error Boundaries handle the failure. A rejected Promise goes to the nearest Error Boundary, not to the fallback. In practice, you often place both around the same region, so each state has a suitable UI.",
     },
     {
       id: "rs-state",
       question: "Does React preserve state for a tree that suspends on first render?",
-      answer: "No. If a tree suspends before it has mounted, React does not keep its state, and it retries from scratch once ready. This is why a Promise created inside that tree would be re-created on each retry, unless something outside caches it.",
+      answer:
+        "No. If a tree suspends before it has mounted, React does not keep its state, and it retries from scratch once ready. This is why a Promise created inside that tree would be re-created on each retry, unless something outside caches it.",
     },
   ],
   takeaways: [
@@ -199,7 +224,8 @@ export default function Artist({ bioPromise, albumsPromise }: { bioPromise: Prom
     "Transitions and useDeferredValue keep visible content from being replaced.",
   ],
   quickReview: {
-    definition: "Suspense declares a fallback to show while a descendant is suspended by a supported source, such as lazy code or a cached Promise.",
+    definition:
+      "Suspense declares a fallback to show while a descendant is suspended by a supported source, such as lazy code or a cached Promise.",
     keyPoints: [
       "It does not fetch anything itself.",
       "Fetching in Effects does not activate it.",
@@ -214,7 +240,10 @@ export default function Artist({ bioPromise, albumsPromise }: { bioPromise: Prom
       code: `<Suspense fallback={<p>Loading…</p>}>
   <Profile />
 </Suspense>`,
-      typecheckContext: { before: `import { Suspense, type ReactNode } from "react";\ndeclare function Profile(): ReactNode;\nexport const element = (`, after: ");" },
+      typecheckContext: {
+        before: `import { Suspense, type ReactNode } from "react";\ndeclare function Profile(): ReactNode;\nexport const element = (`,
+        after: ");",
+      },
       description: "The paragraph shows only if Profile suspends through a supported source.",
     },
     commonMistakes: [
@@ -222,13 +251,17 @@ export default function Artist({ bioPromise, albumsPromise }: { bioPromise: Prom
       "Creating the Promise during rendering.",
       "Wrapping every small component in a boundary.",
     ],
-    interviewTrap: "“Will Suspense show a spinner for my useEffect fetch?” No. It cannot see that request, so the fallback never appears.",
+    interviewTrap:
+      "“Will Suspense show a spinner for my useEffect fetch?” No. It cannot see that request, so the fallback never appears.",
     takeaway: "Suspense coordinates waiting, while something else has to provide the data.",
   },
   sources: [
     { label: "Suspense reference", href: "https://react.dev/reference/react/Suspense" },
     { label: "lazy reference", href: "https://react.dev/reference/react/lazy" },
     { label: "React 19 release notes", href: "https://react.dev/blog/2024/12/05/react-19" },
-    { label: "useDeferredValue reference", href: "https://react.dev/reference/react/useDeferredValue" },
+    {
+      label: "useDeferredValue reference",
+      href: "https://react.dev/reference/react/useDeferredValue",
+    },
   ],
-};
+}

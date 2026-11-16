@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -14,10 +14,26 @@ export const lesson: LessonArticle = {
         heading: "How a streamed page arrives",
         context: "This follows a profile page, whose posts load slowly.",
         steps: [
-          { id: "shell", title: "The shell arrives", description: "The layout and profile cover render, with a fallback for the posts." },
-          { id: "visible", title: "The user sees content", description: "This does not wait for JavaScript or the slow data." },
-          { id: "chunk", title: "The posts’ HTML arrives", description: "An inline script replaces the fallback with the real content." },
-          { id: "hydrate", title: "Hydration", description: "JavaScript loads and makes the page interactive, part by part." },
+          {
+            id: "shell",
+            title: "The shell arrives",
+            description: "The layout and profile cover render, with a fallback for the posts.",
+          },
+          {
+            id: "visible",
+            title: "The user sees content",
+            description: "This does not wait for JavaScript or the slow data.",
+          },
+          {
+            id: "chunk",
+            title: "The posts’ HTML arrives",
+            description: "An inline script replaces the fallback with the real content.",
+          },
+          {
+            id: "hydrate",
+            title: "Hydration",
+            description: "JavaScript loads and makes the page interactive, part by part.",
+          },
         ],
         note: "This is simplified. Nested boundaries add more steps, and they do not need to arrive in order.",
       },
@@ -52,7 +68,8 @@ export default function ProfilePage() {
     </main>
   );
 }`,
-          description: "The heading and fallback go out first, then the list follows when its data is ready. This async component needs a Server Components environment.",
+          description:
+            "The heading and fallback go out first, then the list follows when its data is ready. This async component needs a Server Components environment.",
         },
       ],
     },
@@ -99,7 +116,8 @@ export async function handleRequest(response: ServerResponse) {
     },
   });
 }`,
-          description: "onShellReady starts sending as soon as the shell is done. You will not normally write this yourself in a framework.",
+          description:
+            "onShellReady starts sending as soon as the shell is done. You will not normally write this yourself in a framework.",
         },
       ],
     },
@@ -114,12 +132,20 @@ export async function handleRequest(response: ServerResponse) {
         {
           id: "shell-error",
           title: "An error in the shell",
-          items: ["onShellError fires.", "No bytes have been sent yet.", "You can send a 500 and a fallback page."],
+          items: [
+            "onShellError fires.",
+            "No bytes have been sent yet.",
+            "You can send a 500 and a fallback page.",
+          ],
         },
         {
           id: "boundary-error",
           title: "An error inside a boundary",
-          items: ["The closest fallback is sent.", "The status stays 200.", "React retries on the client, and users may never see the error."],
+          items: [
+            "The closest fallback is sent.",
+            "The status stays 200.",
+            "React retries on the client, and users may never see the error.",
+          ],
         },
       ],
     },
@@ -142,64 +168,77 @@ export async function handleRequest(response: ServerResponse) {
     {
       id: "effect-data",
       heading: "Expecting Effect data to stream",
-      problem: "Effects do not run on the server, so data fetched there never appears in the HTML or the stream. The server sends the empty state, and the content only arrives after hydration.",
-      correction: "Use data from a source that activates Suspense, such as a Server Component or use with a cached Promise.",
+      problem:
+        "Effects do not run on the server, so data fetched there never appears in the HTML or the stream. The server sends the empty state, and the content only arrives after hydration.",
+      correction:
+        "Use data from a source that activates Suspense, such as a Server Component or use with a cached Promise.",
     },
     {
       id: "critical-in-boundary",
       heading: "Putting critical decisions inside a boundary",
-      problem: "If a not-found or an authorization check happens inside a boundary, headers have already gone out with a 200 status. Search engines and clients then see a success for what should be an error.",
+      problem:
+        "If a not-found or an authorization check happens inside a boundary, headers have already gone out with a 200 status. Search engines and clients then see a success for what should be an error.",
       correction: "Decide status-affecting things in the shell, before streaming begins.",
     },
     {
       id: "big-shell",
       heading: "Letting slow data into the shell",
-      problem: "A slow fetch outside any boundary holds up the whole response. The page looks as if it does not stream at all, and users wait for everything, despite the server using a streaming API.",
+      problem:
+        "A slow fetch outside any boundary holds up the whole response. The page looks as if it does not stream at all, and users wait for everything, despite the server using a streaming API.",
       correction: "Wrap slow parts in Suspense, so that the shell can be sent right away.",
     },
     {
       id: "layout-shift",
       heading: "Using fallbacks that do not hold space",
-      problem: "A small spinner replaced by a large list pushes everything below it down when the content arrives. People lose their place, and they may even click the wrong thing.",
+      problem:
+        "A small spinner replaced by a large list pushes everything below it down when the content arrives. People lose their place, and they may even click the wrong thing.",
       correction: "Make fallbacks similar in size to their content.",
     },
     {
       id: "string-api",
       heading: "Expecting renderToString to stream",
-      problem: "renderToString returns one complete string, and it does not support streaming. It also does not wait for Suspense data, so slow content comes through as its fallback, and it is retried on the client.",
-      correction: "Use renderToPipeableStream or renderToReadableStream, or a framework that uses them.",
+      problem:
+        "renderToString returns one complete string, and it does not support streaming. It also does not wait for Suspense data, so slow content comes through as its fallback, and it is retried on the client.",
+      correction:
+        "Use renderToPipeableStream or renderToReadableStream, or a framework that uses them.",
     },
   ],
   interview: [
     {
       id: "st-what",
       question: "What is streaming server rendering?",
-      answer: "Sending HTML in chunks as it becomes ready, rather than waiting for the whole page. In React, Suspense boundaries define the chunks. The shell and fallbacks arrive first, then later HTML replaces each fallback through a small inline script.",
+      answer:
+        "Sending HTML in chunks as it becomes ready, rather than waiting for the whole page. In React, Suspense boundaries define the chunks. The shell and fallbacks arrive first, then later HTML replaces each fallback through a small inline script.",
     },
     {
       id: "st-benefit",
       question: "What does streaming improve?",
-      answer: "Content appears sooner, particularly on pages with one slow data source, which would otherwise delay everything. It does not make that data faster. It also does not wait for JavaScript in the browser, so the shell can paint before any of it loads.",
+      answer:
+        "Content appears sooner, particularly on pages with one slow data source, which would otherwise delay everything. It does not make that data faster. It also does not wait for JavaScript in the browser, so the shell can paint before any of it loads.",
     },
     {
       id: "st-apis",
       question: "Which APIs does React provide for streaming?",
-      answer: "renderToPipeableStream for Node.js, and renderToReadableStream for Web Streams environments such as Deno or edge runtimes. Each lets you act when the shell is ready. Frameworks generally call these for you.",
+      answer:
+        "renderToPipeableStream for Node.js, and renderToReadableStream for Web Streams environments such as Deno or edge runtimes. Each lets you act when the shell is ready. Frameworks generally call these for you.",
     },
     {
       id: "st-status",
       question: "How do you handle HTTP status codes with streaming?",
-      answer: "Once streaming begins, the status cannot change. Errors in the shell can still return a 500, while errors in boundaries stay 200, and they retry on the client. So anything that affects the status needs to happen before the shell is sent.",
+      answer:
+        "Once streaming begins, the status cannot change. Errors in the shell can still return a 500, while errors in boundaries stay 200, and they retry on the client. So anything that affects the status needs to happen before the shell is sent.",
     },
     {
       id: "st-activate",
       question: "What data can stream?",
-      answer: "Data read from a source that activates Suspense, such as a Promise read with use, or a Server Component. Data fetched in an Effect does not, because Effects do not run on the server. The content then arrives only after hydration.",
+      answer:
+        "Data read from a source that activates Suspense, such as a Promise read with use, or a Server Component. Data fetched in an Effect does not, because Effects do not run on the server. The content then arrives only after hydration.",
     },
     {
       id: "st-crawler",
       question: "How should streaming treat crawlers?",
-      answer: "You can wait for onAllReady and send complete HTML, so that crawlers get everything in one response. The tradeoff is waiting for all data, even slow or failing data. Alternatively, send the shell to them too, depending on how the crawler behaves.",
+      answer:
+        "You can wait for onAllReady and send complete HTML, so that crawlers get everything in one response. The tradeoff is waiting for all data, even slow or failing data. Alternatively, send the shell to them too, depending on how the crawler behaves.",
     },
   ],
   takeaways: [
@@ -209,7 +248,8 @@ export async function handleRequest(response: ServerResponse) {
     "Only Suspense-enabled data streams, and Effect data does not.",
   ],
   quickReview: {
-    definition: "Streaming sends a page’s HTML progressively, with the shell first and each Suspense boundary’s content following when ready.",
+    definition:
+      "Streaming sends a page’s HTML progressively, with the shell first and each Suspense boundary’s content following when ready.",
     keyPoints: [
       "It needs renderToPipeableStream, renderToReadableStream, or a framework.",
       "Errors in boundaries retry on the client.",
@@ -224,20 +264,31 @@ export async function handleRequest(response: ServerResponse) {
       code: `<Suspense fallback={<PostsSkeleton />}>
   <Posts />
 </Suspense>`,
-      typecheckContext: { before: `import { Suspense, type ReactNode } from "react";\ndeclare function PostsSkeleton(): ReactNode;\ndeclare function Posts(): ReactNode;\nexport const element = (`, after: ");" },
-      description: "The skeleton is sent in the first chunk, and the posts follow when they are ready.",
+      typecheckContext: {
+        before: `import { Suspense, type ReactNode } from "react";\ndeclare function PostsSkeleton(): ReactNode;\ndeclare function Posts(): ReactNode;\nexport const element = (`,
+        after: ");",
+      },
+      description:
+        "The skeleton is sent in the first chunk, and the posts follow when they are ready.",
     },
     commonMistakes: [
       "Expecting data from Effects to stream.",
       "Making a not-found decision inside a boundary.",
       "Leaving slow data in the shell.",
     ],
-    interviewTrap: "“Can a streamed response change to a 404 later?” No. Headers have been sent, so that decision has to happen in the shell.",
+    interviewTrap:
+      "“Can a streamed response change to a 404 later?” No. Headers have been sent, so that decision has to happen in the shell.",
     takeaway: "Send what you know now, and let boundaries deliver the rest.",
   },
   sources: [
-    { label: "renderToPipeableStream reference", href: "https://react.dev/reference/react-dom/server/renderToPipeableStream" },
+    {
+      label: "renderToPipeableStream reference",
+      href: "https://react.dev/reference/react-dom/server/renderToPipeableStream",
+    },
     { label: "Suspense reference", href: "https://react.dev/reference/react/Suspense" },
-    { label: "web.dev: Rendering on the Web", href: "https://web.dev/articles/rendering-on-the-web" },
+    {
+      label: "web.dev: Rendering on the Web",
+      href: "https://web.dev/articles/rendering-on-the-web",
+    },
   ],
-};
+}

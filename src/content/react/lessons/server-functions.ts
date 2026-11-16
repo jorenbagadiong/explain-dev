@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -7,22 +7,31 @@ export const lesson: LessonArticle = {
       id: "what-they-are",
       heading: "What Server Functions are",
       paragraphs: [
-        "Server Functions let Client Components call async functions that run on the server. You define one with the \"use server\" directive. The framework creates a reference, and when a client calls it, React sends a network request with serialized arguments, runs the function, and returns the result.",
+        'Server Functions let Client Components call async functions that run on the server. You define one with the "use server" directive. The framework creates a reference, and when a client calls it, React sends a network request with serialized arguments, runs the function, and returns the result.',
         "They are for use in React Server Components, so they need a framework or bundler that implements them, such as Next.js. A plain client-side app has no server to run them on. They are stable in React 19, although the lower-level APIs for framework authors do not follow semver.",
       ],
       comparison: [
         {
           id: "terms-function",
           title: "Server Function",
-          items: ["Any function marked with \"use server\".", "Callable from the client.", "Runs on the server."],
+          items: [
+            'Any function marked with "use server".',
+            "Callable from the client.",
+            "Runs on the server.",
+          ],
         },
         {
           id: "terms-action",
           title: "Action",
-          items: ["A function passed to an action prop, or called inside a Transition.", "May run on the client or on the server.", "A Server Function used this way is called a Server Action."],
+          items: [
+            "A function passed to an action prop, or called inside a Transition.",
+            "May run on the client or on the server.",
+            "A Server Function used this way is called a Server Action.",
+          ],
         },
       ],
-      closing: "Until September 2024, all Server Functions were called Server Actions, so older material uses the broader name.",
+      closing:
+        "Until September 2024, all Server Functions were called Server Actions, so older material uses the broader name.",
     },
     {
       id: "defining",
@@ -48,7 +57,8 @@ export async function updateName(previousState: { error: string | null }, formDa
   // Check the signed-in user here, then save using server-only code.
   return { error: null };
 }`,
-          description: "Everything exported here becomes a network endpoint. The second argument is FormData, because useActionState passes the previous state first.",
+          description:
+            "Everything exported here becomes a network endpoint. The second argument is FormData, because useActionState passes the previous state first.",
         },
         {
           id: "client-form",
@@ -77,7 +87,8 @@ export default function NameForm() {
     </form>
   );
 }`,
-          description: "In a real project, updateName would be imported from the module above, and the declare line stands in for that import. With a Server Function, this form can submit before its JavaScript has loaded.",
+          description:
+            "In a real project, updateName would be imported from the module above, and the declare line stands in for that import. With a Server Function, this form can submit before its JavaScript has loaded.",
         },
       ],
     },
@@ -107,7 +118,8 @@ export async function deletePostAction(postId: unknown) {
 
   await deletePost(postId, user.id);
 }`,
-          description: "The argument is typed unknown on purpose, because TypeScript cannot check what arrives over the network. deletePost must also confirm that this user owns the post. The declare lines stand in for your own code.",
+          description:
+            "The argument is typed unknown on purpose, because TypeScript cannot check what arrives over the network. deletePost must also confirm that this user owns the post. The declare lines stand in for your own code.",
         },
       ],
     },
@@ -136,31 +148,38 @@ export async function deletePostAction(postId: unknown) {
     {
       id: "trusting-arguments",
       heading: "Trusting arguments because TypeScript checks them",
-      problem: "A typed parameter feels safe, but types are erased at runtime, and the endpoint accepts anything anyone sends. An attacker can call it with values that your own UI would never produce.",
-      correction: "Validate everything at runtime inside the function, and treat it as a public API.",
+      problem:
+        "A typed parameter feels safe, but types are erased at runtime, and the endpoint accepts anything anyone sends. An attacker can call it with values that your own UI would never produce.",
+      correction:
+        "Validate everything at runtime inside the function, and treat it as a public API.",
     },
     {
       id: "no-authorization",
       heading: "Forgetting authorization",
-      problem: "Rendering a Delete button only for admins does not secure the action behind it. Anyone who has the endpoint can call it directly, so without a check inside the function, the action is open to all.",
+      problem:
+        "Rendering a Delete button only for admins does not secure the action behind it. Anyone who has the endpoint can call it directly, so without a check inside the function, the action is open to all.",
       correction: "Check the current user’s permissions in every Server Function.",
     },
     {
       id: "fetching-with-actions",
       heading: "Using Server Functions to fetch data",
-      problem: "They can return data, so they may seem convenient for reading. But they are designed for mutations, frameworks typically run them one at a time, and their results are not cached, which makes data loading slow.",
+      problem:
+        "They can return data, so they may seem convenient for reading. But they are designed for mutations, frameworks typically run them one at a time, and their results are not cached, which makes data loading slow.",
       correction: "Read data in Server Components, or through your framework’s data tools.",
     },
     {
       id: "leaking-closures",
       heading: "Capturing sensitive values in inline Server Functions",
-      problem: "A Server Function defined inside a Server Component can close over values from its render, and those may be serialized and sent through the client. Secrets captured this way can leave the server.",
-      correction: "Read secrets inside the function itself, and pass only non-sensitive identifiers.",
+      problem:
+        "A Server Function defined inside a Server Component can close over values from its render, and those may be serialized and sent through the client. Secrets captured this way can leave the server.",
+      correction:
+        "Read secrets inside the function itself, and pass only non-sensitive identifiers.",
     },
     {
       id: "wrong-directive-use",
-      heading: "Confusing \"use server\" with Server Components",
-      problem: "Its name suggests marking something to run on the server in general. Adding it to a component turns exports into callable endpoints, which is quite different from a Server Component, and could expose things unintentionally.",
+      heading: 'Confusing "use server" with Server Components',
+      problem:
+        "Its name suggests marking something to run on the server in general. Adding it to a component turns exports into callable endpoints, which is quite different from a Server Component, and could expose things unintentionally.",
       correction: "Use it only for functions the client should be able to call.",
     },
   ],
@@ -168,32 +187,38 @@ export async function deletePostAction(postId: unknown) {
     {
       id: "sf-what",
       question: "What is a Server Function?",
-      answer: "An async function marked with use server, which the client can call. React sends a network request with serialized arguments, runs it on the server, and returns the result. It needs a framework or bundler that implements React Server Components.",
+      answer:
+        "An async function marked with use server, which the client can call. React sends a network request with serialized arguments, runs it on the server, and returns the result. It needs a framework or bundler that implements React Server Components.",
     },
     {
       id: "sf-vs-action",
       question: "What is the difference between a Server Function and a Server Action?",
-      answer: "A Server Function is any function marked with use server. A Server Action is one passed to an action prop or called from inside an action. Before September 2024, all were called Server Actions, so older articles use that broader term.",
+      answer:
+        "A Server Function is any function marked with use server. A Server Action is one passed to an action prop or called from inside an action. Before September 2024, all were called Server Actions, so older articles use that broader term.",
     },
     {
       id: "sf-security",
       question: "What security concerns apply to Server Functions?",
-      answer: "They are public network endpoints, whatever they look like in code. Arguments are client-controlled, so validate them at runtime, and verify authorization in every function. Hiding UI does not protect them, and React itself should be kept updated with security patches.",
+      answer:
+        "They are public network endpoints, whatever they look like in code. Arguments are client-controlled, so validate them at runtime, and verify authorization in every function. Hiding UI does not protect them, and React itself should be kept updated with security patches.",
     },
     {
       id: "sf-serialization",
       question: "What can you pass to a Server Function?",
-      answer: "Serializable values such as primitives, plain objects, arrays, Map, Set, Date, FormData, and Promises. Not React elements, ordinary functions, classes, or event objects. Return values have similar limits, because everything crosses the network.",
+      answer:
+        "Serializable values such as primitives, plain objects, arrays, Map, Set, Date, FormData, and Promises. Not React elements, ordinary functions, classes, or event objects. Return values have similar limits, because everything crosses the network.",
     },
     {
       id: "sf-when",
       question: "When would you avoid a Server Function?",
-      answer: "For fetching data, since they are designed for mutations, typically run one at a time, and are not cached. Server Components suit reading. Also where no compatible framework exists, since a client-only React app cannot use them.",
+      answer:
+        "For fetching data, since they are designed for mutations, typically run one at a time, and are not cached. Server Components suit reading. Also where no compatible framework exists, since a client-only React app cannot use them.",
     },
     {
       id: "sf-progressive",
       question: "What advantage do they have for forms?",
-      answer: "Progressive enhancement. A form using a Server Function can submit before its JavaScript loads, or with JavaScript disabled. With useActionState, React can show returned errors in that situation too, which a purely client-side action cannot do.",
+      answer:
+        "Progressive enhancement. A form using a Server Function can submit before its JavaScript loads, or with JavaScript disabled. With useActionState, React can show returned errors in that situation too, which a purely client-side action cannot do.",
     },
   ],
   takeaways: [
@@ -203,7 +228,8 @@ export async function deletePostAction(postId: unknown) {
     "Arguments and results must be serializable.",
   ],
   quickReview: {
-    definition: "A Server Function is an async function marked with \"use server\", which clients can call over the network.",
+    definition:
+      'A Server Function is an async function marked with "use server", which clients can call over the network.',
     keyPoints: [
       "A Server Action is a Server Function used as an action.",
       "Arguments are untrusted input.",
@@ -228,13 +254,18 @@ export async function deletePostAction(postId: unknown) {
       "Skipping authorization checks.",
       "Using them to fetch data.",
     ],
-    interviewTrap: "“Is a Server Function private since it is not an exported API route?” No. It is reachable over the network, so treat it as a public endpoint.",
-    takeaway: "Write every Server Function as if anyone on the internet can call it, because they can.",
+    interviewTrap:
+      "“Is a Server Function private since it is not an exported API route?” No. It is reachable over the network, so treat it as a public endpoint.",
+    takeaway:
+      "Write every Server Function as if anyone on the internet can call it, because they can.",
   },
   sources: [
-    { label: "Server Functions reference", href: "https://react.dev/reference/rsc/server-functions" },
+    {
+      label: "Server Functions reference",
+      href: "https://react.dev/reference/rsc/server-functions",
+    },
     { label: "use server reference", href: "https://react.dev/reference/rsc/use-server" },
     { label: "form reference", href: "https://react.dev/reference/react-dom/components/form" },
     { label: "React blog: security advisories", href: "https://react.dev/blog" },
   ],
-};
+}

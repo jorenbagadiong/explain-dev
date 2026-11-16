@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -13,15 +13,24 @@ export const lesson: LessonArticle = {
         {
           id: "render-errors",
           title: "Handled by an Error Boundary",
-          items: ["Errors thrown during descendant rendering, including rejected Promises read with use.", "Errors in descendants’ lifecycle methods and synchronous Effect setup/cleanup.", "Errors thrown or rejected by Actions passed to useTransition’s startTransition."],
+          items: [
+            "Errors thrown during descendant rendering, including rejected Promises read with use.",
+            "Errors in descendants’ lifecycle methods and synchronous Effect setup/cleanup.",
+            "Errors thrown or rejected by Actions passed to useTransition’s startTransition.",
+          ],
         },
         {
           id: "own-errors",
           title: "Handled by your own code",
-          items: ["Errors in event handlers.", "Errors in asynchronous callbacks, such as setTimeout.", "Failed requests, which are not exceptions at all until you check them."],
+          items: [
+            "Errors in event handlers.",
+            "Errors in asynchronous callbacks, such as setTimeout.",
+            "Failed requests, which are not exceptions at all until you check them.",
+          ],
         },
       ],
-      closing: "Error Boundaries do not catch errors during server rendering, or errors thrown by the boundary itself.",
+      closing:
+        "Error Boundaries do not catch errors during server rendering, or errors thrown by the boundary itself.",
     },
     {
       id: "handlers-and-async",
@@ -66,7 +75,8 @@ export function SaveNote({ text }: { text: string }) {
     </div>
   );
 }`,
-          description: "The user’s text is untouched, they get a clear message with a way to retry, and role=\"alert\" announces it.",
+          description:
+            'The user’s text is untouched, they get a clear message with a way to retry, and role="alert" announces it.',
         },
       ],
     },
@@ -111,7 +121,8 @@ export class SectionBoundary extends Component<Props, State> {
     );
   }
 }`,
-          description: "Try again renders the children again, which helps if the problem was temporary. Replace console.error with your reporting service in production.",
+          description:
+            "Try again renders the children again, which helps if the problem was temporary. Replace console.error with your reporting service in production.",
         },
       ],
     },
@@ -133,7 +144,13 @@ export class SectionBoundary extends Component<Props, State> {
               id: "page-boundary",
               title: "Page-level boundary",
               description: "Keeps the navigation, so the person can go elsewhere.",
-              children: [{ id: "widget-boundary", title: "Widget-level boundary", description: "Contains a failure in one independent section." }],
+              children: [
+                {
+                  id: "widget-boundary",
+                  title: "Widget-level boundary",
+                  description: "Contains a failure in one independent section.",
+                },
+              ],
             },
           ],
         },
@@ -163,14 +180,17 @@ export function startApp(container: HTMLElement) {
     onRecoverableError: error => report("recoverable", error),
   });
 }`,
-          description: "report stands in for your own reporting code. Frameworks such as Next.js create the root for you, and have their own reporting mechanisms.",
+          description:
+            "report stands in for your own reporting code. Frameworks such as Next.js create the root for you, and have their own reporting mechanisms.",
         },
       ],
     },
     {
       id: "good-recovery",
       heading: "What good recovery looks like",
-      paragraphs: ["An error message is part of the interface, so it deserves as much thought as the rest."],
+      paragraphs: [
+        "An error message is part of the interface, so it deserves as much thought as the rest.",
+      ],
       list: [
         "Say what happened in plain language, without stack traces or codes alone.",
         "Offer a next step, such as trying again or going back.",
@@ -184,37 +204,43 @@ export function startApp(container: HTMLElement) {
     {
       id: "boundary-for-events",
       heading: "Expecting a boundary to catch event errors",
-      problem: "An error thrown in a click handler does not reach an Error Boundary, because it does not happen during rendering. The screen stays as it was, the person sees nothing, and the error goes only to the console.",
+      problem:
+        "An error thrown in a click handler does not reach an Error Boundary, because it does not happen during rendering. The screen stays as it was, the person sees nothing, and the error goes only to the console.",
       correction: "Use try/catch in the handler, and put a message into state.",
     },
     {
       id: "not-checking-ok",
       heading: "Assuming fetch rejects on server errors",
-      problem: "A 500 response resolves normally, so try/catch alone never sees it. The code then tries to use an error page as data, and the failure shows up later as something confusing or as a parse error.",
+      problem:
+        "A 500 response resolves normally, so try/catch alone never sees it. The code then tries to use an error page as data, and the failure shows up later as something confusing or as a parse error.",
       correction: "Check response.ok, and treat other statuses as failures.",
     },
     {
       id: "swallowing",
       heading: "Catching errors and doing nothing",
-      problem: "An empty catch block makes a failure invisible. The person thinks their action succeeded, developers receive no report, and the real problem may surface much later, looking like something else entirely.",
+      problem:
+        "An empty catch block makes a failure invisible. The person thinks their action succeeded, developers receive no report, and the real problem may surface much later, looking like something else entirely.",
       correction: "Show a message or report it, and rethrow what you cannot handle.",
     },
     {
       id: "single-boundary",
       heading: "Using only one top-level boundary",
-      problem: "When a small widget fails, the entire page gets replaced by a fallback, including navigation. A contained problem then becomes a complete outage for that person, with no way to continue.",
+      problem:
+        "When a small widget fails, the entire page gets replaced by a fallback, including navigation. A contained problem then becomes a complete outage for that person, with no way to continue.",
       correction: "Add boundaries around independent sections.",
     },
     {
       id: "technical-messages",
       heading: "Showing technical messages to users",
-      problem: "A raw message such as a failed JSON parse helps nobody, and a stack trace can expose internal details. The person learns neither what happened nor what they can do about it now.",
+      problem:
+        "A raw message such as a failed JSON parse helps nobody, and a stack trace can expose internal details. The person learns neither what happened nor what they can do about it now.",
       correction: "Show plain language and a next step, and send details to your logs.",
     },
     {
       id: "reset-without-cause",
       heading: "Retrying with nothing changed",
-      problem: "A retry that renders the same broken data simply throws again, which leaves the person in a loop. Boundaries around data need to refetch or change what caused the failure for a retry to help.",
+      problem:
+        "A retry that renders the same broken data simply throws again, which leaves the person in a loop. Boundaries around data need to refetch or change what caused the failure for a retry to help.",
       correction: "Reset the cause as well, using a key or by reloading the data.",
     },
   ],
@@ -222,32 +248,38 @@ export function startApp(container: HTMLElement) {
     {
       id: "eh-boundaries",
       question: "What do Error Boundaries catch, and what don’t they?",
-      answer: "They catch descendant rendering, lifecycle, and synchronous Effect setup/cleanup errors, plus failures of Actions passed to useTransition’s startTransition. They do not catch ordinary event-handler errors, detached callbacks such as setTimeout, server rendering errors, or their own failures.",
+      answer:
+        "They catch descendant rendering, lifecycle, and synchronous Effect setup/cleanup errors, plus failures of Actions passed to useTransition’s startTransition. They do not catch ordinary event-handler errors, detached callbacks such as setTimeout, server rendering errors, or their own failures.",
     },
     {
       id: "eh-events",
       question: "How do you handle errors in event handlers?",
-      answer: "With try/catch in the handler, usually storing a message in state so that the UI can show it. Async handlers need the await inside the try. An Action passed to the startTransition returned by useTransition can instead surface its failure through the nearest boundary; detached callbacks still need their own handling.",
+      answer:
+        "With try/catch in the handler, usually storing a message in state so that the UI can show it. Async handlers need the await inside the try. An Action passed to the startTransition returned by useTransition can instead surface its failure through the nearest boundary; detached callbacks still need their own handling.",
     },
     {
       id: "eh-fetch",
       question: "Does fetch throw on a 500 response?",
-      answer: "No. fetch rejects only when the request cannot complete, such as a network failure. HTTP errors resolve as a normal Response, so you must check response.ok or status. Forgetting this is a common bug, because a try/catch alone misses those failures.",
+      answer:
+        "No. fetch rejects only when the request cannot complete, such as a network failure. HTTP errors resolve as a normal Response, so you must check response.ok or status. Forgetting this is a common bug, because a try/catch alone misses those failures.",
     },
     {
       id: "eh-class",
       question: "Why are Error Boundaries class components?",
-      answer: "They need getDerivedStateFromError or componentDidCatch, and React has no Hook equivalent for those at present. Most projects write one class and reuse it, or they use a library or a framework’s convention, such as an error file in the Next.js App Router.",
+      answer:
+        "They need getDerivedStateFromError or componentDidCatch, and React has no Hook equivalent for those at present. Most projects write one class and reuse it, or they use a library or a framework’s convention, such as an error file in the Next.js App Router.",
     },
     {
       id: "eh-placement",
       question: "Where should you place Error Boundaries?",
-      answer: "Around parts that can fail independently, such as a page’s main content or a widget, with a top-level one as a last resort. The choice is about what stays usable. Wrapping every component adds noise, and leaves fallbacks that make no sense to a user.",
+      answer:
+        "Around parts that can fail independently, such as a page’s main content or a widget, with a top-level one as a last resort. The choice is about what stays usable. Wrapping every component adds noise, and leaves fallbacks that make no sense to a user.",
     },
     {
       id: "eh-report",
       question: "How do you report errors in production?",
-      answer: "With componentDidCatch in a boundary, and the root options onCaughtError, onUncaughtError, and onRecoverableError, which send details to a monitoring service. Ordinary event handlers and detached async callbacks report from their own catch blocks. Users get a plain message, with details kept for developers.",
+      answer:
+        "With componentDidCatch in a boundary, and the root options onCaughtError, onUncaughtError, and onRecoverableError, which send details to a monitoring service. Ordinary event handlers and detached async callbacks report from their own catch blocks. Users get a plain message, with details kept for developers.",
     },
   ],
   takeaways: [
@@ -257,7 +289,8 @@ export function startApp(container: HTMLElement) {
     "Explain the problem, offer a next step, and report the details.",
   ],
   quickReview: {
-    definition: "Error handling means distinguishing failures covered by a boundary from ordinary event-handler and detached async failures, then offering useful recovery for each.",
+    definition:
+      "Error handling means distinguishing failures covered by a boundary from ordinary event-handler and detached async failures, then offering useful recovery for each.",
     keyPoints: [
       "Boundaries do not catch ordinary event-handler errors.",
       "fetch does not reject on a 500 response.",
@@ -281,15 +314,25 @@ export function startApp(container: HTMLElement) {
       "Not checking response.ok.",
       "Leaving a catch block empty.",
     ],
-    interviewTrap: "“Will an Error Boundary catch an error thrown directly by my onClick?” No. Handle ordinary event errors yourself. An Action passed to useTransition’s startTransition has separate boundary integration.",
+    interviewTrap:
+      "“Will an Error Boundary catch an error thrown directly by my onClick?” No. Handle ordinary event errors yourself. An Action passed to useTransition’s startTransition has separate boundary integration.",
     takeaway: "Every failure needs a place to be caught, and a way forward for the person.",
   },
   sources: [
-    { label: "Component reference: error boundaries", href: "https://react.dev/reference/react/Component" },
-    { label: "createRoot reference", href: "https://react.dev/reference/react-dom/client/createRoot" },
+    {
+      label: "Component reference: error boundaries",
+      href: "https://react.dev/reference/react/Component",
+    },
+    {
+      label: "createRoot reference",
+      href: "https://react.dev/reference/react-dom/client/createRoot",
+    },
     { label: "useTransition reference", href: "https://react.dev/reference/react/useTransition" },
     { label: "use reference", href: "https://react.dev/reference/react/use" },
     { label: "React 19 release post", href: "https://react.dev/blog/2024/12/05/react-19" },
-    { label: "WCAG 2.2: Use of Color", href: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" },
+    {
+      label: "WCAG 2.2: Use of Color",
+      href: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+    },
   ],
-};
+}

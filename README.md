@@ -35,19 +35,19 @@ Open http://localhost:3000.
 
 `yarn dev` explicitly enables the loopback-only Coding Lab fallback. For an isolated local preview, use `yarn dev:isolated`. To test a local production build with fallback, run `NEXT_PUBLIC_LAB_PREVIEW_MODE=local yarn build`, then `yarn start`. An ordinary `yarn build` blocks code execution unless exact, separate-site HTTPS `NEXT_PUBLIC_LAB_APP_ORIGIN` and `NEXT_PUBLIC_LAB_PREVIEW_ORIGIN` are configured. Reading, editing and local progress remain available when execution is blocked. See [configuration and architecture](docs/ed-023/architecture.md); never enable the local profile for a public release.
 
-| Route | Current behavior |
-| --- | --- |
-| `/` | Four category cards; Frontend Development links to its category page. |
-| `/frontend` | Frontend introduction and seven technologies; React links to its introduction. |
-| `/frontend/react` | React introduction, eight curriculum groups, and 119 topic cards, all linking to published articles. |
-| `/frontend/react/introduction-to-react` | Complete Introduction to React article covering components, props, JSX, rendering, common mistakes, and interview answers. |
+| Route                                        | Current behavior                                                                                                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                          | Four category cards; Frontend Development links to its category page.                                                                                                           |
+| `/frontend`                                  | Frontend introduction and seven technologies; React links to its introduction.                                                                                                  |
+| `/frontend/react`                            | React introduction, eight curriculum groups, and 119 topic cards, all linking to published articles.                                                                            |
+| `/frontend/react/introduction-to-react`      | Complete Introduction to React article covering components, props, JSX, rendering, common mistakes, and interview answers.                                                      |
 | `/frontend/react/thinking-in-declarative-ui` | Complete Thinking in Declarative UI article covering UI states, state-driven rendering, conditional rendering, composition, DOM access, common mistakes, and interview answers. |
-| `/frontend/react/use-state` | Complete useState article, examples, mistakes, interview answers, and takeaways. |
-| `/frontend/react/use-effect` | Complete useEffect article, dependencies, cleanup, Strict Mode, examples, mistakes, and interview answers. |
-| Other `/frontend/react/<lesson>` routes | The remaining 115 published React lessons; see the [curriculum manifest](docs/ed-013/curriculum-manifest.json) for every route. Unknown lesson routes return 404. |
-| Other `/frontend/*` routes | Default Next.js 404; unavailable technology routes have not been created. |
-| `/backend`, `/fullstack`, `/devops` | Default Next.js 404; no placeholder routes or redirects. |
-| Other unknown routes | Default Next.js 404. |
+| `/frontend/react/use-state`                  | Complete useState article, examples, mistakes, interview answers, and takeaways.                                                                                                |
+| `/frontend/react/use-effect`                 | Complete useEffect article, dependencies, cleanup, Strict Mode, examples, mistakes, and interview answers.                                                                      |
+| Other `/frontend/react/<lesson>` routes      | The remaining 115 published React lessons; see the [curriculum manifest](docs/ed-013/curriculum-manifest.json) for every route. Unknown lesson routes return 404.               |
+| Other `/frontend/*` routes                   | Default Next.js 404; unavailable technology routes have not been created.                                                                                                       |
+| `/backend`, `/fullstack`, `/devops`          | Default Next.js 404; no placeholder routes or redirects.                                                                                                                        |
+| Other unknown routes                         | Default Next.js 404.                                                                                                                                                            |
 
 ## Vercel deployment
 
@@ -120,15 +120,15 @@ The dependency lockfile pins actual resolved versions. TypeScript is held to 6.0
 
 The hierarchy is **Frontend Development → Technology → Topic**. Category and technology introductions have routes, and all 119 React topics have published article routes. The single source of truth for technology IDs, names, descriptions, icons, status, and routes is `src/lib/learning/frontend-technologies.ts`.
 
-| Technology | Status | Route |
-| --- | --- | --- |
-| HTML & CSS | Coming soon | — |
-| JavaScript | Coming soon | — |
-| TypeScript | Coming soon | — |
-| React | Available introduction | `/frontend/react` |
-| Next.js | Coming soon | — |
-| Web Accessibility | Coming soon | — |
-| Frontend Performance | Coming soon | — |
+| Technology           | Status                 | Route             |
+| -------------------- | ---------------------- | ----------------- |
+| HTML & CSS           | Coming soon            | —                 |
+| JavaScript           | Coming soon            | —                 |
+| TypeScript           | Coming soon            | —                 |
+| React                | Available introduction | `/frontend/react` |
+| Next.js              | Coming soon            | —                 |
+| Web Accessibility    | Coming soon            | —                 |
+| Frontend Performance | Coming soon            | —                 |
 
 The registry follows the category configuration's discriminated union: available entries require an href, while upcoming entries cannot have one. `/frontend` renders its technology list directly from this registry, using semantic Next.js Links only for available entries. Upcoming entries have no handlers, links, buttons, or tab stops. There is no client state for this static presentation and no duplicate technology list in the global sidebar.
 
@@ -191,17 +191,17 @@ The audit starts from ED-013 commit `6dec9dd`. Findings, minimal content correct
 
 The React technology page now organizes discovery into eight learning groups. These belong within React and do not add global navigation categories.
 
-| Group | Topics |
-| --- | ---: |
-| React Fundamentals | 13 |
-| State & Data Flow | 13 |
-| React Hooks | 19 |
-| Component Architecture | 14 |
-| Forms & User Interaction | 12 |
-| Performance & Rendering | 14 |
-| Advanced React | 17 |
-| Testing & Best Practices | 17 |
-| **Total** | **119** |
+| Group                    |  Topics |
+| ------------------------ | ------: |
+| React Fundamentals       |      13 |
+| State & Data Flow        |      13 |
+| React Hooks              |      19 |
+| Component Architecture   |      14 |
+| Forms & User Interaction |      12 |
+| Performance & Rendering  |      14 |
+| Advanced React           |      17 |
+| Testing & Best Practices |      17 |
+| **Total**                | **119** |
 
 `src/lib/learning/react-curriculum.ts` owns group IDs, titles, descriptions, and order. `src/lib/learning/react-topics.ts` remains the single topic-metadata registry: stable IDs, titles, short summaries, category/technology ownership, primary group, topic kind, explicit publication status, and order within the group. Hook and relevant API/component records also identify their package origin. Both registries use `as const satisfies` for compile-time validation while retaining literal types. Existing `ReactTopic`, `ReactTopicId`, and `reactTopics` exports remain available; topic IDs are inferred from the authored registry.
 
@@ -330,19 +330,19 @@ The single localStorage key is **`explain-dev:v1:preferences`**. It stores only 
 
 ```ts
 interface UserPreferences {
-  version: 1;
-  bookmarkedTopicIds: string[];
-  readTopicIds: string[];
+  version: 1
+  bookmarkedTopicIds: string[]
+  readTopicIds: string[]
 }
 ```
 
 The focused API is exported from `src/lib/storage/preferences.ts`:
 
-| Function | Behavior |
-| --- | --- |
-| `getPreferences()` | Returns a validated snapshot, or fresh defaults with empty arrays. Never writes, removes, repairs, or migrates data. |
-| `savePreferences(preferences)` | Validates at runtime and writes a JSON snapshot; returns `true` on success, `false` for invalid input, unavailable storage, or a write failure. |
-| `clearPreferences()` | Removes only the preferences key; returns `true` on success (including an already-missing key), `false` if storage is unavailable or removal fails. Never calls `localStorage.clear()`. |
+| Function                       | Behavior                                                                                                                                                                                |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getPreferences()`             | Returns a validated snapshot, or fresh defaults with empty arrays. Never writes, removes, repairs, or migrates data.                                                                    |
+| `savePreferences(preferences)` | Validates at runtime and writes a JSON snapshot; returns `true` on success, `false` for invalid input, unavailable storage, or a write failure.                                         |
+| `clearPreferences()`           | Removes only the preferences key; returns `true` on success (including an already-missing key), `false` if storage is unavailable or removal fails. Never calls `localStorage.clear()`. |
 
 Validation requires exactly the three own schema fields, literal version `1`, and arrays containing only strings. Malformed JSON, missing/extra fields, incorrect types, and unsupported versions return defaults without changing the stored data. The exported `DEFAULT_PREFERENCES` object and its nested arrays are frozen; each fallback read returns new mutable arrays, and valid reads return independent snapshots. No schema-validation dependency is needed.
 
@@ -507,7 +507,6 @@ Verified for ED-001 on Node 22.20.0:
 - Browser console and page error checks: no errors on the final build. Screenshots were captured for both widths and themes; mobile dark and desktop light screenshots were visually reviewed.
 
 Browser checks used preinstalled Playwright/Chromium through a temporary script; they do not add a project test dependency. Cross-browser verification and a full accessibility audit have not been performed. To reproduce static checks, run the commands above.
-
 
 ## Next planned milestone
 

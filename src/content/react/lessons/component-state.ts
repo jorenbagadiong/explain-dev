@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -33,7 +33,8 @@ export default function Slideshow() {
     </section>
   );
 }`,
-          description: "The index survives between renders, and setIndex requests the next one. hasNext is calculated from state rather than being stored, because it can always be worked out.",
+          description:
+            "The index survives between renders, and setIndex requests the next one. hasNext is calculated from state rather than being stored, because it can always be worked out.",
         },
       ],
     },
@@ -47,15 +48,24 @@ export default function Slideshow() {
         {
           id: "is-state",
           title: "Usually state",
-          items: ["Text the user has typed.", "Which tab or row is selected.", "Whether a panel is open."],
+          items: [
+            "Text the user has typed.",
+            "Which tab or row is selected.",
+            "Whether a panel is open.",
+          ],
         },
         {
           id: "not-state",
           title: "Usually not state",
-          items: ["Values that never change.", "Anything received as a prop.", "Anything calculable from existing props or state, such as a list’s length."],
+          items: [
+            "Values that never change.",
+            "Anything received as a prop.",
+            "Anything calculable from existing props or state, such as a list’s length.",
+          ],
         },
       ],
-      closing: "A value that must be remembered but does not affect the output, such as a timer ID, fits a ref better than state.",
+      closing:
+        "A value that must be remembered but does not affect the output, such as a timer ID, fits a ref better than state.",
     },
     {
       id: "state-is-local",
@@ -90,7 +100,8 @@ export default function Scoreboard() {
     </>
   );
 }`,
-          description: "Clicking Home does not affect Away, because each instance holds its own count.",
+          description:
+            "Clicking Home does not affect Away, because each instance holds its own count.",
         },
       ],
     },
@@ -107,25 +118,30 @@ export default function Scoreboard() {
     {
       id: "local-variable",
       heading: "Using a local variable for a value that changes",
-      problem: "let count = 0 with count += 1 in a handler looks reasonable, and the variable really does change. But no render is requested, so the screen does not update, and the next render resets it to 0 anyway.",
+      problem:
+        "let count = 0 with count += 1 in a handler looks reasonable, and the variable really does change. But no render is requested, so the screen does not update, and the next render resets it to 0 anyway.",
       correction: "Use useState for any value that must persist and appear on screen.",
     },
     {
       id: "state-for-everything",
       heading: "Putting every value in state",
-      problem: "Storing a filtered list or a full name as state adds a second copy of information you already have. Each handler then has to keep them in step, and one missed update shows stale data.",
+      problem:
+        "Storing a filtered list or a full name as state adds a second copy of information you already have. Each handler then has to keep them in step, and one missed update shows stale data.",
       correction: "Keep the minimum state, and calculate the rest while rendering.",
     },
     {
       id: "conditional-hook",
       heading: "Calling useState conditionally",
-      problem: "Declaring state only when it seems needed changes the order of Hook calls between renders. React then matches values to the wrong calls, and it reports an error such as rendered fewer hooks than expected.",
-      correction: "Call every Hook at the top level, above any early return, and vary what you do with the value instead.",
+      problem:
+        "Declaring state only when it seems needed changes the order of Hook calls between renders. React then matches values to the wrong calls, and it reports an error such as rendered fewer hooks than expected.",
+      correction:
+        "Call every Hook at the top level, above any early return, and vary what you do with the value instead.",
     },
     {
       id: "assuming-shared",
       heading: "Assuming two instances share state",
-      problem: "A developer may expect two copies of a component to stay in step because they have the same code. They do not, since each instance holds its own state, so one can change while the other stays as it was.",
+      problem:
+        "A developer may expect two copies of a component to stay in step because they have the same code. They do not, since each instance holds its own state, so one can change while the other stays as it was.",
       correction: "Lift the value to their common parent when they must agree.",
     },
   ],
@@ -133,27 +149,32 @@ export default function Scoreboard() {
     {
       id: "what-is-state",
       question: "What is state in React?",
-      answer: "State is a component instance’s memory. It persists between renders, and updating it through the setter requests a new render with the new value. It is private to that instance and is used for information that changes and affects the output.",
+      answer:
+        "State is a component instance’s memory. It persists between renders, and updating it through the setter requests a new render with the new value. It is private to that instance and is used for information that changes and affects the output.",
     },
     {
       id: "state-vs-variable",
       question: "Why can’t a regular variable replace state?",
-      answer: "A local variable is re-created on each render, so its changes do not last. Changing it also does not notify React, so nothing re-renders. State addresses both by being retained by React and by requesting a render when set.",
+      answer:
+        "A local variable is re-created on each render, so its changes do not last. Changing it also does not notify React, so nothing re-renders. State addresses both by being retained by React and by requesting a render when set.",
     },
     {
       id: "state-or-not",
       question: "How do you decide whether something should be state?",
-      answer: "I ask three things. Does it change over time? Is it not passed in as a prop? Is it impossible to calculate from existing state or props? Only if the answers are yes should it be state, and if it does not affect output, a ref may fit better.",
+      answer:
+        "I ask three things. Does it change over time? Is it not passed in as a prop? Is it impossible to calculate from existing state or props? Only if the answers are yes should it be state, and if it does not affect output, a ref may fit better.",
     },
     {
       id: "hook-order",
       question: "How does React match a useState call to its value without a name?",
-      answer: "By call order. For each instance, React keeps a list of Hook values and advances through it during a render. This is the reason Hooks must be called unconditionally at the top level, so the order stays the same across renders.",
+      answer:
+        "By call order. For each instance, React keeps a list of Hook values and advances through it during a render. This is the reason Hooks must be called unconditionally at the top level, so the order stays the same across renders.",
     },
     {
       id: "two-instances",
       question: "What happens to state if you render a component twice?",
-      answer: "Each instance gets independent state tied to its position in the tree. Changing one has no effect on the other, and a parent cannot reach into either one. Coordinating them means moving the state to a shared parent.",
+      answer:
+        "Each instance gets independent state tied to its position in the tree. Changing one has no effect on the other, and a parent cannot reach into either one. Coordinating them means moving the state to a shared parent.",
     },
   ],
   takeaways: [
@@ -163,7 +184,8 @@ export default function Scoreboard() {
     "React matches state by call order, so Hooks stay at the top level.",
   ],
   quickReview: {
-    definition: "State is per-instance memory, retained by React, whose updates request a new render.",
+    definition:
+      "State is per-instance memory, retained by React, whose updates request a new render.",
     keyPoints: [
       "useState returns the current value and a setter.",
       "State is private, and each instance has its own.",
@@ -193,12 +215,19 @@ export default function Toggle() {
       "Storing values that could be calculated.",
       "Calling useState inside a condition.",
     ],
-    interviewTrap: "“Can a parent read its child’s state?” No. State is private to the instance. Move it to the parent if both need it.",
+    interviewTrap:
+      "“Can a parent read its child’s state?” No. State is private to the instance. Move it to the parent if both need it.",
     takeaway: "Ask what the component truly has to remember, and store only that.",
   },
   sources: [
-    { label: "State: A Component’s Memory", href: "https://react.dev/learn/state-a-components-memory" },
+    {
+      label: "State: A Component’s Memory",
+      href: "https://react.dev/learn/state-a-components-memory",
+    },
     { label: "Thinking in React", href: "https://react.dev/learn/thinking-in-react" },
-    { label: "Choosing the State Structure", href: "https://react.dev/learn/choosing-the-state-structure" },
+    {
+      label: "Choosing the State Structure",
+      href: "https://react.dev/learn/choosing-the-state-structure",
+    },
   ],
-};
+}

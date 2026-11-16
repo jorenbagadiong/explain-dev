@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -32,7 +32,8 @@ function Header({ userName }: { userName: string }) {
 export default function Page({ userName }: { userName: string }) {
   return <Header userName={userName} />;
 }`,
-          description: "Header does nothing with userName except forward it. One layer like this is fine, and the question is what happens as more appear.",
+          description:
+            "Header does nothing with userName except forward it. One layer like this is fine, and the question is what happens as more appear.",
         },
       ],
     },
@@ -65,7 +66,8 @@ export default function Page({ userName }: { userName: string }) {
     </Header>
   );
 }`,
-          description: "Header no longer knows about userName at all. The data flow is still explicit, and adding a second value there would not touch Header.",
+          description:
+            "Header no longer knows about userName at all. The data flow is still explicit, and adding a second value there would not touch Header.",
         },
       ],
     },
@@ -106,7 +108,8 @@ export default function Page({ userName }: { userName: string }) {
     </UserContext>
   );
 }`,
-          description: "This suits values many components need. For one value in one place, composition or a prop is simpler.",
+          description:
+            "This suits values many components need. For one value in one place, composition or a prop is simpler.",
         },
       ],
     },
@@ -120,11 +123,31 @@ export default function Page({ userName }: { userName: string }) {
         heading: "From simple to indirect",
         context: "Each step adds more indirection than the one before it.",
         steps: [
-          { id: "props", title: "Pass props", description: "Clear and explicit. Fine for a few levels." },
-          { id: "compose", title: "Use children or slots", description: "Removes layers that only forward data." },
-          { id: "move", title: "Move the state", description: "State may be lifted too high, so it could live closer to its users." },
-          { id: "context", title: "Use context", description: "For values many components need across the tree." },
-          { id: "store", title: "Use an external store", description: "For complex, frequently changing shared state with subscriptions." },
+          {
+            id: "props",
+            title: "Pass props",
+            description: "Clear and explicit. Fine for a few levels.",
+          },
+          {
+            id: "compose",
+            title: "Use children or slots",
+            description: "Removes layers that only forward data.",
+          },
+          {
+            id: "move",
+            title: "Move the state",
+            description: "State may be lifted too high, so it could live closer to its users.",
+          },
+          {
+            id: "context",
+            title: "Use context",
+            description: "For values many components need across the tree.",
+          },
+          {
+            id: "store",
+            title: "Use an external store",
+            description: "For complex, frequently changing shared state with subscriptions.",
+          },
         ],
         note: "These are not ranked by quality. Each trades explicitness for less wiring, and many applications use several.",
       },
@@ -134,31 +157,38 @@ export default function Page({ userName }: { userName: string }) {
     {
       id: "context-reflex",
       heading: "Using context as soon as drilling appears",
-      problem: "Two levels of forwarding feel repetitive, so context seems cleaner. But it hides the dependency, and a component now needs a provider to work, which makes it harder to reuse and to test on its own.",
-      correction: "Pass props or restructure with children, and adopt context when those stop working well.",
+      problem:
+        "Two levels of forwarding feel repetitive, so context seems cleaner. But it hides the dependency, and a component now needs a provider to work, which makes it harder to reuse and to test on its own.",
+      correction:
+        "Pass props or restructure with children, and adopt context when those stop working well.",
     },
     {
       id: "global-store-reflex",
       heading: "Adding a global store to avoid passing props",
-      problem: "A state library removes drilling, but it brings its own concepts and makes local state global. Many values that seemed to need sharing could have lived lower in the tree all along.",
-      correction: "Check state placement first, and add a store when the problem is genuinely shared, changing state.",
+      problem:
+        "A state library removes drilling, but it brings its own concepts and makes local state global. Many values that seemed to need sharing could have lived lower in the tree all along.",
+      correction:
+        "Check state placement first, and add a store when the problem is genuinely shared, changing state.",
     },
     {
       id: "spread-to-hide",
       heading: "Hiding drilling with prop spreading",
-      problem: "{...props} removes the visible wiring, but the data still flows through every layer. Now readers cannot see what is passed, and unrelated props can reach a DOM element by accident.",
+      problem:
+        "{...props} removes the visible wiring, but the data still flows through every layer. Now readers cannot see what is passed, and unrelated props can reach a DOM element by accident.",
       correction: "Name what each component needs, or remove the layer through composition.",
     },
     {
       id: "state-too-high-drilling",
       heading: "Keeping state too high",
-      problem: "State lifted further than needed forces it through components that never use it. The drilling is a symptom here, and it is often accompanied by whole-page re-renders on small changes.",
+      problem:
+        "State lifted further than needed forces it through components that never use it. The drilling is a symptom here, and it is often accompanied by whole-page re-renders on small changes.",
       correction: "Move the state down to the lowest common parent of the components that read it.",
     },
     {
       id: "fearing-all-props",
       heading: "Treating all prop passing as a problem",
-      problem: "Treating two or three levels as a code smell leads to premature indirection. Explicit props are simple to follow in an editor, and they make a component’s needs visible in its signature.",
+      problem:
+        "Treating two or three levels as a code smell leads to premature indirection. Explicit props are simple to follow in an editor, and they make a component’s needs visible in its signature.",
       correction: "Accept some prop passing, and act only when it actually slows you down.",
     },
   ],
@@ -166,32 +196,38 @@ export default function Page({ userName }: { userName: string }) {
     {
       id: "pd-what",
       question: "What is prop drilling?",
-      answer: "Passing props through components that do not use them, in order to reach a component deeper in the tree. It often appears when state is lifted high. It is not always bad, because explicit props are easy to trace, but many layers make changes tedious.",
+      answer:
+        "Passing props through components that do not use them, in order to reach a component deeper in the tree. It often appears when state is lifted high. It is not always bad, because explicit props are easy to trace, but many layers make changes tedious.",
     },
     {
       id: "pd-alternatives",
       question: "What are the alternatives to prop drilling?",
-      answer: "Composition with children or slots, which skips forwarding layers. Moving state closer to where it is used. Context for values many components read. An external store for complex shared state. I work through those in roughly that order.",
+      answer:
+        "Composition with children or slots, which skips forwarding layers. Moving state closer to where it is used. Context for values many components read. An external store for complex shared state. I work through those in roughly that order.",
     },
     {
       id: "pd-composition-why",
       question: "Why try composition before context?",
-      answer: "It solves the problem without adding a new dependency, so data flow stays explicit and components stay reusable. Context adds an implicit requirement for a provider and re-renders every reader on a change. Composition has neither cost.",
+      answer:
+        "It solves the problem without adding a new dependency, so data flow stays explicit and components stay reusable. Context adds an implicit requirement for a provider and re-renders every reader on a change. Composition has neither cost.",
     },
     {
       id: "pd-context-when",
       question: "When is context the right answer?",
-      answer: "When many components at different depths need the same value, such as a theme or the current user, and passing it through every layer would touch much of the tree. Rapidly changing values need more care, because each change re-renders all readers.",
+      answer:
+        "When many components at different depths need the same value, such as a theme or the current user, and passing it through every layer would touch much of the tree. Rapidly changing values need more care, because each change re-renders all readers.",
     },
     {
       id: "pd-downside-context",
       question: "What are the downsides of replacing props with context?",
-      answer: "Dependencies become hidden, because a component’s signature no longer shows what it needs. It requires a provider, which affects reuse and testing. Updates re-render every reader, so one big context can cause broad re-rendering.",
+      answer:
+        "Dependencies become hidden, because a component’s signature no longer shows what it needs. It requires a provider, which affects reuse and testing. Updates re-render every reader, so one big context can cause broad re-rendering.",
     },
     {
       id: "pd-symptom",
       question: "Can prop drilling be a symptom of something else?",
-      answer: "Yes. It often points to state placed higher than necessary, or to intermediate components that should accept children instead. Fixing that structure removes the drilling and sometimes improves rendering too, without any new tool.",
+      answer:
+        "Yes. It often points to state placed higher than necessary, or to intermediate components that should accept children instead. Fixing that structure removes the drilling and sometimes improves rendering too, without any new tool.",
     },
   ],
   takeaways: [
@@ -201,7 +237,8 @@ export default function Page({ userName }: { userName: string }) {
     "Each step up adds convenience in exchange for less visible data flow.",
   ],
   quickReview: {
-    definition: "Prop drilling is passing a prop through layers that do not use it, to reach a deeper component.",
+    definition:
+      "Prop drilling is passing a prop through layers that do not use it, to reach a deeper component.",
     keyPoints: [
       "It is a tradeoff rather than an automatic flaw.",
       "children can remove forwarding layers entirely.",
@@ -233,11 +270,19 @@ export default function App({ user }: { user: string }) {
       "Hiding drilling behind prop spreading.",
       "Keeping state higher than it needs to be.",
     ],
-    interviewTrap: "“Is prop drilling always bad?” No. Explicit props are easy to trace. The cost grows with depth and how often that path changes.",
-    takeaway: "Start with props, restructure next, and add indirection only when it earns its place.",
+    interviewTrap:
+      "“Is prop drilling always bad?” No. Explicit props are easy to trace. The cost grows with depth and how often that path changes.",
+    takeaway:
+      "Start with props, restructure next, and add indirection only when it earns its place.",
   },
   sources: [
-    { label: "Passing Data Deeply with Context", href: "https://react.dev/learn/passing-data-deeply-with-context" },
-    { label: "Sharing State Between Components", href: "https://react.dev/learn/sharing-state-between-components" },
+    {
+      label: "Passing Data Deeply with Context",
+      href: "https://react.dev/learn/passing-data-deeply-with-context",
+    },
+    {
+      label: "Sharing State Between Components",
+      href: "https://react.dev/learn/sharing-state-between-components",
+    },
   ],
-};
+}

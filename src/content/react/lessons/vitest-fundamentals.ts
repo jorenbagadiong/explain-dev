@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -38,7 +38,8 @@ describe("formatPrice", () => {
     expect(formatPrice(1.005 + 1)).toMatch(/^PHP 2\\.0/);
   });
 });`,
-          description: "Tests read as a specification of formatPrice. The second one uses a pattern, since floating point values are not always exact.",
+          description:
+            "Tests read as a specification of formatPrice. The second one uses a pattern, since floating point values are not always exact.",
         },
       ],
     },
@@ -97,7 +98,8 @@ describe("cart", () => {
     expect(cart.count()).toBe(1);
   });
 });`,
-          description: "Each test gets its own cart, so the order they run in cannot affect the result.",
+          description:
+            "Each test gets its own cart, so the order they run in cannot affect the result.",
         },
       ],
     },
@@ -124,7 +126,8 @@ export default defineConfig({
     unstubGlobals: true,
   },
 });`,
-          description: "Vitest’s options go under test. restoreMocks and unstubGlobals keep stubs from leaking between tests. A file can override the environment with a comment such as // @vitest-environment jsdom.",
+          description:
+            "Vitest’s options go under test. restoreMocks and unstubGlobals keep stubs from leaking between tests. A file can override the environment with a comment such as // @vitest-environment jsdom.",
         },
       ],
     },
@@ -164,7 +167,8 @@ it("fires only after the delay", () => {
   vi.advanceTimersByTime(1_000);
   expect(callback).toHaveBeenCalledTimes(1);
 });`,
-          description: "The test runs instantly, and it checks both sides of the boundary. Restoring real timers keeps this from affecting other tests.",
+          description:
+            "The test runs instantly, and it checks both sides of the boundary. Restoring real timers keeps this from affecting other tests.",
         },
       ],
     },
@@ -173,64 +177,76 @@ it("fires only after the delay", () => {
     {
       id: "tobe-objects",
       heading: "Using toBe for objects",
-      problem: "toBe compares identity, so two objects with the same contents fail. The failure can be puzzling, since the printed values look identical, and it sends people searching for a difference that is not there.",
+      problem:
+        "toBe compares identity, so two objects with the same contents fail. The failure can be puzzling, since the printed values look identical, and it sends people searching for a difference that is not there.",
       correction: "Use toEqual for objects and arrays.",
     },
     {
       id: "not-returning-promise",
       heading: "Not awaiting asynchronous work",
-      problem: "A test that does not await a Promise finishes before its assertions run, so it passes whatever the code does. These tests give false confidence, and they can fail unpredictably in some later test.",
+      problem:
+        "A test that does not await a Promise finishes before its assertions run, so it passes whatever the code does. These tests give false confidence, and they can fail unpredictably in some later test.",
       correction: "Make the test async, and await the work, or use await expect(...).resolves.",
     },
     {
       id: "leaking-state",
       heading: "Leaking state between tests",
-      problem: "A module-level variable, a stub, or fake timers left active can make the next test behave differently. The suite then passes or fails depending on order, which makes failures hard to reproduce.",
+      problem:
+        "A module-level variable, a stub, or fake timers left active can make the next test behave differently. The suite then passes or fails depending on order, which makes failures hard to reproduce.",
       correction: "Use beforeEach for fresh state, and restore stubs and timers afterward.",
     },
     {
       id: "over-mocking",
       heading: "Mocking everything in sight",
-      problem: "A test that replaces all of a function’s collaborators mostly checks that the mocks were called. It can pass while the real parts do not work together, which leaves the important behavior unverified.",
+      problem:
+        "A test that replaces all of a function’s collaborators mostly checks that the mocks were called. It can pass while the real parts do not work together, which leaves the important behavior unverified.",
       correction: "Mock at the boundaries, such as the network, and keep real logic in the test.",
     },
     {
       id: "wrong-environment",
       heading: "Running DOM code in the node environment",
-      problem: "A test that touches document fails with a reference error in the default node environment. It looks like a code bug, when the test environment is what needs changing.",
-      correction: "Set jsdom for that file with a comment, or in the config, or keep the test free of DOM.",
+      problem:
+        "A test that touches document fails with a reference error in the default node environment. It looks like a code bug, when the test environment is what needs changing.",
+      correction:
+        "Set jsdom for that file with a comment, or in the config, or keep the test free of DOM.",
     },
   ],
   interview: [
     {
       id: "vf-what",
       question: "What is Vitest, and how does it relate to Vite?",
-      answer: "A test framework powered by Vite. It reads your Vite config by default, so it shares plugins and transforms with your app. That avoids maintaining a separate transform setup, and its API will be familiar to anyone who has used Jest.",
+      answer:
+        "A test framework powered by Vite. It reads your Vite config by default, so it shares plugins and transforms with your app. That avoids maintaining a separate transform setup, and its API will be familiar to anyone who has used Jest.",
     },
     {
       id: "vf-tobe",
       question: "What is the difference between toBe and toEqual?",
-      answer: "toBe checks identity with Object.is, so it suits primitives or asserting the very same object. toEqual compares contents recursively, so it suits objects and arrays. Using toBe on two equal objects fails, even though they print the same.",
+      answer:
+        "toBe checks identity with Object.is, so it suits primitives or asserting the very same object. toEqual compares contents recursively, so it suits objects and arrays. Using toBe on two equal objects fails, even though they print the same.",
     },
     {
       id: "vf-isolation",
       question: "How do you keep tests independent?",
-      answer: "Create fresh state in beforeEach or in the test itself, and clean up in afterEach. Restore mocks, stubs, and timers, which config options such as restoreMocks and unstubGlobals can automate. Then each test passes alone and in any order.",
+      answer:
+        "Create fresh state in beforeEach or in the test itself, and clean up in afterEach. Restore mocks, stubs, and timers, which config options such as restoreMocks and unstubGlobals can automate. Then each test passes alone and in any order.",
     },
     {
       id: "vf-env",
       question: "What test environments does Vitest offer?",
-      answer: "node by default, jsdom and happy-dom to emulate a browser, and edge-runtime for Vercel’s Edge Runtime. You can set one for the whole project or per file with a comment. happy-dom is faster than jsdom, but it lacks some APIs.",
+      answer:
+        "node by default, jsdom and happy-dom to emulate a browser, and edge-runtime for Vercel’s Edge Runtime. You can set one for the whole project or per file with a comment. happy-dom is faster than jsdom, but it lacks some APIs.",
     },
     {
       id: "vf-timers",
       question: "How do you test code that uses setTimeout?",
-      answer: "With fake timers: vi.useFakeTimers, then vi.advanceTimersByTime or vi.runAllTimers. That runs instantly and it is deterministic, unlike a real wait. Restore with vi.useRealTimers afterward, so other tests are not affected.",
+      answer:
+        "With fake timers: vi.useFakeTimers, then vi.advanceTimersByTime or vi.runAllTimers. That runs instantly and it is deterministic, unlike a real wait. Restore with vi.useRealTimers afterward, so other tests are not affected.",
     },
     {
       id: "vf-run",
       question: "What is the difference between vitest and vitest run?",
-      answer: "vitest starts watch mode, re-running affected tests as files change, which suits development. vitest run executes the tests once and exits, which suits continuous integration, where a process that keeps watching would never finish.",
+      answer:
+        "vitest starts watch mode, re-running affected tests as files change, which suits development. vitest run executes the tests once and exits, which suits continuous integration, where a process that keeps watching would never finish.",
     },
   ],
   takeaways: [
@@ -240,7 +256,8 @@ it("fires only after the delay", () => {
     "Choose an environment that matches what the test touches.",
   ],
   quickReview: {
-    definition: "Vitest is a Vite-powered test framework for organizing tests, assertions, setup, and isolation.",
+    definition:
+      "Vitest is a Vite-powered test framework for organizing tests, assertions, setup, and isolation.",
     keyPoints: [
       "File names need .test. or .spec.",
       "toBe is for identity, and toEqual is for contents.",
@@ -264,7 +281,8 @@ it("adds numbers", () => {
       "Forgetting to await asynchronous work.",
       "Leaving stubs or fake timers active.",
     ],
-    interviewTrap: "“Why did my test pass even though the code is broken?” Often because a Promise was not awaited, so the assertion never ran before the test ended.",
+    interviewTrap:
+      "“Why did my test pass even though the code is broken?” Often because a Promise was not awaited, so the assertion never ran before the test ended.",
     takeaway: "Tests are small programs, so keep them simple, independent, and honest.",
   },
   sources: [
@@ -273,4 +291,4 @@ it("adds numbers", () => {
     { label: "Vitest: mocking", href: "https://vitest.dev/guide/mocking" },
     { label: "Vitest: mocking timers", href: "https://vitest.dev/guide/mocking/timers" },
   ],
-};
+}

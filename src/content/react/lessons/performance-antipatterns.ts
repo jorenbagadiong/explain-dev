@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -38,26 +38,35 @@ export default function UserName({ user }: { user: User }) {
 
   return <Label text={fullName} />;
 }`,
-          description: "The plain version is shorter, has no dependency list to get wrong, and performs the same or better.",
+          description:
+            "The plain version is shorter, has no dependency list to get wrong, and performs the same or better.",
         },
       ],
     },
     {
       id: "common-patterns",
       heading: "Patterns that make rendering slower",
-      paragraphs: [
-        "Some patterns cause genuine extra work. Each has a simple alternative.",
-      ],
+      paragraphs: ["Some patterns cause genuine extra work. Each has a simple alternative."],
       comparison: [
         {
           id: "anti",
           title: "Anti-pattern",
-          items: ["Setting derived state in an Effect.", "Defining components inside components.", "Using index or random keys.", "One giant context for everything."],
+          items: [
+            "Setting derived state in an Effect.",
+            "Defining components inside components.",
+            "Using index or random keys.",
+            "One giant context for everything.",
+          ],
         },
         {
           id: "better",
           title: "Usually better",
-          items: ["Calculate during rendering.", "Declare them at module level.", "Use stable keys from the data.", "Separate, focused contexts."],
+          items: [
+            "Calculate during rendering.",
+            "Declare them at module level.",
+            "Use stable keys from the data.",
+            "Separate, focused contexts.",
+          ],
         },
       ],
       examples: [
@@ -136,7 +145,8 @@ export function useWindowWidth() {
 
   return width;
 }`,
-          description: "Several resize events within one frame cause only one state update, and the cleanup cancels any frame still waiting.",
+          description:
+            "Several resize events within one frame cause only one state update, and the cleanup cancels any frame still waiting.",
         },
       ],
     },
@@ -153,31 +163,38 @@ export function useWindowWidth() {
     {
       id: "usememo-everything",
       heading: "useMemo and useCallback on everything",
-      problem: "Treating these as good hygiene adds code that nobody can easily verify, and each dependency list is a place for stale-value bugs. Most of these calls never skip any meaningful work at all.",
+      problem:
+        "Treating these as good hygiene adds code that nobody can easily verify, and each dependency list is a place for stale-value bugs. Most of these calls never skip any meaningful work at all.",
       correction: "Keep code plain, and add caching where measurement shows a benefit.",
     },
     {
       id: "memo-with-unstable-props",
       heading: "memo on a component with unstable props",
-      problem: "Wrapping a component in memo while passing inline objects or functions means the comparison always fails. You pay for comparing on every render, and the component re-renders anyway.",
-      correction: "Stabilize the props or remove the memo. Either way, do not keep a comparison that never succeeds.",
+      problem:
+        "Wrapping a component in memo while passing inline objects or functions means the comparison always fails. You pay for comparing on every render, and the component re-renders anyway.",
+      correction:
+        "Stabilize the props or remove the memo. Either way, do not keep a comparison that never succeeds.",
     },
     {
       id: "custom-deep-compare",
       heading: "Deep comparing in memo or dependencies",
-      problem: "Deep equality on large data can take longer than the render it was meant to avoid. It also grows silently, because the cost depends on the data’s size, which can change over time.",
-      correction: "Use immutable updates, so a reference check is enough, or compare only specific fields.",
+      problem:
+        "Deep equality on large data can take longer than the render it was meant to avoid. It also grows silently, because the cost depends on the data’s size, which can change over time.",
+      correction:
+        "Use immutable updates, so a reference check is enough, or compare only specific fields.",
     },
     {
       id: "giant-lists",
       heading: "Rendering everything in very long lists",
-      problem: "Thousands of rows mean thousands of components and DOM nodes, whatever you memoize. The browser’s work on layout and memory can dominate, so memo on each row does little to help.",
+      problem:
+        "Thousands of rows mean thousands of components and DOM nodes, whatever you memoize. The browser’s work on layout and memory can dominate, so memo on each row does little to help.",
       correction: "Paginate or virtualize, so that only what is visible gets rendered.",
     },
     {
       id: "bundle-blindness",
       heading: "Ignoring what you ship",
-      problem: "Teams can spend weeks reducing renders, while a heavy dependency adds seconds to load time on a mobile connection. Rendering improvements cannot make up for code that has to download and parse first.",
+      problem:
+        "Teams can spend weeks reducing renders, while a heavy dependency adds seconds to load time on a mobile connection. Rendering improvements cannot make up for code that has to download and parse first.",
       correction: "Check bundle size, split rarely used features, and remove unused dependencies.",
     },
   ],
@@ -185,32 +202,38 @@ export function useWindowWidth() {
     {
       id: "pa-examples",
       question: "What are some common React performance anti-patterns?",
-      answer: "Blanket useMemo and useCallback, memo with unstable props, derived state set in Effects, components defined inside components, unstable keys, one huge context, and rendering very long lists in full. Most add complexity, and some cause more work.",
+      answer:
+        "Blanket useMemo and useCallback, memo with unstable props, derived state set in Effects, components defined inside components, unstable keys, one huge context, and rendering very long lists in full. Most add complexity, and some cause more work.",
     },
     {
       id: "pa-usecallback-everywhere",
       question: "Is wrapping every function in useCallback good practice?",
-      answer: "No. It only helps if something compares that function, such as a memoized child or a dependency array. Otherwise it adds code and a dependency list for no benefit. The docs advise against adding it everywhere.",
+      answer:
+        "No. It only helps if something compares that function, such as a memoized child or a dependency array. Otherwise it adds code and a dependency list for no benefit. The docs advise against adding it everywhere.",
     },
     {
       id: "pa-premature",
       question: "What does premature optimization look like in React?",
-      answer: "Adding memoization or restructuring code before knowing there is a problem. It costs readability, and it can add bugs, all for a benefit that may not exist. The alternative is to write clear code, measure real interactions, and then fix what matters.",
+      answer:
+        "Adding memoization or restructuring code before knowing there is a problem. It costs readability, and it can add bugs, all for a benefit that may not exist. The alternative is to write clear code, measure real interactions, and then fix what matters.",
     },
     {
       id: "pa-effect-state",
       question: "Why is setting derived state in an Effect a performance issue?",
-      answer: "React first renders and commits with the stale value, then runs the Effect, whose update renders again. That is two commits for one change, and a brief display of incorrect data. Calculating during rendering does it in one pass.",
+      answer:
+        "React first renders and commits with the stale value, then runs the Effect, whose update renders again. That is two commits for one change, and a brief display of incorrect data. Calculating during rendering does it in one pass.",
     },
     {
       id: "pa-large-lists",
       question: "How would you handle a list of 50,000 items?",
-      answer: "Not by rendering them all and memoizing rows, since the DOM itself becomes the cost. I would paginate or virtualize, so that only visible rows exist, and consider filtering on the server. Then I would measure scrolling and interaction on a slower device.",
+      answer:
+        "Not by rendering them all and memoizing rows, since the DOM itself becomes the cost. I would paginate or virtualize, so that only visible rows exist, and consider filtering on the server. Then I would measure scrolling and interaction on a slower device.",
     },
     {
       id: "pa-beyond",
       question: "What performance problems have nothing to do with re-renders?",
-      answer: "Large JavaScript bundles, unoptimized images, slow network requests, third-party scripts, expensive layout and paint, and huge DOM trees. Re-renders get a lot of attention, but these often matter more, so I would look at the whole page first.",
+      answer:
+        "Large JavaScript bundles, unoptimized images, slow network requests, third-party scripts, expensive layout and paint, and huge DOM trees. Re-renders get a lot of attention, but these often matter more, so I would look at the whole page first.",
     },
   ],
   takeaways: [
@@ -220,7 +243,8 @@ export function useWindowWidth() {
     "Fix what affects a real interaction, and leave the rest.",
   ],
   quickReview: {
-    definition: "A performance anti-pattern adds complexity without a measured gain, or it makes the application do more work.",
+    definition:
+      "A performance anti-pattern adds complexity without a measured gain, or it makes the application do more work.",
     keyPoints: [
       "Blanket memoization rarely helps.",
       "memo with unstable props only adds comparisons.",
@@ -244,13 +268,20 @@ export function useWindowWidth() {
       "Using memo with inline object props.",
       "Ignoring bundle size while reducing renders.",
     ],
-    interviewTrap: "“Isn’t more memoization always safer?” No. It adds dependency lists, comparison costs, and possible stale values for no certain gain.",
+    interviewTrap:
+      "“Isn’t more memoization always safer?” No. It adds dependency lists, comparison costs, and possible stale values for no certain gain.",
     takeaway: "Make it simple, then measure, then make it fast where it matters.",
   },
   sources: [
     { label: "useCallback reference", href: "https://react.dev/reference/react/useCallback" },
     { label: "memo reference", href: "https://react.dev/reference/react/memo" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
-    { label: "web.dev: Rendering performance", href: "https://web.dev/articles/rendering-performance" },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
+    {
+      label: "web.dev: Rendering performance",
+      href: "https://web.dev/articles/rendering-performance",
+    },
   ],
-};
+}

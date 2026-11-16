@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -30,7 +30,8 @@ export default function TeaSet() {
     </>
   );
 }`,
-          description: "Cup’s output now depends only on its prop, so it can be called in any order, any number of times.",
+          description:
+            "Cup’s output now depends only on its prop, so it can be called in any order, any number of times.",
         },
       ],
     },
@@ -55,7 +56,8 @@ export default function TeaSet() {
 
   return <ol>{rows}</ol>;
 }`,
-          description: "rows is created fresh on each render, so pushing to it cannot affect anything else.",
+          description:
+            "rows is created fresh on each render, so pushing to it cannot affect anything else.",
         },
       ],
     },
@@ -70,12 +72,20 @@ export default function TeaSet() {
         {
           id: "during-render",
           title: "Safe while rendering",
-          items: ["Calculating from props, state, and context.", "Creating and changing new local values.", "Returning JSX."],
+          items: [
+            "Calculating from props, state, and context.",
+            "Creating and changing new local values.",
+            "Returning JSX.",
+          ],
         },
         {
           id: "outside-render",
           title: "Do it outside rendering",
-          items: ["Sending a network request.", "Changing the DOM directly.", "Writing to browser storage, or to a variable outside the component."],
+          items: [
+            "Sending a network request.",
+            "Changing the DOM directly.",
+            "Writing to browser storage, or to a variable outside the component.",
+          ],
         },
       ],
     },
@@ -97,64 +107,79 @@ export default function TeaSet() {
     {
       id: "mutating-outer-variable",
       heading: "Changing a variable declared outside the component",
-      problem: "A counter that lives outside the component and increments during rendering depends on how often React calls it. The output changes between calls, and Strict Mode’s double call makes it visibly wrong.",
+      problem:
+        "A counter that lives outside the component and increments during rendering depends on how often React calls it. The output changes between calls, and Strict Mode’s double call makes it visibly wrong.",
       correction: "Pass the value as a prop, or use state if it must change over time.",
     },
     {
       id: "mutating-props-state",
       heading: "Mutating props or state during rendering",
-      problem: "Sorting a prop array in place or pushing to a state array during rendering changes data that other renders and components rely on. The bug may appear far from the code that caused it.",
-      correction: "Copy first, or use non-mutating methods such as toSorted, and keep the result in a local variable.",
+      problem:
+        "Sorting a prop array in place or pushing to a state array during rendering changes data that other renders and components rely on. The bug may appear far from the code that caused it.",
+      correction:
+        "Copy first, or use non-mutating methods such as toSorted, and keep the result in a local variable.",
     },
     {
       id: "side-effect-in-body",
       heading: "Doing side effects in the component body",
-      problem: "Calling a request function or writing to localStorage in the body seems convenient. But it runs on every render, possibly more than once, and may run on the server, where those browser APIs do not exist.",
-      correction: "Move it to an event handler, or to an Effect when it must follow being displayed.",
+      problem:
+        "Calling a request function or writing to localStorage in the body seems convenient. But it runs on every render, possibly more than once, and may run on the server, where those browser APIs do not exist.",
+      correction:
+        "Move it to an event handler, or to an Effect when it must follow being displayed.",
     },
     {
       id: "strict-mode-hidden",
       heading: "Dismissing Strict Mode’s double call as a bug",
-      problem: "Seeing a log twice leads some developers to remove Strict Mode or add guards so the code runs only once. That hides impure components instead of fixing them, and the underlying bug stays in place.",
-      correction: "Treat a visible difference between the two calls as the signal, and make the component pure.",
+      problem:
+        "Seeing a log twice leads some developers to remove Strict Mode or add guards so the code runs only once. That hides impure components instead of fixing them, and the underlying bug stays in place.",
+      correction:
+        "Treat a visible difference between the two calls as the signal, and make the component pure.",
     },
     {
       id: "dynamic-values-in-render",
       heading: "Reading changing values while rendering",
-      problem: "Calling Date.now() or Math.random() while rendering makes the output differ from call to call, which breaks the same-input, same-output rule. It can also produce a server and client mismatch during hydration.",
-      correction: "Pass the value in as a prop, or read it in an event handler or Effect and keep it in state.",
+      problem:
+        "Calling Date.now() or Math.random() while rendering makes the output differ from call to call, which breaks the same-input, same-output rule. It can also produce a server and client mismatch during hydration.",
+      correction:
+        "Pass the value in as a prop, or read it in an event handler or Effect and keep it in state.",
     },
   ],
   interview: [
     {
       id: "pure-definition",
       question: "What does it mean for a React component to be pure?",
-      answer: "During rendering it does not change anything that existed beforehand, and given the same props, state, and context, it returns the same JSX. React relies on this assumption to call components whenever it needs to.",
+      answer:
+        "During rendering it does not change anything that existed beforehand, and given the same props, state, and context, it returns the same JSX. React relies on this assumption to call components whenever it needs to.",
     },
     {
       id: "local-mutation-q",
       question: "Does purity forbid all mutation inside a component?",
-      answer: "No. Mutating values you created during the same render is fine, because nothing outside can observe it. Filling a new local array in a loop is a common example. What is forbidden is changing values that already existed.",
+      answer:
+        "No. Mutating values you created during the same render is fine, because nothing outside can observe it. Filling a new local array in a loop is a common example. What is forbidden is changing values that already existed.",
     },
     {
       id: "strict-mode-double",
       question: "Why does React call components twice in Strict Mode?",
-      answer: "To surface impure code during development. A pure component gives the same result both times, so a difference reveals a bug. It only happens in development, and it does not affect production behavior.",
+      answer:
+        "To surface impure code during development. A pure component gives the same result both times, so a difference reveals a bug. It only happens in development, and it does not affect production behavior.",
     },
     {
       id: "purity-benefits",
       question: "What does purity let React do?",
-      answer: "It can skip components whose inputs have not changed, restart rendering if newer data arrives because abandoned work has no side effects, and render on a server. Each of those would be unsafe if calling a component had consequences.",
+      answer:
+        "It can skip components whose inputs have not changed, restart rendering if newer data arrives because abandoned work has no side effects, and render on a server. Each of those would be unsafe if calling a component had consequences.",
     },
     {
       id: "side-effect-home",
       question: "Where should side effects live if not in rendering?",
-      answer: "In event handlers first, since they run because of a user action. If it must run because the component is displayed, such as a subscription, an Effect runs it after commit. Many supposed needs for an Effect can be handled by calculating during rendering.",
+      answer:
+        "In event handlers first, since they run because of a user action. If it must run because the component is displayed, such as a subscription, an Effect runs it after commit. Many supposed needs for an Effect can be handled by calculating during rendering.",
     },
     {
       id: "impure-example",
       question: "What is an example of an impure component that would still appear to work?",
-      answer: "A component incrementing a module-level counter for an ID. It renders fine at first, but its output depends on call order and count, so Strict Mode gives different numbers, and server and client results may disagree. useId is the correct tool there.",
+      answer:
+        "A component incrementing a module-level counter for an ID. It renders fine at first, but its output depends on call order and count, so Strict Mode gives different numbers, and server and client results may disagree. useId is the correct tool there.",
     },
   ],
   takeaways: [
@@ -164,7 +189,8 @@ export default function TeaSet() {
     "Strict Mode’s double call exists to reveal impurity.",
   ],
   quickReview: {
-    definition: "A pure component calculates its output from its inputs and changes nothing that existed before rendering.",
+    definition:
+      "A pure component calculates its output from its inputs and changes nothing that existed before rendering.",
     keyPoints: [
       "React may call a component at any time, and more than once.",
       "Local variables created during the render may be mutated.",
@@ -188,11 +214,13 @@ export default function TeaSet() {
       "Sorting a prop array in place.",
       "Fetching or writing to storage in the component body.",
     ],
-    interviewTrap: "“Is Strict Mode’s double render a bug to work around?” No. It is a development check for impure code, and it does not happen in production.",
-    takeaway: "Rendering is a calculation, and everything that changes the world happens somewhere else.",
+    interviewTrap:
+      "“Is Strict Mode’s double render a bug to work around?” No. It is a development check for impure code, and it does not happen in production.",
+    takeaway:
+      "Rendering is a calculation, and everything that changes the world happens somewhere else.",
   },
   sources: [
     { label: "Keeping Components Pure", href: "https://react.dev/learn/keeping-components-pure" },
     { label: "Responding to Events", href: "https://react.dev/learn/responding-to-events" },
   ],
-};
+}

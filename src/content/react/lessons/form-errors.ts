@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -13,15 +13,24 @@ export const lesson: LessonArticle = {
         {
           id: "expected",
           title: "Expected failures",
-          items: ["Validation problems, or an email already in use.", "Return them as data.", "Show them in the form, and keep the input."],
+          items: [
+            "Validation problems, or an email already in use.",
+            "Return them as data.",
+            "Show them in the form, and keep the input.",
+          ],
         },
         {
           id: "unexpected",
           title: "Unexpected failures",
-          items: ["A bug, or a broken response.", "Let them throw, and log them.", "An Error Boundary provides a fallback."],
+          items: [
+            "A bug, or a broken response.",
+            "Let them throw, and log them.",
+            "An Error Boundary provides a fallback.",
+          ],
         },
       ],
-      closing: "Network failures sit in between. They are not the user’s fault, but they can often be retried, so they usually deserve a message in the form and a way to try again.",
+      closing:
+        "Network failures sit in between. They are not the user’s fault, but they can often be retried, so they usually deserve a message in the form and a way to try again.",
     },
     {
       id: "returning-errors",
@@ -89,7 +98,8 @@ export default function SignupForm() {
     </form>
   );
 }`,
-          description: "The email is kept, while the password is deliberately not sent back, since passwords should not be echoed into the page.",
+          description:
+            "The email is kept, while the password is deliberately not sent back, since passwords should not be echoed into the page.",
         },
       ],
     },
@@ -97,7 +107,7 @@ export default function SignupForm() {
       id: "summary-and-focus",
       heading: "Telling people something went wrong",
       paragraphs: [
-        "A message next to a field can be missed if it is off-screen. After a failed submit, tell people what happened: put a summary above the form with a clear heading, in which each item names the field, describes the problem, and links to the control. When errors appear without a page load, a container with role=\"alert\" announces the summary to assistive technology.",
+        'A message next to a field can be missed if it is off-screen. After a failed submit, tell people what happened: put a summary above the form with a clear heading, in which each item names the field, describes the problem, and links to the control. When errors appear without a page load, a container with role="alert" announces the summary to assistive technology.',
         "Moving focus also helps. After a failed submission, the W3C tutorial suggests moving focus to the first field with an error, so that people can begin fixing it straight away.",
       ],
       examples: [
@@ -132,7 +142,8 @@ export default function ErrorSummary({ errors }: { errors: readonly FieldError[]
     </div>
   );
 }`,
-          description: "Each link takes the user to the field that needs attention. Note that the role=\"alert\" container here is added with its content, and announcement support for that can vary, so test with real assistive technology.",
+          description:
+            'Each link takes the user to the field that needs attention. Note that the role="alert" container here is added with its content, and announcement support for that can vary, so test with real assistive technology.',
         },
       ],
     },
@@ -162,31 +173,37 @@ export default function ErrorSummary({ errors }: { errors: readonly FieldError[]
     {
       id: "throwing-expected",
       heading: "Throwing for expected failures",
-      problem: "Throwing when an email is already taken sends the user to an Error Boundary’s fallback, replacing the form and losing their input, for something they could have fixed in a moment.",
+      problem:
+        "Throwing when an email is already taken sends the user to an Error Boundary’s fallback, replacing the form and losing their input, for something they could have fixed in a moment.",
       correction: "Return expected failures as data, and reserve throwing for unexpected ones.",
     },
     {
       id: "generic-error",
       heading: "Showing only something went wrong",
-      problem: "A single generic message after a failed submit leaves the person searching the form, or giving up. If the server knew which field was wrong, this throws away the information they need.",
+      problem:
+        "A single generic message after a failed submit leaves the person searching the form, or giving up. If the server knew which field was wrong, this throws away the information they need.",
       correction: "Report errors per field, with a summary at the top when there are several.",
     },
     {
       id: "leaking-details",
       heading: "Showing raw server errors",
-      problem: "Passing a database or stack-trace message straight to the page confuses people, and it can expose internal details such as table names. It also ties the UI’s wording to implementation.",
-      correction: "Map failures to user-facing messages on the server, and log the details privately.",
+      problem:
+        "Passing a database or stack-trace message straight to the page confuses people, and it can expose internal details such as table names. It also ties the UI’s wording to implementation.",
+      correction:
+        "Map failures to user-facing messages on the server, and log the details privately.",
     },
     {
       id: "errors-disappearing",
       heading: "Clearing errors at the wrong time",
-      problem: "An error that vanishes after a few seconds can be gone before someone reads it, particularly with a screen reader or when reading slowly. Errors that never clear after being fixed are equally confusing.",
+      problem:
+        "An error that vanishes after a few seconds can be gone before someone reads it, particularly with a screen reader or when reading slowly. Errors that never clear after being fixed are equally confusing.",
       correction: "Keep an error until the field changes or the form is submitted again.",
     },
     {
       id: "unconnected-message",
       heading: "Not connecting the message to the field",
-      problem: "A paragraph placed visually near an input has no programmatic link to it. A screen reader user focusing the field does not hear the problem, and may not know that the error exists.",
+      problem:
+        "A paragraph placed visually near an input has no programmatic link to it. A screen reader user focusing the field does not hear the problem, and may not know that the error exists.",
       correction: "Use aria-describedby and aria-invalid on the field.",
     },
   ],
@@ -194,32 +211,38 @@ export default function ErrorSummary({ errors }: { errors: readonly FieldError[]
     {
       id: "fe-return-vs-throw",
       question: "When should a form Action return an error rather than throw?",
-      answer: "Return when failure is expected and actionable, such as validation or a taken username, so the form stays on screen with its input. Throw for unexpected failures, which go to an Error Boundary. Throwing for expected cases loses the form and the user’s work.",
+      answer:
+        "Return when failure is expected and actionable, such as validation or a taken username, so the form stays on screen with its input. Throw for unexpected failures, which go to an Error Boundary. Throwing for expected cases loses the form and the user’s work.",
     },
     {
       id: "fe-keep-input",
       question: "How do you keep input after a failed form Action?",
-      answer: "Controlled inputs keep it, as long as state is not cleared early. Uncontrolled inputs reset even after a returned error, so return the submitted values and pass them to defaultValue. Passwords should generally not be echoed back.",
+      answer:
+        "Controlled inputs keep it, as long as state is not cleared early. Uncontrolled inputs reset even after a returned error, so return the submitted values and pass them to defaultValue. Passwords should generally not be echoed back.",
     },
     {
       id: "fe-a11y",
       question: "How do you make form errors accessible?",
-      answer: "Provide a summary with links to each field, in a container announced with role alert. Connect each message with aria-describedby, set aria-invalid, and consider moving focus to the first invalid field. Text must convey the problem rather than color alone.",
+      answer:
+        "Provide a summary with links to each field, in a container announced with role alert. Connect each message with aria-describedby, set aria-invalid, and consider moving focus to the first invalid field. Text must convey the problem rather than color alone.",
     },
     {
       id: "fe-server-errors",
       question: "How should server-side validation errors reach the form?",
-      answer: "As structured data, such as a map from field name to message, so that each appears by its field. Unknown failures get a general message and a way to retry. Internal details stay in server logs, and the client never sees them.",
+      answer:
+        "As structured data, such as a map from field name to message, so that each appears by its field. Unknown failures get a general message and a way to retry. Internal details stay in server logs, and the client never sees them.",
     },
     {
       id: "fe-focus",
       question: "Where should focus go after a failed submission?",
-      answer: "The W3C tutorial suggests the first field with an error, which lets people start fixing it straight away. An alternative is focusing an error summary at the top, which gives an overview. Either way, focus should not be left somewhere unrelated.",
+      answer:
+        "The W3C tutorial suggests the first field with an error, which lets people start fixing it straight away. An alternative is focusing an error summary at the top, which gives an overview. Either way, focus should not be left somewhere unrelated.",
     },
     {
       id: "fe-network",
       question: "How would you handle a network failure during submission?",
-      answer: "Catch it, keep the input, and explain that the request could not complete, with a clear retry. It is not the user’s fault, so the wording should reflect that. I would make sure repeating the request is safe, and handle duplicates on the server.",
+      answer:
+        "Catch it, keep the input, and explain that the request could not complete, with a clear retry. It is not the user’s fault, so the wording should reflect that. I would make sure repeating the request is safe, and handle duplicates on the server.",
     },
   ],
   takeaways: [
@@ -229,7 +252,8 @@ export default function ErrorSummary({ errors }: { errors: readonly FieldError[]
     "Never lose what the user typed.",
   ],
   quickReview: {
-    definition: "Good form error handling explains what went wrong, connects it to the right field, and preserves the user’s input.",
+    definition:
+      "Good form error handling explains what went wrong, connects it to the right field, and preserves the user’s input.",
     keyPoints: [
       "Expected failures are data, and bugs are thrown errors.",
       "Returned errors still reset uncontrolled fields.",
@@ -242,7 +266,10 @@ export default function ErrorSummary({ errors }: { errors: readonly FieldError[]
       title: "Connecting a message to its field",
       language: "tsx",
       code: `<input name="email" aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} />`,
-      typecheckContext: { before: `declare const error: string | undefined;\ndeclare const errorId: string;\nexport const element = (`, after: ");" },
+      typecheckContext: {
+        before: `declare const error: string | undefined;\ndeclare const errorId: string;\nexport const element = (`,
+        after: ");",
+      },
       description: "Assistive technology then reads the error along with the field.",
     },
     commonMistakes: [
@@ -250,12 +277,16 @@ export default function ErrorSummary({ errors }: { errors: readonly FieldError[]
       "Showing only a generic failure message.",
       "Passing raw server errors to the page.",
     ],
-    interviewTrap: "“Does returning an error keep the form’s fields?” Not for uncontrolled fields, which still reset, so the values have to be passed back.",
+    interviewTrap:
+      "“Does returning an error keep the form’s fields?” Not for uncontrolled fields, which still reset, so the values have to be passed back.",
     takeaway: "When a submission fails, the user’s work and their next step are what matter.",
   },
   sources: [
-    { label: "W3C: User notifications", href: "https://www.w3.org/WAI/tutorials/forms/notifications/" },
+    {
+      label: "W3C: User notifications",
+      href: "https://www.w3.org/WAI/tutorials/forms/notifications/",
+    },
     { label: "form reference", href: "https://react.dev/reference/react-dom/components/form" },
     { label: "useActionState reference", href: "https://react.dev/reference/react/useActionState" },
   ],
-};
+}

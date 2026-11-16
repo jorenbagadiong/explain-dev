@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -44,7 +44,8 @@ export default function LikeButton() {
     </button>
   );
 }`,
-          description: "The label changes at once. The timeout stands in for a real request. A state update after await needs its own startTransition, because the first one no longer tracks it.",
+          description:
+            "The label changes at once. The timeout stands in for a real request. A state update after await needs its own startTransition, because the first one no longer tracks it.",
         },
       ],
     },
@@ -58,10 +59,26 @@ export default function LikeButton() {
         heading: "From click to settled",
         context: "This follows one optimistic update through an Action.",
         steps: [
-          { id: "immediate", title: "React renders the optimistic value", description: "setOptimistic(next) shows the anticipated result straight away." },
-          { id: "waiting", title: "The Action awaits", description: "React keeps showing the optimistic value during the wait." },
-          { id: "real-update", title: "The real state is set", description: "Your code schedules the update with what the server returned." },
-          { id: "converge", title: "Both commit together", description: "value and the optimistic state show the same result." },
+          {
+            id: "immediate",
+            title: "React renders the optimistic value",
+            description: "setOptimistic(next) shows the anticipated result straight away.",
+          },
+          {
+            id: "waiting",
+            title: "The Action awaits",
+            description: "React keeps showing the optimistic value during the wait.",
+          },
+          {
+            id: "real-update",
+            title: "The real state is set",
+            description: "Your code schedules the update with what the server returned.",
+          },
+          {
+            id: "converge",
+            title: "Both commit together",
+            description: "value and the optimistic state show the same result.",
+          },
         ],
         note: "If the server returned something different, that is what appears, since the optimistic value was only ever temporary.",
       },
@@ -116,7 +133,8 @@ export default function NameEditor() {
     </form>
   );
 }`,
-          description: "A form action already runs in a Transition, so it can set the optimistic value directly. On failure, the name reverts and the message explains why.",
+          description:
+            "A form action already runs in a Transition, so it can set the optimistic value directly. On failure, the name reverts and the message explains why.",
         },
       ],
     },
@@ -173,7 +191,8 @@ export default function Comments({ comments, addComment }: { comments: readonly 
     </>
   );
 }`,
-          description: "The Action creates each temporary ID before calling the pure reducer, so identical pending comments still have distinct keys. The pending label uses text rather than only color. addComment must update the parent’s confirmed comments before it resolves.",
+          description:
+            "The Action creates each temporary ID before calling the pure reducer, so identical pending comments still have distinct keys. The pending label uses text rather than only color. addComment must update the parent’s confirmed comments before it resolves.",
         },
       ],
     },
@@ -194,31 +213,40 @@ export default function Comments({ comments, addComment }: { comments: readonly 
     {
       id: "outside-action",
       heading: "Calling the setter outside an Action",
-      problem: "Calling setOptimistic from an ordinary click handler logs a warning that an optimistic update occurred outside a Transition or Action. The value flashes and reverts, because nothing holds it while the work runs.",
-      correction: "Call it inside startTransition, or inside a function passed to an Action prop such as form action.",
+      problem:
+        "Calling setOptimistic from an ordinary click handler logs a warning that an optimistic update occurred outside a Transition or Action. The value flashes and reverts, because nothing holds it while the work runs.",
+      correction:
+        "Call it inside startTransition, or inside a function passed to an Action prop such as form action.",
     },
     {
       id: "during-render",
       heading: "Calling the setter during rendering",
-      problem: "Setting an optimistic value in the component body throws an error saying React cannot update optimistic state while rendering. It is a simple mistake when deriving a value feels like the goal.",
-      correction: "Call it only from event handlers, Effects, or Actions. If the value can be calculated, calculate it without this Hook.",
+      problem:
+        "Setting an optimistic value in the component body throws an error saying React cannot update optimistic state while rendering. It is a simple mistake when deriving a value feels like the goal.",
+      correction:
+        "Call it only from event handlers, Effects, or Actions. If the value can be calculated, calculate it without this Hook.",
     },
     {
       id: "no-real-update",
       heading: "Forgetting to update the real state",
-      problem: "An optimistic value that never gets a real update disappears when the Action finishes, so the interface snaps back and looks as if the save failed, even when it worked.",
-      correction: "Set the real state, or update the parent, with the returned result before the Action ends.",
+      problem:
+        "An optimistic value that never gets a real update disappears when the Action finishes, so the interface snaps back and looks as if the save failed, even when it worked.",
+      correction:
+        "Set the real state, or update the parent, with the returned result before the Action ends.",
     },
     {
       id: "hardcoded-base",
       heading: "Using a hard-coded base value",
-      problem: "useOptimistic(false) always returns to false after the Action, whatever really happened. The button looks correct while saving and then resets, and the actual state is never reflected.",
-      correction: "Pass a prop or state value as the base, so the result follows what the parent sets.",
+      problem:
+        "useOptimistic(false) always returns to false after the Action, whatever really happened. The button looks correct while saving and then resets, and the actual state is never reflected.",
+      correction:
+        "Pass a prop or state value as the base, so the result follows what the parent sets.",
     },
     {
       id: "silent-failure",
       heading: "Letting failures revert silently",
-      problem: "The automatic revert handles the display but explains nothing. A user sees their change vanish with no message, and they may assume the application is broken or try the action again.",
+      problem:
+        "The automatic revert handles the display but explains nothing. A user sees their change vanish with no message, and they may assume the application is broken or try the action again.",
       correction: "Catch the error, and show a clear message alongside the reverted value.",
     },
   ],
@@ -226,32 +254,38 @@ export default function Comments({ comments, addComment }: { comments: readonly 
     {
       id: "uo-what",
       question: "What does useOptimistic do?",
-      answer: "It displays an anticipated value while an Action is pending, then returns to the real value. It takes the real value and an optional reducer, and it returns the state to show and a setter. Outside an Action, the returned state equals the real value.",
+      answer:
+        "It displays an anticipated value while an Action is pending, then returns to the real value. It takes the real value and an optional reducer, and it returns the state to show and a setter. Outside an Action, the returned state equals the real value.",
     },
     {
       id: "uo-rollback",
       question: "How does rollback work if the request fails?",
-      answer: "No rollback code is needed. When the Action ends, the optimistic value is discarded and React renders the current real value. If that was only updated on success, the UI reverts. You should still catch the error and tell the user.",
+      answer:
+        "No rollback code is needed. When the Action ends, the optimistic value is discarded and React renders the current real value. If that was only updated on success, the UI reverts. You should still catch the error and tell the user.",
     },
     {
       id: "uo-transition",
       question: "Why must the setter be called inside an Action?",
-      answer: "The Action is what defines how long the optimistic value lives. Outside one, nothing holds it during the async work, so it flashes and reverts, and React logs a warning. startTransition or an Action prop provides that scope.",
+      answer:
+        "The Action is what defines how long the optimistic value lives. Outside one, nothing holds it during the async work, so it flashes and reverts, and React logs a warning. startTransition or an Action prop provides that scope.",
     },
     {
       id: "uo-after-await",
       question: "Why is another startTransition needed after an await?",
-      answer: "JavaScript cannot carry the Transition’s context across an await. Updates after that point are not tracked as part of it. Wrapping them in a new startTransition keeps them together, which is a current limitation of React’s Actions.",
+      answer:
+        "JavaScript cannot carry the Transition’s context across an await. Updates after that point are not tracked as part of it. Wrapping them in a new startTransition keeps them together, which is a current limitation of React’s Actions.",
     },
     {
       id: "uo-when",
       question: "When would you avoid an optimistic update?",
-      answer: "When failure is common or costly, such as payments or irreversible actions, where showing a false success could mislead someone. I would show real progress there. Optimism fits frequent, low-risk, easily undone actions such as likes.",
+      answer:
+        "When failure is common or costly, such as payments or irreversible actions, where showing a false success could mislead someone. I would show real progress there. Optimism fits frequent, low-risk, easily undone actions such as likes.",
     },
     {
       id: "uo-reconcile",
       question: "What if the server returns a different value from the optimistic one?",
-      answer: "The real value wins. The optimistic state was temporary, so when the Action ends, both show what the server returned. That can look like a correction, which is another reason to use it only where the guess is usually right.",
+      answer:
+        "The real value wins. The optimistic state was temporary, so when the Action ends, both show what the server returned. That can look like a correction, which is another reason to use it only where the guess is usually right.",
     },
   ],
   takeaways: [
@@ -261,7 +295,8 @@ export default function Comments({ comments, addComment }: { comments: readonly 
     "Use it for low-risk actions that usually succeed.",
   ],
   quickReview: {
-    definition: "useOptimistic shows a temporary anticipated value during an Action, then returns to the real value.",
+    definition:
+      "useOptimistic shows a temporary anticipated value during an Action, then returns to the real value.",
     keyPoints: [
       "Outside an Action, the optimistic state equals the real value.",
       "An Action prop or startTransition is required.",
@@ -277,7 +312,9 @@ export default function Comments({ comments, addComment }: { comments: readonly 
   setOptimisticName(next);
   await saveName(next);
 });`,
-      typecheckContext: { before: `import { startTransition } from "react";\ndeclare const next: string;\ndeclare const setOptimisticName: (value: string) => void;\ndeclare const saveName: (value: string) => Promise<void>;` },
+      typecheckContext: {
+        before: `import { startTransition } from "react";\ndeclare const next: string;\ndeclare const setOptimisticName: (value: string) => void;\ndeclare const saveName: (value: string) => Promise<void>;`,
+      },
       description: "The value stays optimistic until the async function finishes.",
     },
     commonMistakes: [
@@ -285,12 +322,14 @@ export default function Comments({ comments, addComment }: { comments: readonly 
       "Never updating the real state afterwards.",
       "Reverting on failure with no message.",
     ],
-    interviewTrap: "“Do you have to write rollback code?” No. When the Action ends, React shows the real value again, although you should still report the failure.",
-    takeaway: "Show the likely result now, keep the real value in charge, and be honest when it fails.",
+    interviewTrap:
+      "“Do you have to write rollback code?” No. When the Action ends, React shows the real value again, although you should still report the failure.",
+    takeaway:
+      "Show the likely result now, keep the real value in charge, and be honest when it fails.",
   },
   sources: [
     { label: "useOptimistic reference", href: "https://react.dev/reference/react/useOptimistic" },
     { label: "useTransition reference", href: "https://react.dev/reference/react/useTransition" },
     { label: "useActionState reference", href: "https://react.dev/reference/react/useActionState" },
   ],
-};
+}

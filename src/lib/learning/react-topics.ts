@@ -1,23 +1,26 @@
-import type { ReactCurriculumGroupId } from "./react-curriculum";
+import type { ReactCurriculumGroupId } from "./react-curriculum"
 
-export type ReactTopicKind = "concept" | "hook" | "react-dom-hook" | "api" | "component" | "pattern" | "tooling";
-export type ReactTopicStatus = "available" | "coming-soon";
+export type ReactTopicKind =
+  "concept" | "hook" | "react-dom-hook" | "api" | "component" | "pattern" | "tooling"
+export type ReactTopicStatus = "available" | "coming-soon"
 
 type ReactTopicMetadata = {
-  id: string;
-  title: string;
-  summary: string;
-  categoryId: "frontend";
-  technologyId: "react";
-  order: number;
+  id: string
+  title: string
+  summary: string
+  categoryId: "frontend"
+  technologyId: "react"
+  order: number
 } & (
   | { groupId: "hooks"; kind: "hook"; package: "react" }
   | { groupId: "hooks"; kind: "react-dom-hook"; package: "react-dom" }
-  | { groupId: Exclude<ReactCurriculumGroupId, "hooks">; kind: Exclude<ReactTopicKind, "hook" | "react-dom-hook">; package?: "react" | "react-dom" }
-) & (
-  | { status: "coming-soon"; href?: never }
-  | { status: "available"; href: string }
-);
+  | {
+      groupId: Exclude<ReactCurriculumGroupId, "hooks">
+      kind: Exclude<ReactTopicKind, "hook" | "react-dom-hook">
+      package?: "react" | "react-dom"
+    }
+) &
+  ({ status: "coming-soon"; href?: never } | { status: "available"; href: string })
 
 // Metadata only. IDs are explicit and independent of their learning group.
 // Original six Hooks retain their IDs, summaries, and relative order.
@@ -620,7 +623,8 @@ export const reactTopics = [
   {
     id: "custom-hooks",
     title: "Creating custom Hooks",
-    summary: "Extract reusable stateful logic into developer-created Hooks, separate from built-in APIs.",
+    summary:
+      "Extract reusable stateful logic into developer-created Hooks, separate from built-in APIs.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "component-architecture",
@@ -692,7 +696,8 @@ export const reactTopics = [
   {
     id: "react-portals",
     title: "createPortal and portals",
-    summary: "Render children into another DOM container while preserving their React tree relationships.",
+    summary:
+      "Render children into another DOM container while preserving their React tree relationships.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "component-architecture",
@@ -741,7 +746,8 @@ export const reactTopics = [
   {
     id: "react-create-context",
     title: "createContext",
-    summary: "Create a context object for providing shared values; createContext is an API, not a Hook.",
+    summary:
+      "Create a context object for providing shared values; createContext is an API, not a Hook.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "component-architecture",
@@ -802,7 +808,8 @@ export const reactTopics = [
   {
     id: "form-actions",
     title: "React form Actions",
-    summary: "Understand function-based form actions and their client or framework-backed execution.",
+    summary:
+      "Understand function-based form actions and their client or framework-backed execution.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "forms-interaction",
@@ -972,7 +979,8 @@ export const reactTopics = [
   {
     id: "react-suspense",
     title: "Suspense",
-    summary: "Declare fallback UI for descendants that suspend with supported data or code sources.",
+    summary:
+      "Declare fallback UI for descendants that suspend with supported data or code sources.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "performance-rendering",
@@ -1021,7 +1029,8 @@ export const reactTopics = [
   {
     id: "react-compiler",
     title: "React Compiler",
-    summary: "Understand build-time optimization and its tooling configuration; runtime version alone does not enable it.",
+    summary:
+      "Understand build-time optimization and its tooling configuration; runtime version alone does not enable it.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "performance-rendering",
@@ -1069,7 +1078,8 @@ export const reactTopics = [
   {
     id: "server-components",
     title: "React Server Components",
-    summary: "Understand server-evaluated components and distinguish React concepts from Next.js conventions.",
+    summary:
+      "Understand server-evaluated components and distinguish React concepts from Next.js conventions.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "advanced-react",
@@ -1081,7 +1091,8 @@ export const reactTopics = [
   {
     id: "client-boundaries",
     title: "Client Components and boundaries",
-    summary: "Explore client module boundaries and the use client directive without assuming browser-only rendering.",
+    summary:
+      "Explore client module boundaries and the use client directive without assuming browser-only rendering.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "advanced-react",
@@ -1153,7 +1164,8 @@ export const reactTopics = [
   {
     id: "react-use-api",
     title: "The React use() API",
-    summary: "Read a resource during rendering; unlike ordinary Hooks, use can appear in loops and conditions.",
+    summary:
+      "Read a resource during rendering; unlike ordinary Hooks, use can appear in loops and conditions.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "advanced-react",
@@ -1166,7 +1178,8 @@ export const reactTopics = [
   {
     id: "server-functions",
     title: "Server Functions and Actions",
-    summary: "Distinguish server-callable functions, Actions, and framework integration requirements.",
+    summary:
+      "Distinguish server-callable functions, Actions, and framework integration requirements.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "advanced-react",
@@ -1214,7 +1227,8 @@ export const reactTopics = [
   {
     id: "escape-hatches",
     title: "Choosing escape hatches",
-    summary: "Decide when direct DOM access or portal placement is warranted and contain its effects.",
+    summary:
+      "Decide when direct DOM access or portal placement is warranted and contain its effects.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "advanced-react",
@@ -1238,7 +1252,8 @@ export const reactTopics = [
   {
     id: "version-sensitive-features",
     title: "Version-dependent React features",
-    summary: "Check release channels, installed exports, and framework support before adopting an API.",
+    summary:
+      "Check release channels, installed exports, and framework support before adopting an API.",
     categoryId: "frontend",
     technologyId: "react",
     groupId: "advanced-react",
@@ -1477,7 +1492,7 @@ export const reactTopics = [
     href: "/frontend/react/error-handling-and-recovery",
     order: 17,
   },
-] as const satisfies readonly ReactTopicMetadata[];
+] as const satisfies readonly ReactTopicMetadata[]
 
-export type ReactTopicId = (typeof reactTopics)[number]["id"];
-export type ReactTopic = ReactTopicMetadata & { id: ReactTopicId };
+export type ReactTopicId = (typeof reactTopics)[number]["id"]
+export type ReactTopic = ReactTopicMetadata & { id: ReactTopicId }

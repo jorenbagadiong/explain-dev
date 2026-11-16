@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -34,7 +34,8 @@ export default function Settings({ userName }: { userName: string }) {
     </Panel>
   );
 }`,
-          description: "Panel never receives userName, because Settings passes the value straight to the paragraph.",
+          description:
+            "Panel never receives userName, because Settings passes the value straight to the paragraph.",
         },
       ],
     },
@@ -75,7 +76,8 @@ export default function LessonPage() {
     </PageLayout>
   );
 }`,
-          description: "The layout owns the arrangement, and the caller owns the content of each slot.",
+          description:
+            "The layout owns the arrangement, and the caller owns the content of each slot.",
         },
       ],
     },
@@ -118,7 +120,8 @@ export default function Dashboard() {
     </HoverCard>
   );
 }`,
-          description: "Hovering re-renders HoverCard but not ExpensiveChart, because Dashboard created that element and did not re-render.",
+          description:
+            "Hovering re-renders HoverCard but not ExpensiveChart, because Dashboard created that element and did not re-render.",
         },
       ],
     },
@@ -154,7 +157,8 @@ function RowList({ rowIds, renderRow }: RowListProps) {
 export default function Page() {
   return <RowList rowIds={["first", "second"]} renderRow={(id, index) => <strong>{index + 1}. {id}</strong>} />;
 }`,
-          description: "The list controls the structure and passes data out, and the caller controls how each row looks.",
+          description:
+            "The list controls the structure and passes data out, and the caller controls how each row looks.",
         },
       ],
     },
@@ -163,53 +167,64 @@ export default function Page() {
     {
       id: "children-map",
       heading: "Transforming children with the Children API",
-      problem: "Children.map to add a class or wrapper seems direct. It only sees the elements you passed, so extracting items into a separate component silently breaks it, and it depends on a structure callers cannot see.",
+      problem:
+        "Children.map to add a class or wrapper seems direct. It only sees the elements you passed, so extracting items into a separate component silently breaks it, and it depends on a structure callers cannot see.",
       correction: "Use explicit components, an array prop, or a render prop.",
     },
     {
       id: "assuming-array",
       heading: "Assuming children is an array",
-      problem: "children.length or children.map works with several children, but a single child is not wrapped in an array, so the code crashes when someone passes just one. It is opaque by design.",
+      problem:
+        "children.length or children.map works with several children, but a single child is not wrapped in an array, so the code crashes when someone passes just one. It is opaque by design.",
       correction: "Do not inspect its structure. If you need a list, take an array prop.",
     },
     {
       id: "prop-over-children",
       heading: "Passing content as a string prop",
-      problem: "A prop such as bodyText handles plain text, then fails as soon as someone needs a link or bold word inside it. Teams then add bodyHtml or similar workarounds, sometimes unsafely.",
-      correction: "Accept children or a slot prop typed as ReactNode, so callers can pass any markup.",
+      problem:
+        "A prop such as bodyText handles plain text, then fails as soon as someone needs a link or bold word inside it. Teams then add bodyHtml or similar workarounds, sometimes unsafely.",
+      correction:
+        "Accept children or a slot prop typed as ReactNode, so callers can pass any markup.",
     },
     {
       id: "too-many-slots",
       heading: "Adding too many slots",
-      problem: "A component with ten slot props is hard to use and to understand, because it no longer has a clear shape. Each new slot adds more ways the layout can break.",
-      correction: "Keep slots to the real structural points, and split separate concerns into their own components.",
+      problem:
+        "A component with ten slot props is hard to use and to understand, because it no longer has a clear shape. Each new slot adds more ways the layout can break.",
+      correction:
+        "Keep slots to the real structural points, and split separate concerns into their own components.",
     },
   ],
   interview: [
     {
       id: "children-what",
       question: "What is the children prop?",
-      answer: "It holds whatever JSX is nested inside a component’s tag. It lets a component provide a frame or behavior around content it knows nothing about, which makes components such as cards, dialogs, and layouts reusable.",
+      answer:
+        "It holds whatever JSX is nested inside a component’s tag. It lets a component provide a frame or behavior around content it knows nothing about, which makes components such as cards, dialogs, and layouts reusable.",
     },
     {
       id: "slots",
       question: "How do you handle a layout with several content areas?",
-      answer: "Use several props that accept JSX, sometimes called slots, such as header and sidebar, and use children for the main content. Elements are values, so no special API is needed. The caller decides what goes in each area.",
+      answer:
+        "Use several props that accept JSX, sometimes called slots, such as header and sidebar, and use children for the main content. Elements are values, so no special API is needed. The caller decides what goes in each area.",
     },
     {
       id: "children-perf",
       question: "How can children improve rendering performance?",
-      answer: "Elements in children are created by the parent. If a wrapper’s own state changes, but its parent does not re-render, those elements are unchanged, and React can skip them. Moving state into a wrapper that takes children is often simpler than memoizing.",
+      answer:
+        "Elements in children are created by the parent. If a wrapper’s own state changes, but its parent does not re-render, those elements are unchanged, and React can skip them. Moving state into a wrapper that takes children is often simpler than memoizing.",
     },
     {
       id: "render-prop-q",
       question: "What is a render prop, and when would you use one?",
-      answer: "A prop that is a function returning JSX, which the component calls with some data. It suits a component that owns the structure or data, while the caller controls the presentation. A custom Hook often replaces it when only logic needs sharing.",
+      answer:
+        "A prop that is a function returning JSX, which the component calls with some data. It suits a component that owns the structure or data, while the caller controls the presentation. A custom Hook often replaces it when only logic needs sharing.",
     },
     {
       id: "children-api-why-not",
       question: "Why is the Children API discouraged?",
-      answer: "It depends on what was literally passed, so it cannot see what an inner component renders, and moving items into another component breaks the logic. The docs call it uncommon and fragile, and they recommend explicit components, array props, or render props.",
+      answer:
+        "It depends on what was literally passed, so it cannot see what an inner component renders, and moving items into another component breaks the logic. The docs call it uncommon and fragile, and they recommend explicit components, array props, or render props.",
     },
   ],
   takeaways: [
@@ -243,12 +258,16 @@ export default function Callout({ children }: { children: ReactNode }) {
       "Treating children as always being an array.",
       "Passing rich content as a string prop.",
     ],
-    interviewTrap: "“Does a parent’s state change always re-render children passed to it?” Not if those elements were created higher up and that component did not re-render.",
+    interviewTrap:
+      "“Does a parent’s state change always re-render children passed to it?” Not if those elements were created higher up and that component did not re-render.",
     takeaway: "Leave a hole, and let the caller decide what fills it.",
   },
   sources: [
-    { label: "Passing Props to a Component", href: "https://react.dev/learn/passing-props-to-a-component" },
+    {
+      label: "Passing Props to a Component",
+      href: "https://react.dev/learn/passing-props-to-a-component",
+    },
     { label: "Children reference", href: "https://react.dev/reference/react/Children" },
     { label: "useMemo reference", href: "https://react.dev/reference/react/useMemo" },
   ],
-};
+}

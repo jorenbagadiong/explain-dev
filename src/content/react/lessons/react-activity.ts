@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -47,7 +47,8 @@ export default function Layout() {
     </>
   );
 }`,
-          description: "An expanded section stays expanded after toggling the sidebar closed and open. With {isShowing && <Sidebar />}, it would reset.",
+          description:
+            "An expanded section stays expanded after toggling the sidebar closed and open. With {isShowing && <Sidebar />}, it would reset.",
         },
       ],
     },
@@ -72,7 +73,11 @@ export default function Layout() {
         {
           id: "activity-mode",
           title: "Activity, hidden",
-          items: ["Keeps state and DOM.", "Stops Effects.", "Updates at low priority, and holds memory."],
+          items: [
+            "Keeps state and DOM.",
+            "Stops Effects.",
+            "Updates at low priority, and holds memory.",
+          ],
         },
       ],
     },
@@ -109,7 +114,8 @@ export default function Tabs({ home, posts }: { home: ReactNode; posts: ReactNod
     </>
   );
 }`,
-          description: "The hidden tab renders in the background, so it can be ready when someone opens it, and each tab keeps its state when it is switched away from.",
+          description:
+            "The hidden tab renders in the background, so it can be ready when someone opens it, and each tab keeps its state when it is switched away from.",
         },
       ],
     },
@@ -150,7 +156,8 @@ export default function VideoTab({ src }: { src: string }) {
 
   return <video ref={videoRef} src={src} controls />;
 }`,
-          description: "The cleanup runs when the boundary is hidden. useLayoutEffect keeps that tied to the UI being hidden, rather than delayed by Suspense or View Transitions.",
+          description:
+            "The cleanup runs when the boundary is hidden. useLayoutEffect keeps that tied to the UI being hidden, rather than delayed by Suspense or View Transitions.",
         },
       ],
     },
@@ -159,31 +166,38 @@ export default function VideoTab({ src }: { src: string }) {
     {
       id: "older-versions",
       heading: "Using Activity on an older React",
-      problem: "Activity was added in React 19.2, so on older versions the export does not exist, and the import fails. Older experimental builds also exposed it under a different name, which appears in some examples.",
+      problem:
+        "Activity was added in React 19.2, so on older versions the export does not exist, and the import fails. Older experimental builds also exposed it under a different name, which appears in some examples.",
       correction: "Check your version, and import Activity from react on 19.2 or newer.",
     },
     {
       id: "effect-keeps-running",
       heading: "Expecting Effects to run while hidden",
-      problem: "Effects are destroyed when a boundary is hidden. So a subscription that was expected to keep updating in the background stops, and data could be out of date when the boundary is shown again.",
-      correction: "Lift what must keep running above the boundary, and refresh data on becoming visible.",
+      problem:
+        "Effects are destroyed when a boundary is hidden. So a subscription that was expected to keep updating in the background stops, and data could be out of date when the boundary is shown again.",
+      correction:
+        "Lift what must keep running above the boundary, and refresh data on becoming visible.",
     },
     {
       id: "media-keeps-playing",
       heading: "Forgetting that hidden media keeps playing",
-      problem: "A hidden tab’s video keeps playing audio, because the DOM is kept and only hidden with CSS. People hear sound from something they cannot see, and they have no obvious way of stopping it.",
+      problem:
+        "A hidden tab’s video keeps playing audio, because the DOM is kept and only hidden with CSS. People hear sound from something they cannot see, and they have no obvious way of stopping it.",
       correction: "Pause it in a useLayoutEffect cleanup.",
     },
     {
       id: "effect-fetch-prerender",
       heading: "Expecting pre-rendering to run Effect-based fetching",
-      problem: "A hidden boundary renders without mounting Effects, so a fetch in useEffect does not run until it becomes visible. The pre-rendering appears to do nothing for that data.",
-      correction: "Read data through a source that activates Suspense, such as use with a cached Promise.",
+      problem:
+        "A hidden boundary renders without mounting Effects, so a fetch in useEffect does not run until it becomes visible. The pre-rendering appears to do nothing for that data.",
+      correction:
+        "Read data through a source that activates Suspense, such as use with a cached Promise.",
     },
     {
       id: "everything-activity",
       heading: "Keeping everything alive in Activity",
-      problem: "Wrapping every route so that it can be restored instantly keeps all of that DOM and state in memory, along with low-priority updates. That cost builds up, especially on smaller devices.",
+      problem:
+        "Wrapping every route so that it can be restored instantly keeps all of that DOM and state in memory, along with low-priority updates. That cost builds up, especially on smaller devices.",
       correction: "Use it for views people are likely to return to, and let others unmount.",
     },
   ],
@@ -191,32 +205,38 @@ export default function VideoTab({ src }: { src: string }) {
     {
       id: "ac-what",
       question: "What does Activity do?",
-      answer: "It hides and restores UI while preserving state. A hidden boundary keeps its state and DOM, hides content with display none, destroys Effects, and updates at low priority. It is a component from react, added in React 19.2.",
+      answer:
+        "It hides and restores UI while preserving state. A hidden boundary keeps its state and DOM, hides content with display none, destroys Effects, and updates at low priority. It is a component from react, added in React 19.2.",
     },
     {
       id: "ac-vs-conditional",
       question: "How does Activity differ from conditional rendering?",
-      answer: "A condition removes the component, destroying its state and DOM. Activity keeps both and stops only Effects, so returning to it is instant and keeps its state. The cost is holding that memory, plus low-priority updates while it is hidden.",
+      answer:
+        "A condition removes the component, destroying its state and DOM. Activity keeps both and stops only Effects, so returning to it is instant and keeps its state. The cost is holding that memory, plus low-priority updates while it is hidden.",
     },
     {
       id: "ac-vs-css",
       question: "How does it differ from hiding with CSS?",
-      answer: "CSS alone leaves Effects running, along with subscriptions and timers, and updates run at normal priority. Activity also uses display none, but it destroys Effects while hidden, and it deprioritizes updates, so hidden content costs less.",
+      answer:
+        "CSS alone leaves Effects running, along with subscriptions and timers, and updates run at normal priority. Activity also uses display none, but it destroys Effects while hidden, and it deprioritizes updates, so hidden content costs less.",
     },
     {
       id: "ac-prerender",
       question: "What is pre-rendering with Activity?",
-      answer: "A boundary starting as hidden renders its children at low priority, without mounting Effects. Code and data can then load in advance, so showing it feels immediate. It only works for data read from a source that activates Suspense.",
+      answer:
+        "A boundary starting as hidden renders its children at low priority, without mounting Effects. Code and data can then load in advance, so showing it feels immediate. It only works for data read from a source that activates Suspense.",
     },
     {
       id: "ac-media",
       question: "What should you watch out for with media in a hidden Activity?",
-      answer: "The DOM is preserved, so a video keeps playing. Pause it in a useLayoutEffect cleanup, which runs when the boundary hides. The same applies to iframes. The docs recommend the layout version, so it is tied to the visual hiding.",
+      answer:
+        "The DOM is preserved, so a video keeps playing. Pause it in a useLayoutEffect cleanup, which runs when the boundary hides. The same applies to iframes. The docs recommend the layout version, so it is tied to the visual hiding.",
     },
     {
       id: "ac-hydration",
       question: "How does Activity help hydration?",
-      answer: "Boundaries divide the tree into separately hydratable units, so the rest of the page can become interactive first. Unlike Suspense, an always-visible Activity shows no fallback on the initial render, so it can improve hydration without changing what appears.",
+      answer:
+        "Boundaries divide the tree into separately hydratable units, so the rest of the page can become interactive first. Unlike Suspense, an always-visible Activity shows no fallback on the initial render, so it can improve hydration without changing what appears.",
     },
   ],
   takeaways: [
@@ -226,7 +246,8 @@ export default function VideoTab({ src }: { src: string }) {
     "It needs React 19.2 or newer, and it uses memory while hidden.",
   ],
   quickReview: {
-    definition: "Activity hides part of the UI while preserving its state and DOM, destroying its Effects until it becomes visible again.",
+    definition:
+      "Activity hides part of the UI while preserving its state and DOM, destroying its Effects until it becomes visible again.",
     keyPoints: [
       "Its mode is visible or hidden.",
       "Hidden content uses display: none.",
@@ -241,7 +262,10 @@ export default function VideoTab({ src }: { src: string }) {
       code: `<Activity mode={isOpen ? "visible" : "hidden"}>
   <Panel />
 </Activity>`,
-      typecheckContext: { before: `import { Activity, type ReactNode } from "react";\ndeclare const isOpen: boolean;\ndeclare function Panel(): ReactNode;\nexport const element = (`, after: ");" },
+      typecheckContext: {
+        before: `import { Activity, type ReactNode } from "react";\ndeclare const isOpen: boolean;\ndeclare function Panel(): ReactNode;\nexport const element = (`,
+        after: ");",
+      },
       description: "Panel keeps its state while closed, and its Effects stop.",
     },
     commonMistakes: [
@@ -249,11 +273,12 @@ export default function VideoTab({ src }: { src: string }) {
       "Letting hidden media keep playing.",
       "Wrapping everything, and holding on to too much memory.",
     ],
-    interviewTrap: "“Do Effects keep running inside a hidden Activity?” No. They are destroyed when hidden, and re-created when visible again.",
+    interviewTrap:
+      "“Do Effects keep running inside a hidden Activity?” No. They are destroyed when hidden, and re-created when visible again.",
     takeaway: "Use Activity when returning to a view should feel as if you never left.",
   },
   sources: [
     { label: "Activity reference", href: "https://react.dev/reference/react/Activity" },
     { label: "React 19.2 release notes", href: "https://react.dev/blog/2025/10/01/react-19-2" },
   ],
-};
+}

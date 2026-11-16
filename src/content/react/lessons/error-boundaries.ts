@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -42,7 +42,8 @@ export class ErrorBoundary extends Component<Props, State> {
     return this.state.hasError ? this.props.fallback : this.props.children;
   }
 }`,
-          description: "getDerivedStateFromError switches to the fallback, and it must be pure. componentDidCatch is for side effects such as reporting. Use both together.",
+          description:
+            "getDerivedStateFromError switches to the fallback, and it must be pure. componentDidCatch is for side effects such as reporting. Use both together.",
         },
       ],
     },
@@ -56,12 +57,21 @@ export class ErrorBoundary extends Component<Props, State> {
         {
           id: "caught",
           title: "Caught",
-          items: ["Errors thrown while rendering children, including distant descendants.", "Errors thrown in descendants’ lifecycle methods or synchronous Effect setup and cleanup.", "Errors thrown or rejected by an Action passed to the startTransition returned by useTransition."],
+          items: [
+            "Errors thrown while rendering children, including distant descendants.",
+            "Errors thrown in descendants’ lifecycle methods or synchronous Effect setup and cleanup.",
+            "Errors thrown or rejected by an Action passed to the startTransition returned by useTransition.",
+          ],
         },
         {
           id: "not-caught",
           title: "Not caught",
-          items: ["Ordinary event handlers.", "Detached asynchronous callbacks such as setTimeout.", "Server-side rendering.", "Errors in the boundary itself."],
+          items: [
+            "Ordinary event handlers.",
+            "Detached asynchronous callbacks such as setTimeout.",
+            "Server-side rendering.",
+            "Errors in the boundary itself.",
+          ],
         },
       ],
       examples: [
@@ -98,7 +108,8 @@ export default function DeleteButton({ fileId }: { fileId: string }) {
     </>
   );
 }`,
-          description: "A boundary would not see this failure, so it is caught and stored in state. The page stays intact, and the user sees a useful message.",
+          description:
+            "A boundary would not see this failure, so it is caught and stored in state. The page stays intact, and the user sees a useful message.",
         },
       ],
     },
@@ -143,7 +154,8 @@ export default function Dashboard() {
     </main>
   );
 }`,
-          description: "The heading and the rest of the page stay on screen. Only the chart’s area shows the fallback.",
+          description:
+            "The heading and the rest of the page stay on screen. Only the chart’s area shows the fallback.",
         },
       ],
     },
@@ -160,31 +172,39 @@ export default function Dashboard() {
     {
       id: "expects-event-catch",
       heading: "Expecting a boundary to catch event handler errors",
-      problem: "Wrapping a button in a boundary does not catch an error thrown directly by an ordinary click handler. A boundary’s coverage of descendant rendering, lifecycle methods, and synchronous Effects does not extend to that handler.",
+      problem:
+        "Wrapping a button in a boundary does not catch an error thrown directly by an ordinary click handler. A boundary’s coverage of descendant rendering, lifecycle methods, and synchronous Effects does not extend to that handler.",
       correction: "Use try and catch in the handler, and store the error in state to display it.",
     },
     {
       id: "async-errors",
       heading: "Expecting a boundary to catch detached async errors",
-      problem: "A rejection in detached async work, such as an unhandled request started by an ordinary event handler, or an error in a detached setTimeout callback, does not reach a boundary automatically. This differs from an Action passed to the startTransition returned by useTransition, whose thrown errors and rejections can reach the boundary.",
-      correction: "Handle detached failures where they happen. To surface one through a boundary, store the error and throw it during rendering; useTransition Actions already provide tracked error handling.",
+      problem:
+        "A rejection in detached async work, such as an unhandled request started by an ordinary event handler, or an error in a detached setTimeout callback, does not reach a boundary automatically. This differs from an Action passed to the startTransition returned by useTransition, whose thrown errors and rejections can reach the boundary.",
+      correction:
+        "Handle detached failures where they happen. To surface one through a boundary, store the error and throw it during rendering; useTransition Actions already provide tracked error handling.",
     },
     {
       id: "one-global-boundary",
       heading: "Using only one boundary at the root",
-      problem: "A single top-level boundary turns any small failure into a full-page error. It is better than a blank screen, but a broken sidebar widget should not remove the main content.",
-      correction: "Add boundaries around independent sections, and keep the root one as a last resort.",
+      problem:
+        "A single top-level boundary turns any small failure into a full-page error. It is better than a blank screen, but a broken sidebar widget should not remove the main content.",
+      correction:
+        "Add boundaries around independent sections, and keep the root one as a last resort.",
     },
     {
       id: "side-effects-in-derive",
       heading: "Logging from getDerivedStateFromError",
-      problem: "It runs during rendering, so it must be pure. Reporting from there can fire more than once, or at the wrong time, and it also breaks the expectations React has of that method.",
-      correction: "Report from componentDidCatch, and only return state from getDerivedStateFromError.",
+      problem:
+        "It runs during rendering, so it must be pure. Reporting from there can fire more than once, or at the wrong time, and it also breaks the expectations React has of that method.",
+      correction:
+        "Report from componentDidCatch, and only return state from getDerivedStateFromError.",
     },
     {
       id: "fallback-throws",
       heading: "Assuming a boundary catches its own errors",
-      problem: "A fallback that itself throws, or a boundary with a bug in its own render, is not caught by that boundary. The error moves to the next boundary up, or removes the tree.",
+      problem:
+        "A fallback that itself throws, or a boundary with a bug in its own render, is not caught by that boundary. The error moves to the next boundary up, or removes the tree.",
       correction: "Keep fallbacks simple, and keep a boundary above them.",
     },
   ],
@@ -192,37 +212,44 @@ export default function Dashboard() {
     {
       id: "eb-what",
       question: "What is an error boundary?",
-      answer: "A component that catches errors from rendering its descendants and shows a fallback instead of letting the whole tree be removed. It defines getDerivedStateFromError or componentDidCatch, and it must currently be a class, since no Hook equivalent exists.",
+      answer:
+        "A component that catches errors from rendering its descendants and shows a fallback instead of letting the whole tree be removed. It defines getDerivedStateFromError or componentDidCatch, and it must currently be a class, since no Hook equivalent exists.",
     },
     {
       id: "eb-not-catch",
       question: "What don’t error boundaries catch?",
-      answer: "Errors thrown directly in ordinary event handlers, detached async callbacks such as setTimeout, server-side rendering, and errors in the boundary itself. Handle detached failures yourself; Actions passed to useTransition’s startTransition are a separate, tracked case.",
+      answer:
+        "Errors thrown directly in ordinary event handlers, detached async callbacks such as setTimeout, server-side rendering, and errors in the boundary itself. Handle detached failures yourself; Actions passed to useTransition’s startTransition are a separate, tracked case.",
     },
     {
       id: "eb-methods",
       question: "What is the difference between getDerivedStateFromError and componentDidCatch?",
-      answer: "getDerivedStateFromError runs during rendering, returns state for the fallback, and must be pure. componentDidCatch runs in the commit phase and is meant for side effects such as reporting, and it receives the component stack.",
+      answer:
+        "getDerivedStateFromError runs during rendering, returns state for the fallback, and must be pure. componentDidCatch runs in the commit phase and is meant for side effects such as reporting, and it receives the component stack.",
     },
     {
       id: "eb-function",
       question: "Can you write an error boundary as a function component?",
-      answer: "Not currently. There is no function equivalent of those lifecycle methods. You can write a small class once and reuse it, or use the react-error-boundary package, which provides a ready-made one. It is a separate install rather than part of React.",
+      answer:
+        "Not currently. There is no function equivalent of those lifecycle methods. You can write a small class once and reuse it, or use the react-error-boundary package, which provides a ready-made one. It is a separate install rather than part of React.",
     },
     {
       id: "eb-placement-q",
       question: "How do you decide where to place error boundaries?",
-      answer: "Around parts that can fail independently, where a fallback still leaves the page useful, such as a widget, a route, or a list section. I keep one near the root as a last resort. A boundary around every small component adds noise.",
+      answer:
+        "Around parts that can fail independently, where a fallback still leaves the page useful, such as a widget, a route, or a list section. I keep one near the root as a last resort. A boundary around every small component adds noise.",
     },
     {
       id: "eb-reset",
       question: "How do you recover after an error boundary has caught something?",
-      answer: "It stays in its error state until reset. Changing its key is a simple way: a new key remounts it with clean state, such as on navigation or after a Try again button. react-error-boundary also offers reset helpers.",
+      answer:
+        "It stays in its error state until reset. Changing its key is a simple way: a new key remounts it with clean state, such as on navigation or after a Try again button. react-error-boundary also offers reset helpers.",
     },
     {
       id: "eb-transition",
       question: "Do error boundaries catch errors thrown inside startTransition?",
-      answer: "Yes, for useTransition’s startTransition. If its function throws or returns a rejected promise, the nearest boundary around the calling component shows its fallback. That is a useful exception, because ordinary async code would not reach a boundary.",
+      answer:
+        "Yes, for useTransition’s startTransition. If its function throws or returns a rejected promise, the nearest boundary around the calling component shows its fallback. That is a useful exception, because ordinary async code would not reach a boundary.",
     },
   ],
   takeaways: [
@@ -232,7 +259,8 @@ export default function Dashboard() {
     "Place them where a failure can be contained usefully.",
   ],
   quickReview: {
-    definition: "An error boundary catches errors from rendering its descendants and shows fallback UI in place of the failed part.",
+    definition:
+      "An error boundary catches errors from rendering its descendants and shows fallback UI in place of the failed part.",
     keyPoints: [
       "It needs a class with getDerivedStateFromError or componentDidCatch.",
       "Fallbacks should be set in the first, and reporting done in the second.",
@@ -247,7 +275,10 @@ export default function Dashboard() {
       code: `<ErrorBoundary fallback={<p>Something went wrong.</p>}>
   <Profile />
 </ErrorBoundary>`,
-      typecheckContext: { before: `import type { ReactNode } from "react";\ndeclare function ErrorBoundary(props: { fallback: ReactNode; children: ReactNode }): ReactNode;\ndeclare function Profile(): ReactNode;\nexport const element = (`, after: ");" },
+      typecheckContext: {
+        before: `import type { ReactNode } from "react";\ndeclare function ErrorBoundary(props: { fallback: ReactNode; children: ReactNode }): ReactNode;\ndeclare function Profile(): ReactNode;\nexport const element = (`,
+        after: ");",
+      },
       description: "If Profile throws while rendering, the paragraph appears in its place.",
     },
     commonMistakes: [
@@ -255,11 +286,16 @@ export default function Dashboard() {
       "Having only one boundary at the root.",
       "Reporting from getDerivedStateFromError.",
     ],
-    interviewTrap: "“Do error boundaries catch all errors?” No. They cover descendant rendering, lifecycle methods, synchronous Effect setup/cleanup, and Actions passed to useTransition’s startTransition. Ordinary event handlers and detached async callbacks need their own handling.",
-    takeaway: "Use boundaries for descendant rendering, lifecycle, synchronous Effect, and useTransition Action failures; handle ordinary event and detached async failures where they happen.",
+    interviewTrap:
+      "“Do error boundaries catch all errors?” No. They cover descendant rendering, lifecycle methods, synchronous Effect setup/cleanup, and Actions passed to useTransition’s startTransition. Ordinary event handlers and detached async callbacks need their own handling.",
+    takeaway:
+      "Use boundaries for descendant rendering, lifecycle, synchronous Effect, and useTransition Action failures; handle ordinary event and detached async failures where they happen.",
   },
   sources: [
-    { label: "Component reference: error boundaries", href: "https://react.dev/reference/react/Component" },
+    {
+      label: "Component reference: error boundaries",
+      href: "https://react.dev/reference/react/Component",
+    },
     { label: "useTransition reference", href: "https://react.dev/reference/react/useTransition" },
   ],
-};
+}

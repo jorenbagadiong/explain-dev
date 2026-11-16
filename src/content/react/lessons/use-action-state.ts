@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -14,12 +14,22 @@ export const lesson: LessonArticle = {
         {
           id: "use-reducer",
           title: "useReducer",
-          items: ["The reducer must be pure.", "The reducer is synchronous.", "Called twice in Strict Mode development.", "No built-in pending state."],
+          items: [
+            "The reducer must be pure.",
+            "The reducer is synchronous.",
+            "Called twice in Strict Mode development.",
+            "No built-in pending state.",
+          ],
         },
         {
           id: "use-action-state",
           title: "useActionState",
-          items: ["The action can have side effects.", "The action can be async.", "Not invoked twice in Strict Mode.", "Provides isPending."],
+          items: [
+            "The action can have side effects.",
+            "The action can be async.",
+            "Not invoked twice in Strict Mode.",
+            "Provides isPending.",
+          ],
         },
       ],
     },
@@ -73,7 +83,8 @@ export default function NameForm() {
     </form>
   );
 }`,
-          description: "The timeout stands in for a real request. Passing the dispatch function to action wraps the submission in a Transition for you. Failures that users can act on are returned as state rather than thrown.",
+          description:
+            "The timeout stands in for a real request. Passing the dispatch function to action wraps the submission in a Transition for you. Failures that users can act on are returned as state rather than thrown.",
         },
       ],
     },
@@ -108,7 +119,8 @@ export default function AddButton() {
     </button>
   );
 }`,
-          description: "startTransition is imported from react. The dispatch function has a stable identity, so it is safe to pass down.",
+          description:
+            "startTransition is imported from react. The dispatch function has a stable identity, so it is safe to pass down.",
         },
       ],
     },
@@ -123,10 +135,26 @@ export default function AddButton() {
         heading: "A queue of two dispatches",
         context: "This follows two quick clicks, starting from state 0.",
         steps: [
-          { id: "first", title: "The first action runs", description: "It receives 0, and isPending is true." },
-          { id: "second-waits", title: "The second waits", description: "It does not start until the first has finished." },
-          { id: "second-runs", title: "The second action runs", description: "It receives the first’s result as previousState." },
-          { id: "settle", title: "State settles", description: "isPending becomes false once the queue is empty." },
+          {
+            id: "first",
+            title: "The first action runs",
+            description: "It receives 0, and isPending is true.",
+          },
+          {
+            id: "second-waits",
+            title: "The second waits",
+            description: "It does not start until the first has finished.",
+          },
+          {
+            id: "second-runs",
+            title: "The second action runs",
+            description: "It receives the first’s result as previousState.",
+          },
+          {
+            id: "settle",
+            title: "State settles",
+            description: "isPending becomes false once the queue is empty.",
+          },
         ],
         note: "This describes one useActionState queue. Its dispatches run sequentially; do not infer ordering or shared batching across independent Hooks or Transitions.",
       },
@@ -144,69 +172,85 @@ export default function AddButton() {
     {
       id: "wrong-arg-order",
       heading: "Reading form data from the first argument",
-      problem: "A function written as async (formData) => … worked as a plain form action. Under useActionState, the first argument becomes the previous state, so calling formData.get throws because state has no such method.",
-      correction: "Declare (previousState, formData), and read the form data from the second argument.",
+      problem:
+        "A function written as async (formData) => … worked as a plain form action. Under useActionState, the first argument becomes the previous state, so calling formData.get throws because state has no such method.",
+      correction:
+        "Declare (previousState, formData), and read the form data from the second argument.",
     },
     {
       id: "outside-transition",
       heading: "Calling dispatch outside a Transition",
-      problem: "Calling the dispatch function directly from onClick looks equivalent to calling a setter. React logs that the async function was called outside of a transition, and isPending does not update as you would expect.",
+      problem:
+        "Calling the dispatch function directly from onClick looks equivalent to calling a setter. React logs that the async function was called outside of a transition, and isPending does not update as you would expect.",
       correction: "Pass it to a form action, or wrap the call in startTransition.",
     },
     {
       id: "throwing-validation",
       heading: "Throwing for expected validation failures",
-      problem: "Throwing when a name is too short sends the user to an Error Boundary, replacing the form they were filling in. It also cancels any queued Actions, so ordinary input mistakes have a heavy outcome.",
-      correction: "Return an error in the state for expected failures, and let only unexpected errors throw.",
+      problem:
+        "Throwing when a name is too short sends the user to an Error Boundary, replacing the form they were filling in. It also cancels any queued Actions, so ordinary input mistakes have a heavy outcome.",
+      correction:
+        "Return an error in the state for expected failures, and let only unexpected errors throw.",
     },
     {
       id: "parallel-expectation",
       heading: "Expecting dispatches to run in parallel",
-      problem: "Clicking twice rapidly seems as if it should start two requests at once. They run in order, and each waits for the previous one, so slow requests make a long queue.",
-      correction: "Use useState with useTransition when work must run in parallel, and disable the control while pending when one at a time is the intent.",
+      problem:
+        "Clicking twice rapidly seems as if it should start two requests at once. They run in order, and each waits for the previous one, so slow requests make a long queue.",
+      correction:
+        "Use useState with useTransition when work must run in parallel, and disable the control while pending when one at a time is the intent.",
     },
     {
       id: "non-serializable",
       heading: "Passing non-serializable data to a Server Function",
-      problem: "State that holds a class instance or a function can work in a Client Component, but it fails once the action is a Server Function, since values must be serialized to cross the network.",
-      correction: "Use plain objects, arrays, strings, and numbers for initialState and payloads when the action runs on the server.",
+      problem:
+        "State that holds a class instance or a function can work in a Client Component, but it fails once the action is a Server Function, since values must be serialized to cross the network.",
+      correction:
+        "Use plain objects, arrays, strings, and numbers for initialState and payloads when the action runs on the server.",
     },
   ],
   interview: [
     {
       id: "uas-what",
       question: "What does useActionState return, and what is each item for?",
-      answer: "A three-item array: the current state, which is initialState at first and then the action’s last result; a dispatch function that runs the action; and isPending, which is true while any dispatched Actions are running.",
+      answer:
+        "A three-item array: the current state, which is initialState at first and then the action’s last result; a dispatch function that runs the action; and isPending, which is true while any dispatched Actions are running.",
     },
     {
       id: "uas-vs-reducer",
       question: "How does useActionState differ from useReducer?",
-      answer: "useReducer’s reducer must be pure and synchronous, and it runs during rendering. useActionState’s function can be async and can have side effects, and it is not double-invoked in Strict Mode. It also tracks pending status and queues dispatches sequentially.",
+      answer:
+        "useReducer’s reducer must be pure and synchronous, and it runs during rendering. useActionState’s function can be async and can have side effects, and it is not double-invoked in Strict Mode. It also tracks pending status and queues dispatches sequentially.",
     },
     {
       id: "uas-transition",
       question: "Why must the dispatch function be called inside a Transition?",
-      answer: "The Hook relies on Transitions to track pending work. A form’s action prop or startTransition provides one. Calling it elsewhere logs a development error, and isPending will not update correctly. That is a common mistake when moving a call into a click handler.",
+      answer:
+        "The Hook relies on Transitions to track pending work. A form’s action prop or startTransition provides one. Calling it elsewhere logs a development error, and isPending will not update correctly. That is a common mistake when moving a call into a click handler.",
     },
     {
       id: "uas-sequence",
       question: "What happens when several dispatches happen quickly?",
-      answer: "They are queued and run one after another, each receiving the previous result. If I need parallel requests, I would use useState and useTransition instead. If the action throws, React cancels the rest of the queue and shows the nearest Error Boundary.",
+      answer:
+        "They are queued and run one after another, each receiving the previous result. If I need parallel requests, I would use useState and useTransition instead. If the action throws, React cancels the rest of the queue and shows the nearest Error Boundary.",
     },
     {
       id: "uas-errors",
       question: "How should a form action report validation errors with this Hook?",
-      answer: "Return them as part of the state, so the form stays on screen and can display them. Throwing should be reserved for unexpected failures, because it cancels queued Actions and goes to an Error Boundary, replacing the user’s form.",
+      answer:
+        "Return them as part of the state, so the form stays on screen and can display them. Throwing should be reserved for unexpected failures, because it cancels queued Actions and goes to an Error Boundary, replacing the user’s form.",
     },
     {
       id: "uas-permalink",
       question: "What is the permalink argument for?",
-      answer: "It applies to Server Functions with progressive enhancement. If a form is submitted before the JavaScript bundle loads, the browser navigates to that URL, and the same form must be rendered there. Once the page is interactive, the argument has no effect.",
+      answer:
+        "It applies to Server Functions with progressive enhancement. If a form is submitted before the JavaScript bundle loads, the browser navigates to that URL, and the same form must be rendered there. Once the page is interactive, the argument has no effect.",
     },
     {
       id: "uas-framework",
       question: "Does useActionState require a framework?",
-      answer: "No. It works with ordinary async functions in a Client Component. A framework is only needed if the action is a Server Function, since that depends on React Server Components support such as what Next.js provides.",
+      answer:
+        "No. It works with ordinary async functions in a Client Component. A framework is only needed if the action is a Server Function, since that depends on React Server Components support such as what Next.js provides.",
     },
   ],
   takeaways: [
@@ -216,7 +260,8 @@ export default function AddButton() {
     "Dispatches run sequentially, and a throw cancels the queue.",
   ],
   quickReview: {
-    definition: "useActionState is a Hook from react that runs an Action, stores its result as state, and reports whether it is pending.",
+    definition:
+      "useActionState is a Hook from react that runs an Action, stores its result as state, and reports whether it is pending.",
     keyPoints: [
       "It returns [state, dispatchAction, isPending].",
       "The action’s arguments are (previousState, payload).",
@@ -229,19 +274,24 @@ export default function AddButton() {
       title: "Using the Hook with a form",
       language: "tsx",
       code: `const [state, formAction, isPending] = useActionState(saveAction, initialState);`,
-      typecheckContext: { before: `import { useActionState } from "react";\ntype State = { error: string | null };\ndeclare const initialState: State;\ndeclare function saveAction(previous: State, formData: FormData): Promise<State>;\nexport function Example() {`, after: `return <form action={formAction}><button disabled={isPending}>{state.error ?? "Save"}</button></form>;\n}` },
-      description: "Pass formAction to the form, and saveAction receives (previous state, FormData).",
+      typecheckContext: {
+        before: `import { useActionState } from "react";\ntype State = { error: string | null };\ndeclare const initialState: State;\ndeclare function saveAction(previous: State, formData: FormData): Promise<State>;\nexport function Example() {`,
+        after: `return <form action={formAction}><button disabled={isPending}>{state.error ?? "Save"}</button></form>;\n}`,
+      },
+      description:
+        "Pass formAction to the form, and saveAction receives (previous state, FormData).",
     },
     commonMistakes: [
       "Reading FormData from the first argument.",
       "Calling dispatch from onClick without startTransition.",
       "Throwing for ordinary validation failures.",
     ],
-    interviewTrap: "“Do two quick submits run at the same time?” No. They are queued, and each waits for the previous one to finish.",
+    interviewTrap:
+      "“Do two quick submits run at the same time?” No. They are queued, and each waits for the previous one to finish.",
     takeaway: "Treat it as an asynchronous reducer with a pending flag and a queue.",
   },
   sources: [
     { label: "useActionState reference", href: "https://react.dev/reference/react/useActionState" },
     { label: "useReducer reference", href: "https://react.dev/reference/react/useReducer" },
   ],
-};
+}

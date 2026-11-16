@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -48,7 +48,8 @@ export default function Scoreboard() {
     </div>
   );
 }`,
-          description: "It looks like two different counters, but both are a Counter at the first child position. Toggling the checkbox keeps the score.",
+          description:
+            "It looks like two different counters, but both are a Counter at the first child position. Toggling the checkbox keeps the score.",
         },
       ],
     },
@@ -71,7 +72,12 @@ export default function Scoreboard() {
               title: "Same component type?",
               description: "If not, the old instance and its subtree are destroyed.",
               children: [
-                { id: "same-key", title: "Same key, or no key?", description: "If yes, state is preserved. If the key differs, the instance is new." },
+                {
+                  id: "same-key",
+                  title: "Same key, or no key?",
+                  description:
+                    "If yes, state is preserved. If the key differs, the instance is new.",
+                },
               ],
             },
           ],
@@ -117,7 +123,8 @@ export default function Messenger() {
     </>
   );
 }`,
-          description: "Without the key, the draft would carry across contacts. With it, each contact gets a fresh instance.",
+          description:
+            "Without the key, the draft would carry across contacts. With it, each contact gets a fresh instance.",
         },
       ],
     },
@@ -138,25 +145,30 @@ export default function Messenger() {
     {
       id: "nested-component-definition",
       heading: "Defining a component inside another",
-      problem: "A function declared inside a component is a new function on each render, so React sees a different type at that position and destroys the state. A text field defined this way loses its text on every keystroke.",
+      problem:
+        "A function declared inside a component is a new function on each render, so React sees a different type at that position and destroys the state. A text field defined this way loses its text on every keystroke.",
       correction: "Declare components at the top level, and pass values through props.",
     },
     {
       id: "wrapper-changes",
       heading: "Changing a wrapper element conditionally",
-      problem: "Rendering <section><Counter /></section> in one branch and <div><Counter /></div> in another looks like a harmless styling change. But the parent’s type changed, so the counter and everything below it are destroyed.",
-      correction: "Keep the tree structure the same across branches, and change only attributes or classes.",
+      problem:
+        "Rendering <section><Counter /></section> in one branch and <div><Counter /></div> in another looks like a harmless styling change. But the parent’s type changed, so the counter and everything below it are destroyed.",
+      correction:
+        "Keep the tree structure the same across branches, and change only attributes or classes.",
     },
     {
       id: "expecting-reset-on-prop-change",
       heading: "Expecting a prop change to reset state",
-      problem: "A form receiving a new user prop keeps showing the old user’s edits, because the type and position are unchanged. A prop change never resets state on its own, so the old draft stays attached.",
+      problem:
+        "A form receiving a new user prop keeps showing the old user’s edits, because the type and position are unchanged. A prop change never resets state on its own, so the old draft stays attached.",
       correction: "Add a key based on the user’s ID, so a new user gets a fresh instance.",
     },
     {
       id: "effect-reset",
       heading: "Resetting state with an Effect",
-      problem: "An Effect that clears state when a prop changes works, but it first renders once with the stale state and then renders again. It also has to reset every field, and children’s state is not covered at all.",
+      problem:
+        "An Effect that clears state when a prop changes works, but it first renders once with the stale state and then renders again. It also has to reset every field, and children’s state is not covered at all.",
       correction: "Use a key to reset the whole subtree in one step.",
     },
   ],
@@ -164,27 +176,33 @@ export default function Messenger() {
     {
       id: "where-state-tied",
       question: "What determines whether a component keeps its state between renders?",
-      answer: "React associates state with a position in the tree. If the same component type stays at the same position, with the same key if any, the state is preserved. A change of type, position, or key destroys it.",
+      answer:
+        "React associates state with a position in the tree. If the same component type stays at the same position, with the same key if any, the state is preserved. A change of type, position, or key destroys it.",
     },
     {
       id: "reset-how",
       question: "How do you reset a component’s state when a prop changes?",
-      answer: "Give it a key derived from that prop. A new key tells React this is a different instance, so it discards the state and DOM of the old one and creates new ones. It is simpler and more complete than an Effect.",
+      answer:
+        "Give it a key derived from that prop. A new key tells React this is a different instance, so it discards the state and DOM of the old one and creates new ones. It is simpler and more complete than an Effect.",
     },
     {
       id: "nested-definition-state",
       question: "Why does a component defined inside another keep losing its state?",
-      answer: "The inner function is re-created on each render, so React sees a new type at that position. A different type means the old instance is destroyed and a new one is mounted, so state and DOM are lost each time.",
+      answer:
+        "The inner function is re-created on each render, so React sees a new type at that position. A different type means the old instance is destroyed and a new one is mounted, so state and DOM are lost each time.",
     },
     {
       id: "same-position-puzzle",
-      question: "Does {flag ? <Counter a /> : <Counter b />} preserve Counter’s state when flag changes?",
-      answer: "Yes. Both branches produce the same type at the same position, and React only sees the result, not the conditional. Adding different keys, or rendering each in a different position, would make them separate.",
+      question:
+        "Does {flag ? <Counter a /> : <Counter b />} preserve Counter’s state when flag changes?",
+      answer:
+        "Yes. Both branches produce the same type at the same position, and React only sees the result, not the conditional. Adding different keys, or rendering each in a different position, would make them separate.",
     },
     {
       id: "keep-when-hidden",
       question: "How would you keep a tab’s state while it is not displayed?",
-      answer: "Lift the state above the tab, or keep the tab mounted and hide it with CSS. The tradeoff is that hidden DOM still costs memory. React’s Activity component can also hide a subtree while preserving its state, starting with React 19.2.",
+      answer:
+        "Lift the state above the tab, or keep the tab mounted and hide it with CSS. The tradeoff is that hidden DOM still costs memory. React’s Activity component can also hide a subtree while preserving its state, starting with React 19.2.",
     },
   ],
   takeaways: [
@@ -194,7 +212,8 @@ export default function Messenger() {
     "Use a key to reset state deliberately.",
   ],
   quickReview: {
-    definition: "State belongs to a position in the UI tree, and it lasts as long as the same component type and key stay there.",
+    definition:
+      "State belongs to a position in the UI tree, and it lasts as long as the same component type and key stay there.",
     keyPoints: [
       "Position in the tree matters, not position in the file.",
       "A prop change alone never resets state.",
@@ -220,11 +239,18 @@ export default function Page({ userId }: { userId: string }) {
       "Switching wrapper elements across branches.",
       "Resetting state with an Effect instead of a key.",
     ],
-    interviewTrap: "“Do two <Counter /> tags in an if and an else have separate state?” Not if they render at the same position. React only sees the output.",
+    interviewTrap:
+      "“Do two <Counter /> tags in an if and an else have separate state?” Not if they render at the same position. React only sees the output.",
     takeaway: "Read state’s lifetime from the tree: same place, same type, same key, same state.",
   },
   sources: [
-    { label: "Preserving and Resetting State", href: "https://react.dev/learn/preserving-and-resetting-state" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "Preserving and Resetting State",
+      href: "https://react.dev/learn/preserving-and-resetting-state",
+    },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
   ],
-};
+}

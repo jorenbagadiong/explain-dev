@@ -1,4 +1,4 @@
-import type { CodeExample } from "@/content/react/article-types";
+import type { CodeExample } from "@/content/react/article-types"
 
 export function CodeBlock({ example }: { example: CodeExample }) {
   return (
@@ -7,7 +7,14 @@ export function CodeBlock({ example }: { example: CodeExample }) {
         <span className="font-medium">{example.title}</span>
         <span className="font-mono text-muted-foreground">{example.language.toUpperCase()}</span>
       </figcaption>
-      <pre role="region" tabIndex={0} aria-label={`${example.title} code example`} className="max-w-full overflow-x-auto p-4 font-mono text-[13px] leading-7 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-5"><code>{example.code}</code></pre>
+      <pre
+        role="region"
+        tabIndex={0}
+        aria-label={`${example.title} code example`}
+        className="max-w-full overflow-x-auto p-4 font-mono text-[13px] leading-7 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-5"
+      >
+        <code>{example.code}</code>
+      </pre>
     </figure>
-  );
+  )
 }

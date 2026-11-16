@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -28,12 +28,20 @@ export const lesson: LessonArticle = {
         {
           id: "components-tab",
           title: "Components tab",
-          items: ["Why does this show the wrong thing?", "Inspect props, state, and Hooks.", "Find which parent supplied a value."],
+          items: [
+            "Why does this show the wrong thing?",
+            "Inspect props, state, and Hooks.",
+            "Find which parent supplied a value.",
+          ],
         },
         {
           id: "profiler-tab",
           title: "Profiler tab",
-          items: ["Why is this slow?", "Records rendering during an interaction.", "Measure, so that you fix the right component."],
+          items: [
+            "Why is this slow?",
+            "Records rendering during an interaction.",
+            "Measure, so that you fix the right component.",
+          ],
         },
       ],
     },
@@ -68,7 +76,8 @@ export function Counter() {
 
   return <button onClick={handleClick}>{count}</button>;
 }`,
-          description: "This is not a bug in React. A log in the render body shows the new value once the next render happens.",
+          description:
+            "This is not a bug in React. A log in the render body shows the new value once the next render happens.",
         },
       ],
     },
@@ -105,7 +114,8 @@ console.log(Object.is(items, mutated)); // true: React sees no change
 
 const copied = [...items, "Sugar"];
 console.log(Object.is(items, copied)); // false: React sees a new value`,
-          description: "React compares state with Object.is. A mutated array is still the same array, so setting it again does not cause a re-render.",
+          description:
+            "React compares state with Object.is. A mutated array is still the same array, so setting it again does not cause a re-render.",
         },
       ],
     },
@@ -121,31 +131,36 @@ console.log(Object.is(items, copied)); // false: React sees a new value`,
     {
       id: "skip-message",
       heading: "Not reading the error message",
-      problem: "React’s development errors usually name the component and describe the problem, and many include a link. Skipping straight to code changes throws that information away, and it leads to fixing the wrong thing.",
+      problem:
+        "React’s development errors usually name the component and describe the problem, and many include a link. Skipping straight to code changes throws that information away, and it leads to fixing the wrong thing.",
       correction: "Read the full message and the component stack first.",
     },
     {
       id: "random-changes",
       heading: "Changing things until it works",
-      problem: "A random change that seems to fix a bug may only hide it, and you have no idea why it worked. The bug can return in another form, and now the code contains a change nobody understands.",
+      problem:
+        "A random change that seems to fix a bug may only hide it, and you have no idea why it worked. The bug can return in another form, and now the code contains a change nobody understands.",
       correction: "Find the cause first, and be able to explain why the fix works.",
     },
     {
       id: "log-after-set",
       heading: "Logging state straight after setting it",
-      problem: "A log straight after the setter prints the old value, which suggests that the update failed. This sends people looking for a bug that does not exist, because state only changes for the next render.",
+      problem:
+        "A log straight after the setter prints the old value, which suggests that the update failed. This sends people looking for a bug that does not exist, because state only changes for the next render.",
       correction: "Log in the render body, or log the new value you computed.",
     },
     {
       id: "disable-strict",
       heading: "Removing Strict Mode to make a bug go away",
-      problem: "Removing it hides a bug that it was revealing, such as missing cleanup or impure rendering. The same problem can still happen in production, where it is much harder to reproduce.",
+      problem:
+        "Removing it hides a bug that it was revealing, such as missing cleanup or impure rendering. The same problem can still happen in production, where it is much harder to reproduce.",
       correction: "Keep Strict Mode, and fix what it reveals.",
     },
     {
       id: "optimize-by-guess",
       heading: "Guessing at performance problems",
-      problem: "Adding memo everywhere because something feels slow adds code without showing that any of it helped. The real cost may lie elsewhere, such as one expensive calculation or a large list.",
+      problem:
+        "Adding memo everywhere because something feels slow adds code without showing that any of it helped. The real cost may lie elsewhere, such as one expensive calculation or a large list.",
       correction: "Record the interaction with the Profiler, then fix what it shows.",
     },
   ],
@@ -153,32 +168,38 @@ console.log(Object.is(items, copied)); // false: React sees a new value`,
     {
       id: "rd-approach",
       question: "How do you approach debugging a React issue?",
-      answer: "Reproduce it, read the full error, then follow the data: check whether props and state are right in DevTools, and trace wrong values upward. I change one thing at a time, and fix the cause rather than the symptom. Then I add a test, so that it stays fixed.",
+      answer:
+        "Reproduce it, read the full error, then follow the data: check whether props and state are right in DevTools, and trace wrong values upward. I change one thing at a time, and fix the cause rather than the symptom. Then I add a test, so that it stays fixed.",
     },
     {
       id: "rd-devtools",
       question: "What do React Developer Tools give you?",
-      answer: "The Components tab shows the tree with each component’s props and state, and lets you edit values. The Profiler records an interaction and shows which components rendered and how long they took. So they answer what the data is, and where the time went.",
+      answer:
+        "The Components tab shows the tree with each component’s props and state, and lets you edit values. The Profiler records an interaction and shows which components rendered and how long they took. So they answer what the data is, and where the time went.",
     },
     {
       id: "rd-not-updating",
       question: "Why might the UI not update after a state change?",
-      answer: "The usual cause is mutation: changing an object or array in place, then setting that same reference. React compares with Object.is, so it sees no change. The fix is to create a new object or array. Reading the old value in the same render is a different and related confusion.",
+      answer:
+        "The usual cause is mutation: changing an object or array in place, then setting that same reference. React compares with Object.is, so it sees no change. The fix is to create a new object or array. Reading the old value in the same render is a different and related confusion.",
     },
     {
       id: "rd-stale",
       question: "How do you recognize a stale closure?",
-      answer: "An Effect or callback keeps using an old value, typically because a dependency was left out, or a function from an earlier render is still in use. The linter flags most of these. The fix is correct dependencies, or an updater function for state updates.",
+      answer:
+        "An Effect or callback keeps using an old value, typically because a dependency was left out, or a function from an earlier render is still in use. The linter flags most of these. The fix is correct dependencies, or an updater function for state updates.",
     },
     {
       id: "rd-hydration",
       question: "How would you debug a hydration mismatch?",
-      answer: "Read React’s message, which shows what differed. Then look for anything that differs between server and client: time, random values, locale formatting, or checks for window during rendering. Move that value into an Effect or make it deterministic, and also check for invalid HTML nesting.",
+      answer:
+        "Read React’s message, which shows what differed. Then look for anything that differs between server and client: time, random values, locale formatting, or checks for window during rendering. Move that value into an Effect or make it deterministic, and also check for invalid HTML nesting.",
     },
     {
       id: "rd-slow",
       question: "How do you investigate a slow interaction?",
-      answer: "Record it in the Profiler, on a production-like build when possible, since development builds are slower. See which components render and how long they take, and then target the actual cost. Afterward, measure again, to confirm that the change helped.",
+      answer:
+        "Record it in the Profiler, on a production-like build when possible, since development builds are slower. See which components render and how long they take, and then target the actual cost. Afterward, measure again, to confirm that the change helped.",
     },
   ],
   takeaways: [
@@ -188,7 +209,8 @@ console.log(Object.is(items, copied)); // false: React sees a new value`,
     "Understand why a fix works before moving on.",
   ],
   quickReview: {
-    definition: "Debugging React means tracing data flow and rendering behavior, using targeted diagnostics and DevTools to find the actual cause.",
+    definition:
+      "Debugging React means tracing data flow and rendering behavior, using targeted diagnostics and DevTools to find the actual cause.",
     keyPoints: [
       "Wrong UI means wrong data, or wrong rendering of it.",
       "State does not change until the next render.",
@@ -205,22 +227,33 @@ console.log(Object.is(items, copied)); // false: React sees a new value`,
 
   return <p>{amount}</p>;
 }`,
-      description: "This shows when the component renders, and with what data. Remove it once you are done.",
+      description:
+        "This shows when the component renders, and with what data. Remove it once you are done.",
     },
     commonMistakes: [
       "Skipping the error message.",
       "Changing things until the symptom disappears.",
       "Removing Strict Mode to hide a bug.",
     ],
-    interviewTrap: "“I logged state right after setting it, and it was old. Is React broken?” No. State is a snapshot, and the new value arrives on the next render.",
+    interviewTrap:
+      "“I logged state right after setting it, and it was old. Is React broken?” No. State is a snapshot, and the new value arrives on the next render.",
     takeaway: "Find where reality first differs from what you expected, and the bug is nearby.",
   },
   sources: [
     { label: "React Developer Tools", href: "https://react.dev/learn/react-developer-tools" },
-    { label: "React Performance tracks", href: "https://react.dev/reference/dev-tools/react-performance-tracks" },
+    {
+      label: "React Performance tracks",
+      href: "https://react.dev/reference/dev-tools/react-performance-tracks",
+    },
     { label: "StrictMode reference", href: "https://react.dev/reference/react/StrictMode" },
     { label: "State as a Snapshot", href: "https://react.dev/learn/state-as-a-snapshot" },
-    { label: "Updating Objects in State", href: "https://react.dev/learn/updating-objects-in-state" },
-    { label: "hydrateRoot reference", href: "https://react.dev/reference/react-dom/client/hydrateRoot" },
+    {
+      label: "Updating Objects in State",
+      href: "https://react.dev/learn/updating-objects-in-state",
+    },
+    {
+      label: "hydrateRoot reference",
+      href: "https://react.dev/reference/react-dom/client/hydrateRoot",
+    },
   ],
-};
+}

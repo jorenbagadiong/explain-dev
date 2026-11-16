@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -22,10 +22,26 @@ export const lesson: LessonArticle = {
         heading: "Comparing a position between renders",
         context: "React asks these questions for each child, working down the tree.",
         steps: [
-          { id: "type", title: "Same type?", description: "If not, the old subtree is destroyed and a new one is created." },
-          { id: "key", title: "Same key?", description: "If the key differs, it is a different instance, even with the same type." },
-          { id: "update", title: "Update the instance", description: "State is kept, and the component renders with its new props." },
-          { id: "children", title: "Repeat for children", description: "The same questions apply at each level below." },
+          {
+            id: "type",
+            title: "Same type?",
+            description: "If not, the old subtree is destroyed and a new one is created.",
+          },
+          {
+            id: "key",
+            title: "Same key?",
+            description: "If the key differs, it is a different instance, even with the same type.",
+          },
+          {
+            id: "update",
+            title: "Update the instance",
+            description: "State is kept, and the component renders with its new props.",
+          },
+          {
+            id: "children",
+            title: "Repeat for children",
+            description: "The same questions apply at each level below.",
+          },
         ],
         note: "This is a simplified model of the behavior you can rely on. React’s internal algorithm is an implementation detail that can change.",
       },
@@ -71,7 +87,8 @@ export default function Roster() {
     </>
   );
 }`,
-          description: "Text typed into Ana’s input stays with Ana when someone is added above. With key={index}, it would stay at the first row and appear to belong to Cara.",
+          description:
+            "Text typed into Ana’s input stays with Ana when someone is added above. With key={index}, it would stay at the first row and appear to belong to Cara.",
         },
       ],
     },
@@ -114,7 +131,8 @@ export default function Page({ isWide }: { isWide: boolean }) {
     </div>
   );
 }`,
-          description: "Only the class changes when isWide does, so SearchField keeps its text. Switching the wrapper from div to section would remount it.",
+          description:
+            "Only the class changes when isWide does, so SearchField keeps its text. Switching the wrapper from div to section would remount it.",
         },
       ],
     },
@@ -130,31 +148,36 @@ export default function Page({ isWide }: { isWide: boolean }) {
     {
       id: "changing-wrapper",
       heading: "Changing element types across a conditional",
-      problem: "Rendering a Card in one branch and an Article in the other looks like a small visual change. Because the type differs, React throws away the subtree, including its state, focus, and scroll position.",
+      problem:
+        "Rendering a Card in one branch and an Article in the other looks like a small visual change. Because the type differs, React throws away the subtree, including its state, focus, and scroll position.",
       correction: "Keep the same type and change props, or accept that this is a deliberate reset.",
     },
     {
       id: "nested-types",
       heading: "Creating a component type during rendering",
-      problem: "A function or lazy component declared inside a component is a new type each render, so React sees a different component at that position, and it remounts it every time, losing state and DOM.",
+      problem:
+        "A function or lazy component declared inside a component is a new type each render, so React sees a different component at that position, and it remounts it every time, losing state and DOM.",
       correction: "Declare components at the module level.",
     },
     {
       id: "index-reorder",
       heading: "Using index keys on reorderable lists",
-      problem: "React matches by key, so an index means each position keeps its instance while the data moves. Inputs keep their text at the old position, and every row re-renders with different content.",
+      problem:
+        "React matches by key, so an index means each position keeps its instance while the data moves. Inputs keep their text at the old position, and every row re-renders with different content.",
       correction: "Use a stable ID from the data.",
     },
     {
       id: "random-keys-identity",
       heading: "Generating keys during rendering",
-      problem: "New keys each render tell React that nothing is the same, so it destroys and re-creates every item. That wipes state, loses focus, and costs far more than a normal update.",
+      problem:
+        "New keys each render tell React that nothing is the same, so it destroys and re-creates every item. That wipes state, loses focus, and costs far more than a normal update.",
       correction: "Keep keys with the data, and create them only once.",
     },
     {
       id: "algorithm-reliance",
       heading: "Depending on internal diffing details",
-      problem: "Code written around how the algorithm happens to behave today, such as relying on a particular reuse, can break in a later version, because the details are not a guaranteed API.",
+      problem:
+        "Code written around how the algorithm happens to behave today, such as relying on a particular reuse, can break in a later version, because the details are not a guaranteed API.",
       correction: "Rely on the documented rules of type, position, and key.",
     },
   ],
@@ -162,37 +185,44 @@ export default function Page({ isWide }: { isWide: boolean }) {
     {
       id: "ri-what",
       question: "What is reconciliation?",
-      answer: "It is how React compares the new element tree with the previous result to decide what to keep and what to change. At each position it asks whether this is the same component, using type, position, and key, and it updates or replaces accordingly.",
+      answer:
+        "It is how React compares the new element tree with the previous result to decide what to keep and what to change. At each position it asks whether this is the same component, using type, position, and key, and it updates or replaces accordingly.",
     },
     {
       id: "ri-type-change",
       question: "What happens when a component’s type changes at the same position?",
-      answer: "React destroys the old instance and its whole subtree, including state and DOM, and creates a new one. This also applies when a wrapper element changes, such as section to div, which resets all the state beneath it.",
+      answer:
+        "React destroys the old instance and its whole subtree, including state and DOM, and creates a new one. This also applies when a wrapper element changes, such as section to div, which resets all the state beneath it.",
     },
     {
       id: "ri-keys",
       question: "How do keys affect reconciliation?",
-      answer: "Among siblings, React matches children by key instead of order. So moved items keep their instances and DOM. A different key at one position means a new instance. That is why keys must be stable and unique among siblings.",
+      answer:
+        "Among siblings, React matches children by key instead of order. So moved items keep their instances and DOM. A different key at one position means a new instance. That is why keys must be stable and unique among siblings.",
     },
     {
       id: "ri-identity",
       question: "How can you use identity deliberately?",
-      answer: "Change a key to reset a component, which is often better than clearing state in an Effect. Keep the same type and position to preserve state across layout changes. And keep component definitions at module level, so types stay stable.",
+      answer:
+        "Change a key to reset a component, which is often better than clearing state in an Effect. Keep the same type and position to preserve state across layout changes. And keep component definitions at module level, so types stay stable.",
     },
     {
       id: "ri-vdom",
       question: "Does the Virtual DOM make React fast?",
-      answer: "Not by itself. It enables declarative code by letting React work out the changes, but comparing has a cost. Direct DOM updates can be faster for a specific case. Real performance depends on how much you render and how much code you ship.",
+      answer:
+        "Not by itself. It enables declarative code by letting React work out the changes, but comparing has a cost. Direct DOM updates can be faster for a specific case. Real performance depends on how much you render and how much code you ship.",
     },
     {
       id: "ri-remount",
       question: "A component keeps losing its state on every keystroke. What would you check?",
-      answer: "Whether it is defined inside another component, which creates a new type on each render. Then whether its key changes, or whether a parent’s element type or position is changing across renders. Each of those makes React see a different instance.",
+      answer:
+        "Whether it is defined inside another component, which creates a new type on each render. Then whether its key changes, or whether a parent’s element type or position is changing across renders. Each of those makes React see a different instance.",
     },
     {
       id: "ri-perf-keys",
       question: "How can keys affect performance?",
-      answer: "Stable keys let React reuse existing DOM when items move, while unstable ones force it to re-create them. Index keys cause each row to re-render with new content after an insert at the start. On a long list, that can be a significant cost.",
+      answer:
+        "Stable keys let React reuse existing DOM when items move, while unstable ones force it to re-create them. Index keys cause each row to re-render with new content after an insert at the start. On a long list, that can be a significant cost.",
     },
   ],
   takeaways: [
@@ -202,7 +232,8 @@ export default function Page({ isWide }: { isWide: boolean }) {
     "The Virtual DOM enables declarative code, and it does not guarantee speed.",
   ],
   quickReview: {
-    definition: "Reconciliation is how React matches each new element to the previous tree, using type, position, and key.",
+    definition:
+      "Reconciliation is how React matches each new element to the previous tree, using type, position, and key.",
     keyPoints: [
       "Same type and position means the same instance.",
       "A different type resets everything beneath it.",
@@ -228,12 +259,16 @@ export default function Page({ docId }: { docId: string }) {
       "Defining components during rendering.",
       "Using index keys on reorderable lists.",
     ],
-    interviewTrap: "“Does the Virtual DOM guarantee good performance?” No. It makes declarative code practical, while comparing still has a cost.",
+    interviewTrap:
+      "“Does the Virtual DOM guarantee good performance?” No. It makes declarative code practical, while comparing still has a cost.",
     takeaway: "Think in identity: same type, same place, same key, same instance.",
   },
   sources: [
-    { label: "Preserving and Resetting State", href: "https://react.dev/learn/preserving-and-resetting-state" },
+    {
+      label: "Preserving and Resetting State",
+      href: "https://react.dev/learn/preserving-and-resetting-state",
+    },
     { label: "Rendering Lists", href: "https://react.dev/learn/rendering-lists" },
     { label: "Render and Commit", href: "https://react.dev/learn/render-and-commit" },
   ],
-};
+}

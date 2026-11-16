@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -14,12 +14,20 @@ export const lesson: LessonArticle = {
         {
           id: "sync-render",
           title: "A synchronous render",
-          items: ["Runs to completion.", "Long renders block input.", "How updates behave unless you use a concurrent feature."],
+          items: [
+            "Runs to completion.",
+            "Long renders block input.",
+            "How updates behave unless you use a concurrent feature.",
+          ],
         },
         {
           id: "concurrent-render",
           title: "A concurrent render",
-          items: ["Can be interrupted and resumed.", "Input can be handled in the middle of it.", "Enabled through features such as Transitions."],
+          items: [
+            "Can be interrupted and resumed.",
+            "Input can be handled in the middle of it.",
+            "Enabled through features such as Transitions.",
+          ],
         },
       ],
     },
@@ -34,10 +42,26 @@ export const lesson: LessonArticle = {
         heading: "A render that gets abandoned",
         context: "This follows a Transition interrupted by new input.",
         steps: [
-          { id: "version-a", title: "Rendering version A in the background", description: "The screen still shows the previous committed UI." },
-          { id: "input", title: "Input arrives", description: "React handles the urgent update first." },
-          { id: "abandon", title: "Version A is discarded", description: "Nothing from it ever reached the DOM." },
-          { id: "version-b", title: "Version B renders and commits", description: "The screen goes directly to the newest result." },
+          {
+            id: "version-a",
+            title: "Rendering version A in the background",
+            description: "The screen still shows the previous committed UI.",
+          },
+          {
+            id: "input",
+            title: "Input arrives",
+            description: "React handles the urgent update first.",
+          },
+          {
+            id: "abandon",
+            title: "Version A is discarded",
+            description: "Nothing from it ever reached the DOM.",
+          },
+          {
+            id: "version-b",
+            title: "Version B renders and commits",
+            description: "The screen goes directly to the newest result.",
+          },
         ],
         note: "This is a simplified model. Exactly when React yields or restarts is an implementation detail.",
       },
@@ -79,7 +103,8 @@ export default function SearchBox({ onSearch }: { onSearch: (query: string) => v
     </label>
   );
 }`,
-          description: "The input updates urgently. If onSearch sets state in a parent, that update is marked as a Transition, so typing can interrupt its rendering.",
+          description:
+            "The input updates urgently. If onSearch sets state in a parent, that update is marked as a Transition, so typing can interrupt its rendering.",
         },
       ],
     },
@@ -105,14 +130,17 @@ export default function Row({ index, label }: { index: number; label: string }) 
     </li>
   );
 }`,
-          description: "This depends only on its props, so it gives the same result however many times React calls it.",
+          description:
+            "This depends only on its props, so it gives the same result however many times React calls it.",
         },
       ],
     },
     {
       id: "misconceptions",
       heading: "Common misconceptions",
-      paragraphs: ["Concurrency is easily misread, so it is worth being precise about what it is not."],
+      paragraphs: [
+        "Concurrency is easily misread, so it is worth being precise about what it is not.",
+      ],
       list: [
         "It is not multi-threading. Rendering still runs on the main thread, broken into interruptible pieces.",
         "It does not make rendering faster. The same work happens, and it can sometimes be more, because of restarts.",
@@ -125,31 +153,37 @@ export default function Row({ index, label }: { index: number; label: string }) 
     {
       id: "assumed-automatic",
       heading: "Assuming React 18 or 19 makes everything concurrent",
-      problem: "A common belief is that upgrading makes all rendering interruptible. Updates remain synchronous until you use a concurrent feature, so a slow update still blocks input after upgrading.",
+      problem:
+        "A common belief is that upgrading makes all rendering interruptible. Updates remain synchronous until you use a concurrent feature, so a slow update still blocks input after upgrading.",
       correction: "Use Transitions or deferred values for updates that should be interruptible.",
     },
     {
       id: "side-effects-in-render",
       heading: "Doing side effects during rendering",
-      problem: "A render that might be abandoned or repeated can run a logging call or request several times, including for work that never appears. Such code worked by accident when renders happened exactly once.",
+      problem:
+        "A render that might be abandoned or repeated can run a logging call or request several times, including for work that never appears. Such code worked by accident when renders happened exactly once.",
       correction: "Keep rendering pure, and move side effects to Effects and event handlers.",
     },
     {
       id: "multi-threading-belief",
       heading: "Thinking concurrency means parallel threads",
-      problem: "The word suggests multi-threading, which leads to expecting work to run in parallel. React is still on the main thread, so heavy synchronous work blocks everything until it yields.",
-      correction: "Think of it as React being able to interrupt its own rendering, and use a Web Worker for parallel work.",
+      problem:
+        "The word suggests multi-threading, which leads to expecting work to run in parallel. React is still on the main thread, so heavy synchronous work blocks everything until it yields.",
+      correction:
+        "Think of it as React being able to interrupt its own rendering, and use a Web Worker for parallel work.",
     },
     {
       id: "external-store-tearing",
       heading: "Reading mutable stores directly while rendering",
-      problem: "Reading a mutable external value during a concurrent render can let parts of the tree see different values if it changes partway through. This appears as a page showing two different answers at once.",
+      problem:
+        "Reading a mutable external value during a concurrent render can let parts of the tree see different values if it changes partway through. This appears as a page showing two different answers at once.",
       correction: "Read external stores through useSyncExternalStore.",
     },
     {
       id: "faster-belief",
       heading: "Expecting concurrent rendering to reduce work",
-      problem: "If a list takes a second to render, a Transition keeps the page responsive, but the list still takes a second, and restarts can add to that. Treating this as a speedup leaves the real cost unaddressed.",
+      problem:
+        "If a list takes a second to render, a Transition keeps the page responsive, but the list still takes a second, and restarts can add to that. Treating this as a speedup leaves the real cost unaddressed.",
       correction: "Use concurrency for responsiveness, and reduce the work itself separately.",
     },
   ],
@@ -157,32 +191,38 @@ export default function Row({ index, label }: { index: number; label: string }) 
     {
       id: "cr-what",
       question: "What is concurrent rendering?",
-      answer: "A rendering mechanism that lets React prepare multiple versions of the UI, and pause, resume, or abandon rendering work. It keeps pages responsive during large updates. It is an implementation detail that is exposed through features such as Transitions.",
+      answer:
+        "A rendering mechanism that lets React prepare multiple versions of the UI, and pause, resume, or abandon rendering work. It keeps pages responsive during large updates. It is an implementation detail that is exposed through features such as Transitions.",
     },
     {
       id: "cr-consistent",
       question: "How does React keep the UI consistent if rendering can be interrupted?",
-      answer: "It defers DOM changes until the entire tree has been evaluated, so an interrupted or abandoned render never appears. Rendering is only calculation, and only a finished result gets committed. That is why rendering has to stay pure.",
+      answer:
+        "It defers DOM changes until the entire tree has been evaluated, so an interrupted or abandoned render never appears. Rendering is only calculation, and only a finished result gets committed. That is why rendering has to stay pure.",
     },
     {
       id: "cr-threads",
       question: "Does concurrent rendering use multiple threads?",
-      answer: "No. It runs on the main thread, splitting rendering into pieces, so React can yield to the browser and to higher-priority work. It is about interruptibility rather than parallelism. Long synchronous code outside rendering still blocks.",
+      answer:
+        "No. It runs on the main thread, splitting rendering into pieces, so React can yield to the browser and to higher-priority work. It is about interruptibility rather than parallelism. Long synchronous code outside rendering still blocks.",
     },
     {
       id: "cr-enable",
       question: "How do you enable concurrent rendering?",
-      answer: "By using features built on it, such as startTransition, useTransition, useDeferredValue, and Suspense with Transitions. Upgrading alone does not change behavior. Many developers get it through frameworks and routers, without using those APIs directly.",
+      answer:
+        "By using features built on it, such as startTransition, useTransition, useDeferredValue, and Suspense with Transitions. Upgrading alone does not change behavior. Many developers get it through frameworks and routers, without using those APIs directly.",
     },
     {
       id: "cr-tearing",
       question: "What is tearing?",
-      answer: "When a mutable external value changes during a concurrent render, so different components read different versions, and the screen shows inconsistent data. useSyncExternalStore prevents it by forcing a blocking re-render if the store changes during a Transition.",
+      answer:
+        "When a mutable external value changes during a concurrent render, so different components read different versions, and the screen shows inconsistent data. useSyncExternalStore prevents it by forcing a blocking re-render if the store changes during a Transition.",
     },
     {
       id: "cr-code",
       question: "How does concurrent rendering affect how you write components?",
-      answer: "Components must be pure, because they may be called several times, or their result may be thrown away. Most code already works. Strict Mode helps reveal problems by double-invoking components in development, which is why it is worth keeping on.",
+      answer:
+        "Components must be pure, because they may be called several times, or their result may be thrown away. Most code already works. Strict Mode helps reveal problems by double-invoking components in development, which is why it is worth keeping on.",
     },
   ],
   takeaways: [
@@ -192,7 +232,8 @@ export default function Row({ index, label }: { index: number; label: string }) 
     "It improves responsiveness, and it is not multi-threading.",
   ],
   quickReview: {
-    definition: "Concurrent rendering lets React pause, resume, or discard rendering work, so that the page stays responsive during large updates.",
+    definition:
+      "Concurrent rendering lets React pause, resume, or discard rendering work, so that the page stays responsive during large updates.",
     keyPoints: [
       "Rendering is calculation, and commits are what change the DOM.",
       "It only applies when you use concurrent features.",
@@ -205,7 +246,9 @@ export default function Row({ index, label }: { index: number; label: string }) 
       title: "Opting in",
       language: "tsx",
       code: `startTransition(() => setResults(nextResults));`,
-      typecheckContext: { before: `import { startTransition } from "react";\ndeclare const nextResults: readonly string[];\ndeclare const setResults: (next: readonly string[]) => void;` },
+      typecheckContext: {
+        before: `import { startTransition } from "react";\ndeclare const nextResults: readonly string[];\ndeclare const setResults: (next: readonly string[]) => void;`,
+      },
       description: "This update can now be interrupted, and its work thrown away if needed.",
     },
     commonMistakes: [
@@ -213,13 +256,20 @@ export default function Row({ index, label }: { index: number; label: string }) 
       "Having side effects during rendering.",
       "Reading mutable stores directly while rendering.",
     ],
-    interviewTrap: "“Does concurrent mean multi-threaded?” No. It means React can interrupt its own work, on the same main thread.",
+    interviewTrap:
+      "“Does concurrent mean multi-threaded?” No. It means React can interrupt its own work, on the same main thread.",
     takeaway: "Keep rendering pure, and React is free to work on what matters most.",
   },
   sources: [
     { label: "React 18 release notes", href: "https://react.dev/blog/2022/03/29/react-v18" },
-    { label: "startTransition reference", href: "https://react.dev/reference/react/startTransition" },
-    { label: "useSyncExternalStore reference", href: "https://react.dev/reference/react/useSyncExternalStore" },
+    {
+      label: "startTransition reference",
+      href: "https://react.dev/reference/react/startTransition",
+    },
+    {
+      label: "useSyncExternalStore reference",
+      href: "https://react.dev/reference/react/useSyncExternalStore",
+    },
     { label: "Keeping Components Pure", href: "https://react.dev/learn/keeping-components-pure" },
   ],
-};
+}

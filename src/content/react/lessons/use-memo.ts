@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -41,7 +41,8 @@ export default function TodoList({ todos, showDone }: { todos: readonly Todo[]; 
     </div>
   );
 }`,
-          description: "Toggling the theme re-renders the component, but filtering is skipped because neither dependency changed. For a small list like this, the filter is cheap, so the caching would matter only if measurement showed a cost.",
+          description:
+            "Toggling the theme re-renders the component, but filtering is skipped because neither dependency changed. For a small list like this, the filter is cheap, so the caching would matter only if measurement showed a cost.",
         },
       ],
     },
@@ -78,7 +79,8 @@ export default function Dashboard({ values, label }: { values: readonly number[]
     </section>
   );
 }`,
-          description: "Without useMemo, map creates a new array on every render, so a change to label alone would defeat memo.",
+          description:
+            "Without useMemo, map creates a new array on every render, so a change to label alone would defeat memo.",
         },
       ],
     },
@@ -119,7 +121,8 @@ export default function Analytics({ page }: { page: string }) {
 
   return null;
 }`,
-          description: "The object is created inside the Effect, so it is not a dependency and needs no memoizing.",
+          description:
+            "The object is created inside the Effect, so it is not a dependency and needs no memoizing.",
         },
       ],
     },
@@ -128,31 +131,39 @@ export default function Analytics({ page }: { page: string }) {
     {
       id: "memo-everything",
       heading: "Wrapping every calculation",
-      problem: "useMemo on simple values seems like harmless insurance. It adds noise and a dependency list to maintain, it still creates a function each render, and for a cheap calculation the comparison can cost about as much as the work.",
-      correction: "Add it where you have measured a cost, or where a stable reference is actually needed.",
+      problem:
+        "useMemo on simple values seems like harmless insurance. It adds noise and a dependency list to maintain, it still creates a function each render, and for a cheap calculation the comparison can cost about as much as the work.",
+      correction:
+        "Add it where you have measured a cost, or where a stable reference is actually needed.",
     },
     {
       id: "impure-memo",
       heading: "Mutating data inside useMemo",
-      problem: "Calling todos.sort() inside the calculation changes the prop itself. Strict Mode’s double call may hide or expose this inconsistently, and other components now see a reordered array.",
-      correction: "Copy first, or use toSorted. Mutating objects created during the calculation is fine.",
+      problem:
+        "Calling todos.sort() inside the calculation changes the prop itself. Strict Mode’s double call may hide or expose this inconsistently, and other components now see a reordered array.",
+      correction:
+        "Copy first, or use toSorted. Mutating objects created during the calculation is fine.",
     },
     {
       id: "semantic-guarantee",
       heading: "Relying on useMemo for correctness",
-      problem: "Treating it as run-exactly-once logic, such as creating a connection, breaks when React discards the cache. The connection is then re-created at a time your code never planned for.",
+      problem:
+        "Treating it as run-exactly-once logic, such as creating a connection, breaks when React discards the cache. The connection is then re-created at a time your code never planned for.",
       correction: "Use state or a ref when a value must persist, and an Effect for connections.",
     },
     {
       id: "memo-without-memo",
       heading: "Memoizing a prop for a child not wrapped in memo",
-      problem: "A stable reference only helps if something compares it. An ordinary child re-renders with its parent regardless, so the useMemo adds code and saves nothing.",
-      correction: "Wrap the child in memo if that is the goal, after measuring that its render is worth skipping.",
+      problem:
+        "A stable reference only helps if something compares it. An ordinary child re-renders with its parent regardless, so the useMemo adds code and saves nothing.",
+      correction:
+        "Wrap the child in memo if that is the goal, after measuring that its render is worth skipping.",
     },
     {
       id: "missing-dependency",
       heading: "Leaving a dependency out",
-      problem: "Omitting a value used in the calculation makes the cache return a stale result when that value changes. Everything appears fine until that exact sequence happens, and the bug is hard to reproduce.",
+      problem:
+        "Omitting a value used in the calculation makes the cache return a stale result when that value changes. Everything appears fine until that exact sequence happens, and the bug is hard to reproduce.",
       correction: "List every reactive value, and let the lint rule check it.",
     },
   ],
@@ -160,32 +171,38 @@ export default function Analytics({ page }: { page: string }) {
     {
       id: "what-memo-does",
       question: "What does useMemo do?",
-      answer: "It caches a calculation’s result between renders and only recalculates when a dependency changes under Object.is. It saves work on updates, not on the first render, and it should not be relied on for correctness.",
+      answer:
+        "It caches a calculation’s result between renders and only recalculates when a dependency changes under Object.is. It saves work on updates, not on the first render, and it should not be relied on for correctness.",
     },
     {
       id: "when-memo-q",
       question: "When would you use useMemo?",
-      answer: "When a calculation is measurably slow and its inputs rarely change, when a value is passed to a memoized child, or when it is a dependency of another Hook. Otherwise I would leave it out, because it adds complexity without a clear gain.",
+      answer:
+        "When a calculation is measurably slow and its inputs rarely change, when a value is passed to a memoized child, or when it is a dependency of another Hook. Otherwise I would leave it out, because it adds complexity without a clear gain.",
     },
     {
       id: "memo-semantic",
       question: "Can you rely on useMemo to keep a value across renders?",
-      answer: "No. It is only an optimization. React may drop the cache, for example when a component suspends during its initial mount or when you edit the file in development. If something must persist, state or a ref is the right tool.",
+      answer:
+        "No. It is only an optimization. React may drop the cache, for example when a component suspends during its initial mount or when you edit the file in development. If something must persist, state or a ref is the right tool.",
     },
     {
       id: "memo-vs-state",
       question: "What is the difference between useMemo and storing the value in state?",
-      answer: "useMemo keeps a value derived, recalculated from its inputs when they change, so it cannot drift out of sync. State holds independent information you update yourself. Storing a derived value in state creates a second source of truth.",
+      answer:
+        "useMemo keeps a value derived, recalculated from its inputs when they change, so it cannot drift out of sync. State holds independent information you update yourself. Storing a derived value in state creates a second source of truth.",
     },
     {
       id: "memo-compiler",
       question: "How does the React Compiler change the use of useMemo?",
-      answer: "When a project enables it, the compiler memoizes values and functions automatically at build time, so manual calls are needed less often. It is opt-in tooling rather than something the runtime does for you, so existing manual calls remain relevant elsewhere.",
+      answer:
+        "When a project enables it, the compiler memoizes values and functions automatically at build time, so manual calls are needed less often. It is opt-in tooling rather than something the runtime does for you, so existing manual calls remain relevant elsewhere.",
     },
     {
       id: "double-call",
       question: "Why might your useMemo calculation run twice?",
-      answer: "In development, Strict Mode calls it twice and ignores one result to expose impure code. A pure calculation is not affected, and this does not happen in production. So it should not be seen as a bug in itself.",
+      answer:
+        "In development, Strict Mode calls it twice and ignores one result to expose impure code. A pure calculation is not affected, and this does not happen in production. So it should not be seen as a bug in itself.",
     },
   ],
   takeaways: [
@@ -195,7 +212,8 @@ export default function Analytics({ page }: { page: string }) {
     "Structural fixes often remove the need for it.",
   ],
   quickReview: {
-    definition: "useMemo caches a calculation’s result between renders, recalculating only when its dependencies change.",
+    definition:
+      "useMemo caches a calculation’s result between renders, recalculating only when its dependencies change.",
     keyPoints: [
       "Dependencies are compared with Object.is.",
       "The calculation must be pure.",
@@ -208,19 +226,28 @@ export default function Analytics({ page }: { page: string }) {
       title: "Caching a calculation",
       language: "tsx",
       code: `const visible = useMemo(() => items.filter(isVisible), [items]);`,
-      typecheckContext: { before: `import { useMemo } from "react";\ndeclare const isVisible: (item: string) => boolean;\nexport function Example({ items }: { items: readonly string[] }) {`, after: "return <p>{visible.length}</p>;\n}" },
-      description: "This re-runs only when items changes. isVisible here is defined outside the component, so it is not a dependency.",
+      typecheckContext: {
+        before: `import { useMemo } from "react";\ndeclare const isVisible: (item: string) => boolean;\nexport function Example({ items }: { items: readonly string[] }) {`,
+        after: "return <p>{visible.length}</p>;\n}",
+      },
+      description:
+        "This re-runs only when items changes. isVisible here is defined outside the component, so it is not a dependency.",
     },
     commonMistakes: [
       "Wrapping every value by default.",
       "Sorting a prop in place inside the calculation.",
       "Relying on the cache for correctness.",
     ],
-    interviewTrap: "“Does useMemo guarantee the function runs once per dependency change?” No. React may discard the cache and recalculate, so the code must not depend on that.",
-    takeaway: "Measure first, and treat useMemo as an optimization your code would still work without.",
+    interviewTrap:
+      "“Does useMemo guarantee the function runs once per dependency change?” No. React may discard the cache and recalculate, so the code must not depend on that.",
+    takeaway:
+      "Measure first, and treat useMemo as an optimization your code would still work without.",
   },
   sources: [
     { label: "useMemo reference", href: "https://react.dev/reference/react/useMemo" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
   ],
-};
+}

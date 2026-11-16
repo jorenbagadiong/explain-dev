@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -14,12 +14,20 @@ export const lesson: LessonArticle = {
         {
           id: "on-submit",
           title: "onSubmit handler",
-          items: ["Receives an event.", "You call preventDefault yourself.", "Works with controlled or uncontrolled inputs."],
+          items: [
+            "Receives an event.",
+            "You call preventDefault yourself.",
+            "Works with controlled or uncontrolled inputs.",
+          ],
         },
         {
           id: "action",
           title: "action function",
-          items: ["Receives FormData directly.", "React runs it in a Transition.", "Resets uncontrolled fields after success."],
+          items: [
+            "Receives FormData directly.",
+            "React runs it in a Transition.",
+            "Resets uncontrolled fields after success.",
+          ],
         },
       ],
     },
@@ -58,7 +66,8 @@ export default function ContactForm({ onSend }: { onSend: (values: Record<string
     </form>
   );
 }`,
-          description: "currentTarget is the form, whichever element triggered the event. onSubmit only fires if built-in validation such as required has passed.",
+          description:
+            "currentTarget is the form, whichever element triggered the event. onSubmit only fires if built-in validation such as required has passed.",
         },
       ],
     },
@@ -90,7 +99,8 @@ export default function NewsletterForm() {
     </form>
   );
 }`,
-          description: "This is shorter, and the input stays uncontrolled. A real form would also show pending and error states, and those lessons follow.",
+          description:
+            "This is shorter, and the input stays uncontrolled. A real form would also show pending and error states, and those lessons follow.",
         },
       ],
     },
@@ -130,7 +140,8 @@ export default function PostEditor() {
     </form>
   );
 }`,
-          description: "The second button overrides the form’s action, and the third restores fields to their defaults.",
+          description:
+            "The second button overrides the form’s action, and the third restores fields to their defaults.",
         },
       ],
     },
@@ -139,31 +150,36 @@ export default function PostEditor() {
     {
       id: "no-prevent-default",
       heading: "Forgetting preventDefault in onSubmit",
-      problem: "Without it, the browser sends the form to the current URL and reloads the page. React state is lost and the handler’s async work is cut off, and it can look as if the code ran and then vanished.",
+      problem:
+        "Without it, the browser sends the form to the current URL and reloads the page. React state is lost and the handler’s async work is cut off, and it can look as if the code ran and then vanished.",
       correction: "Call event.preventDefault first, or use a function as the form’s action.",
     },
     {
       id: "click-instead-of-submit",
       heading: "Handling submission with onClick on a button",
-      problem: "An onClick on the button misses pressing Enter in a field, and it skips the browser’s built-in validation, so required fields can be sent empty. The form works for mouse users only.",
+      problem:
+        "An onClick on the button misses pressing Enter in a field, and it skips the browser’s built-in validation, so required fields can be sent empty. The form works for mouse users only.",
       correction: "Use a real form with a submit button, and handle it in onSubmit or action.",
     },
     {
       id: "default-button-type",
       heading: "Forgetting a button’s type",
-      problem: "A plain button inside a form acts as a submit button. A Cancel or toggle button without a type will submit the form when clicked, which is a surprising and hard-to-spot behavior.",
-      correction: "Set type=\"button\" on any button that should not submit.",
+      problem:
+        "A plain button inside a form acts as a submit button. A Cancel or toggle button without a type will submit the form when clicked, which is a surprising and hard-to-spot behavior.",
+      correction: 'Set type="button" on any button that should not submit.',
     },
     {
       id: "missing-names",
       heading: "Reading FormData from unnamed inputs",
-      problem: "new FormData(form) only includes inputs with a name. A field relying on id alone is silently missing from the data, which often appears as a backend validation error instead.",
+      problem:
+        "new FormData(form) only includes inputs with a name. A field relying on id alone is silently missing from the data, which often appears as a backend validation error instead.",
       correction: "Add a name attribute to every field you need.",
     },
     {
       id: "target-vs-current",
       heading: "Confusing target and currentTarget",
-      problem: "event.target is the element that triggered the event, while currentTarget is the element the handler is attached to. For a submit event, using currentTarget makes the intent clear and gives TypeScript the form type.",
+      problem:
+        "event.target is the element that triggered the event, while currentTarget is the element the handler is attached to. For a submit event, using currentTarget makes the intent clear and gives TypeScript the form type.",
       correction: "Use event.currentTarget to get the form element.",
     },
   ],
@@ -171,27 +187,32 @@ export default function PostEditor() {
     {
       id: "fs-prevent",
       question: "Why call preventDefault in a submit handler?",
-      answer: "Browsers submit forms by sending a request and loading a new page, which would discard React’s state and interrupt your code. preventDefault stops that so you can handle submission yourself. With a function action, React handles this for you.",
+      answer:
+        "Browsers submit forms by sending a request and loading a new page, which would discard React’s state and interrupt your code. preventDefault stops that so you can handle submission yourself. With a function action, React handles this for you.",
     },
     {
       id: "fs-form-vs-button",
       question: "Why use a form element instead of a button with onClick?",
-      answer: "A form handles Enter to submit, runs built-in validation, and gives assistive technology the right semantics. It also collects values with FormData. An onClick on a button loses all of this, so it serves only pointer users.",
+      answer:
+        "A form handles Enter to submit, runs built-in validation, and gives assistive technology the right semantics. It also collects values with FormData. An onClick on a button loses all of this, so it serves only pointer users.",
     },
     {
       id: "fs-read-values",
       question: "How do you read values from a form?",
-      answer: "With FormData on the form element, using named inputs. In an action function, it is passed directly. For controlled inputs, you already have the values in state. Object.fromEntries converts it to an object, though repeated names need getAll.",
+      answer:
+        "With FormData on the form element, using named inputs. In an action function, it is passed directly. For controlled inputs, you already have the values in state. Object.fromEntries converts it to an object, though repeated names need getAll.",
     },
     {
       id: "fs-button-default",
       question: "What is the default type of a button inside a form?",
-      answer: "Submit. So any button without a type will submit the form when clicked. I always set type explicitly, and a shared Button component should default to button, to prevent Cancel-style buttons from submitting by accident.",
+      answer:
+        "Submit. So any button without a type will submit the form when clicked. I always set type explicitly, and a shared Button component should default to button, to prevent Cancel-style buttons from submitting by accident.",
     },
     {
       id: "fs-action-vs-submit",
       question: "When would you use onSubmit rather than a function action?",
-      answer: "When you need the event itself, such as to validate first and call preventDefault conditionally, or you are on an older React version. Function actions are shorter, they run in a Transition, and they reset uncontrolled fields, so I would start there in React 19.",
+      answer:
+        "When you need the event itself, such as to validate first and call preventDefault conditionally, or you are on an older React version. Function actions are shorter, they run in a Transition, and they reset uncontrolled fields, so I would start there in React 19.",
     },
   ],
   takeaways: [
@@ -201,7 +222,8 @@ export default function PostEditor() {
     "Set each button’s type explicitly.",
   ],
   quickReview: {
-    definition: "Form submission in React is handled through an onSubmit handler or a function passed to the action prop.",
+    definition:
+      "Form submission in React is handled through an onSubmit handler or a function passed to the action prop.",
     keyPoints: [
       "FormData collects named inputs.",
       "A button’s default type inside a form is submit.",
@@ -226,7 +248,8 @@ export default function PostEditor() {
       "Using onClick on a button instead of a form.",
       "Leaving a Cancel button with no type.",
     ],
-    interviewTrap: "“Why did my Cancel button submit the form?” Because a button in a form defaults to type submit. Set type=\"button\".",
+    interviewTrap:
+      '“Why did my Cancel button submit the form?” Because a button in a form defaults to type submit. Set type="button".',
     takeaway: "Start with the platform’s form behavior, and take over only what you need to.",
   },
   sources: [
@@ -234,4 +257,4 @@ export default function PostEditor() {
     { label: "input reference", href: "https://react.dev/reference/react-dom/components/input" },
     { label: "Responding to Events", href: "https://react.dev/learn/responding-to-events" },
   ],
-};
+}

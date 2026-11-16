@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -14,10 +14,28 @@ export const lesson: LessonArticle = {
         heading: "What happens when the value changes",
         context: "This follows one keystroke with a value called query.",
         steps: [
-          { id: "urgent", title: "An urgent render", description: "React renders with the new query and the old deferred value, so the input updates right away." },
-          { id: "background", title: "A background render", description: "React then starts rendering with the new deferred value." },
-          { id: "interrupt", title: "Possibly interrupted", description: "If query changes again, React restarts the background render with the latest value." },
-          { id: "commit", title: "Commit", description: "When the background render finishes, the updated UI appears." },
+          {
+            id: "urgent",
+            title: "An urgent render",
+            description:
+              "React renders with the new query and the old deferred value, so the input updates right away.",
+          },
+          {
+            id: "background",
+            title: "A background render",
+            description: "React then starts rendering with the new deferred value.",
+          },
+          {
+            id: "interrupt",
+            title: "Possibly interrupted",
+            description:
+              "If query changes again, React restarts the background render with the latest value.",
+          },
+          {
+            id: "commit",
+            title: "Commit",
+            description: "When the background render finishes, the updated UI appears.",
+          },
         ],
         note: "Changes are detected with Object.is. Effects from the background render do not fire until it commits.",
       },
@@ -33,12 +51,20 @@ export const lesson: LessonArticle = {
         {
           id: "debounce",
           title: "Debouncing or throttling",
-          items: ["Waits for a fixed time.", "Can reduce the number of requests.", "Does not adapt to the device."],
+          items: [
+            "Waits for a fixed time.",
+            "Can reduce the number of requests.",
+            "Does not adapt to the device.",
+          ],
         },
         {
           id: "deferred",
           title: "useDeferredValue",
-          items: ["No fixed delay.", "Does not reduce the number of requests.", "Adapts to how fast the device can render."],
+          items: [
+            "No fixed delay.",
+            "Does not reduce the number of requests.",
+            "Adapts to how fast the device can render.",
+          ],
         },
       ],
     },
@@ -80,7 +106,8 @@ export default function Filter() {
     </>
   );
 }`,
-          description: "This does not make SlowList render any faster. It only stops that rendering from blocking keystrokes.",
+          description:
+            "This does not make SlowList render any faster. It only stops that rendering from blocking keystrokes.",
         },
       ],
     },
@@ -121,7 +148,8 @@ export default function SearchPage() {
     </>
   );
 }`,
-          description: "isStale is true during the lag. Dimming and text are used together, so the state is not conveyed by appearance alone.",
+          description:
+            "isStale is true during the lag. Dimming and text are used together, so the state is not conveyed by appearance alone.",
         },
       ],
     },
@@ -140,58 +168,70 @@ export default function SearchPage() {
     {
       id: "no-memo",
       heading: "Using it without memo on the slow part",
-      problem: "useDeferredValue alone looks as if it should be enough. Without memo, the slow child re-renders during the urgent pass anyway, since its parent rendered, so typing stays just as slow.",
+      problem:
+        "useDeferredValue alone looks as if it should be enough. Without memo, the slow child re-renders during the urgent pass anyway, since its parent rendered, so typing stays just as slow.",
       correction: "Wrap the slow subtree in memo, and pass it the deferred value.",
     },
     {
       id: "as-debounce",
       heading: "Expecting it to reduce network requests",
-      problem: "Treating it as a debounce leads to one request per keystroke, though the screen appears to update less often. It defers rendering, and any fetching logic still runs for each value.",
-      correction: "Debounce or cache requests separately, depending on what your data layer provides.",
+      problem:
+        "Treating it as a debounce leads to one request per keystroke, though the screen appears to update less often. It defers rendering, and any fetching logic still runs for each value.",
+      correction:
+        "Debounce or cache requests separately, depending on what your data layer provides.",
     },
     {
       id: "new-object",
       heading: "Passing an object created during rendering",
-      problem: "useDeferredValue({ query }) gives a new object on each render. Under Object.is it is always different, so React keeps scheduling background renders that never settle usefully.",
+      problem:
+        "useDeferredValue({ query }) gives a new object on each render. Under Object.is it is always different, so React keeps scheduling background renders that never settle usefully.",
       correction: "Pass the primitive, or an object created outside of rendering.",
     },
     {
       id: "no-stale-signal",
       heading: "Showing stale content with no signal",
-      problem: "Results that lag behind the input with no indication look wrong. Someone might read old results believing they match what they just typed, particularly on a slow connection.",
-      correction: "Compare the value with the deferred value, and show a visible and accessible pending state.",
+      problem:
+        "Results that lag behind the input with no indication look wrong. Someone might read old results believing they match what they just typed, particularly on a slow connection.",
+      correction:
+        "Compare the value with the deferred value, and show a visible and accessible pending state.",
     },
   ],
   interview: [
     {
       id: "udv-what",
       question: "What does useDeferredValue do?",
-      answer: "It returns a version of a value that may lag behind, while React renders with the new value in the background. Urgent updates such as typing go first, and the background render restarts if the value changes again.",
+      answer:
+        "It returns a version of a value that may lag behind, while React renders with the new value in the background. Urgent updates such as typing go first, and the background render restarts if the value changes again.",
     },
     {
       id: "udv-vs-debounce",
       question: "How does useDeferredValue differ from debouncing?",
-      answer: "Debouncing waits for a fixed time and can reduce work such as requests. useDeferredValue has no fixed delay and adapts to the device, starting as soon as the urgent render finishes. It does not reduce network requests, so the two can complement each other.",
+      answer:
+        "Debouncing waits for a fixed time and can reduce work such as requests. useDeferredValue has no fixed delay and adapts to the device, starting as soon as the urgent render finishes. It does not reduce network requests, so the two can complement each other.",
     },
     {
       id: "udv-memo",
       question: "Why does useDeferredValue need memo to improve performance?",
-      answer: "During the urgent render, the deferred value is unchanged, but without memo, the child re-renders with its parent anyway. memo lets it skip because its prop is the same. Without that, the expensive work still happens on every keystroke.",
+      answer:
+        "During the urgent render, the deferred value is unchanged, but without memo, the child re-renders with its parent anyway. memo lets it skip because its prop is the same. Without that, the expensive work still happens on every keystroke.",
     },
     {
       id: "udv-suspense",
       question: "How does it interact with Suspense?",
-      answer: "If the background update suspends, users keep seeing the old content rather than the fallback, until the new data is ready. Comparing the value and the deferred value lets you indicate that the visible content is stale.",
+      answer:
+        "If the background update suspends, users keep seeing the old content rather than the fallback, until the new data is ready. Comparing the value and the deferred value lets you indicate that the visible content is stale.",
     },
     {
       id: "udv-vs-transition",
       question: "When would you choose useDeferredValue over useTransition?",
-      answer: "When you receive the value rather than controlling its setter, such as from a prop. useTransition wraps the state update itself and gives you isPending. Both produce non-blocking rendering, so it depends on what your code has access to.",
+      answer:
+        "When you receive the value rather than controlling its setter, such as from a prop. useTransition wraps the state update itself and gives you isPending. Both produce non-blocking rendering, so it depends on what your code has access to.",
     },
     {
       id: "udv-initial",
       question: "What does the initialValue parameter do?",
-      answer: "It is used only for the initial render. With it, React renders first with that value, then renders in the background with the actual one. Without it, the first render simply uses the value, because there is nothing previous to show.",
+      answer:
+        "It is used only for the initial render. With it, React renders first with that value, then renders in the background with the actual one. Without it, the first render simply uses the value, because there is nothing previous to show.",
     },
   ],
   takeaways: [
@@ -201,7 +241,8 @@ export default function SearchPage() {
     "With Suspense, it shows stale content instead of a fallback.",
   ],
   quickReview: {
-    definition: "useDeferredValue returns a value that can lag behind, with the update rendered in the background.",
+    definition:
+      "useDeferredValue returns a value that can lag behind, with the update rendered in the background.",
     keyPoints: [
       "Urgent updates go first, and the background render can restart.",
       "There is no delay to configure.",
@@ -215,19 +256,27 @@ export default function SearchPage() {
       language: "tsx",
       code: `const deferredQuery = useDeferredValue(query);
 const isStale = query !== deferredQuery;`,
-      typecheckContext: { before: `import { useDeferredValue } from "react";\nexport function useExample(query: string) {`, after: "return isStale ? deferredQuery : query;\n}" },
-      description: "Pass deferredQuery to the slow part, and use isStale to show that it is catching up.",
+      typecheckContext: {
+        before: `import { useDeferredValue } from "react";\nexport function useExample(query: string) {`,
+        after: "return isStale ? deferredQuery : query;\n}",
+      },
+      description:
+        "Pass deferredQuery to the slow part, and use isStale to show that it is catching up.",
     },
     commonMistakes: [
       "Skipping memo on the slow child.",
       "Treating it as a debounce for requests.",
       "Passing a new object on every render.",
     ],
-    interviewTrap: "“Does useDeferredValue make the slow component render faster?” No. It keeps the input responsive while the same work happens in the background.",
+    interviewTrap:
+      "“Does useDeferredValue make the slow component render faster?” No. It keeps the input responsive while the same work happens in the background.",
     takeaway: "Defer what can wait, memoize what is slow, and show when the content is stale.",
   },
   sources: [
-    { label: "useDeferredValue reference", href: "https://react.dev/reference/react/useDeferredValue" },
+    {
+      label: "useDeferredValue reference",
+      href: "https://react.dev/reference/react/useDeferredValue",
+    },
     { label: "useTransition reference", href: "https://react.dev/reference/react/useTransition" },
   ],
-};
+}

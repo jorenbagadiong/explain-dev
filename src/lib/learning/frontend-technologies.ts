@@ -1,31 +1,23 @@
-import { Accessibility, Atom, Braces, Code2, FileCode2, Gauge, PanelsTopLeft } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Accessibility, Atom, Braces, Code2, FileCode2, Gauge, PanelsTopLeft } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
 export type FrontendTechnologyId =
-  | "html-css"
-  | "javascript"
-  | "typescript"
-  | "react"
-  | "nextjs"
-  | "accessibility"
-  | "performance";
+  "html-css" | "javascript" | "typescript" | "react" | "nextjs" | "accessibility" | "performance"
 
 export type FrontendTechnology = {
-  id: FrontendTechnologyId;
-  name: string;
-  description: string;
-  icon: LucideIcon;
-} & (
-  | { status: "available"; href: string }
-  | { status: "coming-soon"; href?: never }
-);
+  id: FrontendTechnologyId
+  name: string
+  description: string
+  icon: LucideIcon
+} & ({ status: "available"; href: string } | { status: "coming-soon"; href?: never })
 
 // Only expose a route after its technology page has been implemented.
 export const frontendTechnologies: readonly FrontendTechnology[] = [
   {
     id: "html-css",
     name: "HTML & CSS",
-    description: "Structure web pages and shape their layout, presentation, and responsive behavior.",
+    description:
+      "Structure web pages and shape their layout, presentation, and responsive behavior.",
     icon: Code2,
     status: "coming-soon",
   },
@@ -39,7 +31,8 @@ export const frontendTechnologies: readonly FrontendTechnology[] = [
   {
     id: "typescript",
     name: "TypeScript",
-    description: "Describe data with types and build confidence as your JavaScript applications grow.",
+    description:
+      "Describe data with types and build confidence as your JavaScript applications grow.",
     icon: FileCode2,
     status: "coming-soon",
   },
@@ -54,22 +47,25 @@ export const frontendTechnologies: readonly FrontendTechnology[] = [
   {
     id: "nextjs",
     name: "Next.js",
-    description: "Explore routing, rendering, and the foundations of React applications with Next.js.",
+    description:
+      "Explore routing, rendering, and the foundations of React applications with Next.js.",
     icon: PanelsTopLeft,
     status: "coming-soon",
   },
   {
     id: "accessibility",
     name: "Web Accessibility",
-    description: "Make web experiences usable with keyboards, assistive technologies, and diverse access needs.",
+    description:
+      "Make web experiences usable with keyboards, assistive technologies, and diverse access needs.",
     icon: Accessibility,
     status: "coming-soon",
   },
   {
     id: "performance",
     name: "Frontend Performance",
-    description: "Understand how to measure and improve the speed and responsiveness of web interfaces.",
+    description:
+      "Understand how to measure and improve the speed and responsiveness of web interfaces.",
     icon: Gauge,
     status: "coming-soon",
   },
-];
+]

@@ -1,24 +1,38 @@
-import type { ArticleConceptVisual, ArticleHierarchyVisual, ArticleQuickReview, ArticleSection, ArticleSource, CodeExample, CommonMistake, ComparisonColumn, InterviewQuestion } from "./article-types";
+import type {
+  ArticleConceptVisual,
+  ArticleHierarchyVisual,
+  ArticleQuickReview,
+  ArticleSection,
+  ArticleSource,
+  CodeExample,
+  CommonMistake,
+  ComparisonColumn,
+  InterviewQuestion,
+} from "./article-types"
 
 interface ThinkingInDeclarativeUiArticle {
-  heading: string;
-  overview: ArticleSection;
-  imperativeVsDeclarative: ArticleSection & { comparison: readonly ComparisonColumn[]; imperativeExample: CodeExample; conclusion: string };
-  uiAsFunction: ArticleSection & { example: CodeExample };
-  uiStates: ArticleSection & { example: CodeExample };
-  stateDriven: ArticleSection;
-  conditional: ArticleSection & { patternsExample: CodeExample; formExample: CodeExample };
-  composition: ArticleSection & { example: CodeExample };
-  avoidingDom: ArticleSection & { comparison: readonly ComparisonColumn[] };
-  imperativeCode: ArticleSection & { useCases: readonly string[]; example: CodeExample };
-  mistakes: ArticleSection & { items: readonly CommonMistake[] };
-  interview: ArticleSection & { questions: readonly InterviewQuestion[] };
-  takeaways: ArticleSection & { items: readonly string[] };
-  quickReview: ArticleQuickReview;
-  imperativeVisual: ArticleConceptVisual;
-  visual: ArticleConceptVisual;
-  statesVisual: ArticleHierarchyVisual;
-  sources: readonly ArticleSource[];
+  heading: string
+  overview: ArticleSection
+  imperativeVsDeclarative: ArticleSection & {
+    comparison: readonly ComparisonColumn[]
+    imperativeExample: CodeExample
+    conclusion: string
+  }
+  uiAsFunction: ArticleSection & { example: CodeExample }
+  uiStates: ArticleSection & { example: CodeExample }
+  stateDriven: ArticleSection
+  conditional: ArticleSection & { patternsExample: CodeExample; formExample: CodeExample }
+  composition: ArticleSection & { example: CodeExample }
+  avoidingDom: ArticleSection & { comparison: readonly ComparisonColumn[] }
+  imperativeCode: ArticleSection & { useCases: readonly string[]; example: CodeExample }
+  mistakes: ArticleSection & { items: readonly CommonMistake[] }
+  interview: ArticleSection & { questions: readonly InterviewQuestion[] }
+  takeaways: ArticleSection & { items: readonly string[] }
+  quickReview: ArticleQuickReview
+  imperativeVisual: ArticleConceptVisual
+  visual: ArticleConceptVisual
+  statesVisual: ArticleHierarchyVisual
+  sources: readonly ArticleSource[]
 }
 
 // Educational content only: topic identity, summary, availability, and route
@@ -37,7 +51,9 @@ export const thinkingInDeclarativeUiArticle: ThinkingInDeclarativeUiArticle = {
   imperativeVsDeclarative: {
     id: "imperative-vs-declarative",
     heading: "Imperative versus declarative programming",
-    paragraphs: ["Take a small cart: one button adds an item, another clears the cart, and a status line reports the count. The two approaches organize that behavior differently."],
+    paragraphs: [
+      "Take a small cart: one button adds an item, another clears the cart, and a status line reports the count. The two approaches organize that behavior differently.",
+    ],
     comparison: [
       {
         id: "imperative",
@@ -82,9 +98,11 @@ if (cartStatus && addButton && clearButton) {
     clearButton.disabled = true;
   });
 }`,
-      description: "Every handler must remember every element that depends on the count. Add a third element, and both handlers need another line. Example 1 below implements the same behavior declaratively.",
+      description:
+        "Every handler must remember every element that depends on the count. Add a third element, and both handlers need another line. Example 1 below implements the same behavior declaratively.",
     },
-    conclusion: "JavaScript itself is not the limitation. You can write a vanilla function that rebuilds part of a page from data, and other UI tools use declarative templates too. The contrast is between two ways of organizing updates, not between React and JavaScript.",
+    conclusion:
+      "JavaScript itself is not the limitation. You can write a vanilla function that rebuilds part of a page from data, and other UI tools use declarative templates too. The contrast is between two ways of organizing updates, not between React and JavaScript.",
   },
   uiAsFunction: {
     id: "ui-as-a-function-of-state",
@@ -114,7 +132,8 @@ export default function CartCounter() {
     </section>
   );
 }`,
-      description: "Handlers only change the count. The status text and the disabled button are both described from that one value, so they cannot disagree. The functional update calculates from the latest pending count. In the Next.js App Router, a component using state also needs the \"use client\" directive at the top of its file.",
+      description:
+        'Handlers only change the count. The status text and the disabled button are both described from that one value, so they cannot disagree. The functional update calculates from the latest pending count. In the Next.js App Router, a component using state also needs the "use client" directive at the top of its file.',
     },
   },
   uiStates: {
@@ -179,7 +198,8 @@ export default function ReportPanel() {
     </section>
   );
 }`,
-      description: "The buttons stand in for a real request, so the example stays self-contained. TypeScript narrows state inside each case, and if you add a status without handling it, the declared return type makes the switch a compile error. isLoading is calculated during rendering rather than stored.",
+      description:
+        "The buttons stand in for a real request, so the example stays self-contained. TypeScript narrows state inside each case, and if you add a status without handling it, the declared return type makes the switch a compile error. isLoading is calculated during rendering rather than stored.",
     },
   },
   stateDriven: {
@@ -224,7 +244,8 @@ export default function Inbox({ isLoading, unreadCount }: InboxProps) {
     </section>
   );
 }`,
-      description: "Each pattern suits a different shape of condition. Choose whichever reads most clearly, because they all describe the same kind of result.",
+      description:
+        "Each pattern suits a different shape of condition. Choose whichever reads most clearly, because they all describe the same kind of result.",
     },
     formExample: {
       id: "form-feedback",
@@ -256,7 +277,8 @@ export default function EmailField() {
     </div>
   );
 }`,
-      description: "The input is controlled, so state always holds its value. hasError and the message are calculated from that value on each render, and nothing has to remember to update them. The label and description stay connected for assistive technology. This is a teaching check, not full email validation.",
+      description:
+        "The input is controlled, so state always holds its value. hasError and the message are calculated from that value on each render, and nothing has to remember to update them. The label and description stay connected for assistive technology. This is a teaching check, not full email validation.",
     },
   },
   composition: {
@@ -311,7 +333,8 @@ export default function TaskBoard() {
     </section>
   );
 }`,
-      description: "TaskBoard supplies the data, TaskList decides between the empty and filled views, and TaskRow describes one item. Each is typed and can be understood without reading the others.",
+      description:
+        "TaskBoard supplies the data, TaskList decides between the empty and filled views, and TaskRow describes one item. Each is typed and can be understood without reading the others.",
     },
   },
   avoidingDom: {
@@ -374,18 +397,22 @@ export default function SearchBox() {
     </div>
   );
 }`,
-      description: "React still describes the input and the button. The single imperative call happens in response to a click and changes nothing React renders.",
+      description:
+        "React still describes the input and the button. The single imperative call happens in response to a click and changes nothing React renders.",
     },
   },
   mistakes: {
     id: "common-mistakes",
     heading: "Common mistakes",
-    paragraphs: ["Most of these come from keeping imperative habits, or from storing something that should be described."],
+    paragraphs: [
+      "Most of these come from keeping imperative habits, or from storing something that should be described.",
+    ],
     items: [
       {
         id: "modifying-react-dom",
         heading: "Directly modifying React-managed DOM unnecessarily",
-        problem: "Reaching for querySelector feels direct, on the assumption that the DOM is yours to edit. React does not see that change, so its next commit can overwrite it, and removing a node it still manages can crash a later update.",
+        problem:
+          "Reaching for querySelector feels direct, on the assumption that the DOM is yours to edit. React does not see that change, so its next commit can overwrite it, and removing a node it still manages can crash a later update.",
         correction: "Change state, and let the output describe the result.",
         examples: [
           {
@@ -411,14 +438,16 @@ export default function SavedNotice() {
     </p>
   );
 }`,
-            description: "Dismissing is a state change, so React removes the paragraph itself and stays consistent with the page.",
+            description:
+              "Dismissing is a state change, so React removes the paragraph itself and stays consistent with the page.",
           },
         ],
       },
       {
         id: "mutating-state",
         heading: "Mutating state",
-        problem: "Pushing to an array seems simpler than copying it. But passing that same array to the setter gives React an identical reference. Under its Object.is comparison React can treat that as no change and skip the render, leaving the screen stale.",
+        problem:
+          "Pushing to an array seems simpler than copying it. But passing that same array to the setter gives React an identical reference. Under its Object.is comparison React can treat that as no change and skip the render, leaving the screen stale.",
         correction: "Treat state as read-only, and pass a new object or array to the setter.",
         examples: [
           {
@@ -448,20 +477,24 @@ export default function TagList() {
     </div>
   );
 }`,
-            description: "The spread creates a new array, so React sees a changed value and renders the update.",
+            description:
+              "The spread creates a new array, so React sees a changed value and renders the update.",
           },
         ],
       },
       {
         id: "render-equals-dom-update",
         heading: "Treating rendering as the same thing as DOM updates",
-        problem: "If every render seems to mean a DOM update, you may try to prevent renders that were never a problem, or expect the screen to change just because a component ran. Rendering only calculates a result, and committing is the later step that may change nothing.",
-        correction: "Think of them as two steps. To debug the screen, check what the render produced. To investigate performance, measure before optimizing.",
+        problem:
+          "If every render seems to mean a DOM update, you may try to prevent renders that were never a problem, or expect the screen to change just because a component ran. Rendering only calculates a result, and committing is the later step that may change nothing.",
+        correction:
+          "Think of them as two steps. To debug the screen, check what the render produced. To investigate performance, measure before optimizing.",
       },
       {
         id: "redundant-state",
         heading: "Creating redundant state",
-        problem: "Storing a value you could calculate seems to make it easy to read, but now two values must stay in sync. Each handler has to remember both, and a missed update shows stale data.",
+        problem:
+          "Storing a value you could calculate seems to make it easy to read, but now two values must stay in sync. Each handler has to remember both, and a missed update shows stale data.",
         correction: "Keep the minimal state, and calculate everything else during rendering.",
         examples: [
           {
@@ -486,15 +519,18 @@ export default function PriceSummary() {
     </div>
   );
 }`,
-            description: "total is recalculated from quantity on every render, so it cannot fall out of date.",
+            description:
+              "total is recalculated from quantity on every render, so it cannot fall out of date.",
           },
         ],
       },
       {
         id: "effects-for-calculations",
         heading: "Using Effects for calculations that belong in rendering",
-        problem: "An Effect can look like the place to respond when something changes. But for a calculation, React first renders and commits the stale value, then runs the Effect, whose state update causes another render. That is extra work and a stale intermediate result.",
-        correction: "Calculate during rendering. Keep Effects for synchronizing with systems outside React.",
+        problem:
+          "An Effect can look like the place to respond when something changes. But for a calculation, React first renders and commits the stale value, then runs the Effect, whose state update causes another render. That is extra work and a stale intermediate result.",
+        correction:
+          "Calculate during rendering. Keep Effects for synchronizing with systems outside React.",
         examples: [
           {
             id: "filter-during-render",
@@ -525,15 +561,18 @@ export default function LessonSearch() {
     </div>
   );
 }`,
-            description: "The results are ready within the same render as the new query, so there is no intermediate commit.",
+            description:
+              "The results are ready within the same render as the new query, so there is no intermediate commit.",
           },
         ],
       },
       {
         id: "contradictory-booleans",
         heading: "Representing mutually exclusive states with contradictory booleans",
-        problem: "Adding one more boolean for each new situation feels harmless. But isSending and isSent can both be true if a single update is missed, and the UI then has no sensible way to describe that combination.",
-        correction: "Use one status value that can hold only valid states, and calculate any convenient booleans from it.",
+        problem:
+          "Adding one more boolean for each new situation feels harmless. But isSending and isSent can both be true if a single update is missed, and the UI then has no sensible way to describe that combination.",
+        correction:
+          "Use one status value that can hold only valid states, and calculate any convenient booleans from it.",
         examples: [
           {
             id: "single-status",
@@ -551,82 +590,99 @@ export default function SendButton({ status }: { status: SendStatus }) {
     </button>
   );
 }`,
-            description: "Only three states can exist, and isSending is calculated, so it can never disagree with status.",
+            description:
+              "Only three states can exist, and isSending is calculated, so it can never disagree with status.",
           },
         ],
       },
       {
         id: "never-imperative",
         heading: "Assuming declarative React means imperative browser APIs are never needed",
-        problem: "Taking declarative as an absolute rule leads to awkward workarounds, such as storing focus in state and hoping something reacts to it. Focus, scrolling, measurement, and third-party widgets all need direct calls.",
-        correction: "Describe what React renders, and use refs and Effects for the rest. The focus example above shows how small that imperative part can be.",
+        problem:
+          "Taking declarative as an absolute rule leads to awkward workarounds, such as storing focus in state and hoping something reacts to it. Focus, scrolling, measurement, and third-party widgets all need direct calls.",
+        correction:
+          "Describe what React renders, and use refs and Effects for the rest. The focus example above shows how small that imperative part can be.",
       },
     ],
   },
   interview: {
     id: "interview-questions",
     heading: "Interview questions",
-    paragraphs: ["Try each answer aloud before opening it. These are common topics to practice, not questions confirmed to come from any particular employer."],
+    paragraphs: [
+      "Try each answer aloud before opening it. These are common topics to practice, not questions confirmed to come from any particular employer.",
+    ],
     questions: [
       {
         id: "what-is-declarative-ui",
         question: "What is declarative UI?",
-        answer: "You describe what the interface should look like for a given state, rather than the steps to change it. In React, a component returns that description from its props and state, and React works out the DOM updates.",
+        answer:
+          "You describe what the interface should look like for a given state, rather than the steps to change it. In React, a component returns that description from its props and state, and React works out the DOM updates.",
       },
       {
         id: "declarative-vs-imperative",
         question: "How does declarative programming differ from imperative programming?",
-        answer: "Imperative code specifies how: locate this element, then change it. Declarative code specifies what: the result you want. Imperative steps still exist in a declarative system, but they sit behind an abstraction, so you maintain a description instead of every transition between screens.",
+        answer:
+          "Imperative code specifies how: locate this element, then change it. Declarative code specifies what: the result you want. Imperative steps still exist in a declarative system, but they sit behind an abstraction, so you maintain a description instead of every transition between screens.",
       },
       {
         id: "why-react-declarative",
         question: "Why is React described as declarative?",
-        answer: "Because components return a description of the UI, not DOM instructions. When state changes, you do not write the update path. React renders the new description, compares it with the previous result, and commits the differences. You can still write imperative code in handlers and Effects.",
+        answer:
+          "Because components return a description of the UI, not DOM instructions. When state changes, you do not write the update path. React renders the new description, compares it with the previous result, and commits the differences. You can still write imperative code in handlers and Effects.",
       },
       {
         id: "ui-function",
         question: "What does UI = f(state, props) mean?",
-        answer: "It is a mental model: the interface is the result of applying a component to its current inputs. It is not a literal API, and context is also an input. It is useful because it points debugging at the inputs and encourages components that stay pure.",
+        answer:
+          "It is a mental model: the interface is the result of applying a component to its current inputs. It is not a literal API, and context is also an input. It is useful because it points debugging at the inputs and encourages components that stay pure.",
       },
       {
         id: "how-dom-updates",
         question: "How does React update the DOM?",
-        answer: "A state update queues a render. React calls the affected components, compares the output with the previous result, and in the commit phase applies only the DOM operations needed. The browser then paints. On the initial render, React creates the nodes and adds them to the page.",
+        answer:
+          "A state update queues a render. React calls the affected components, compares the output with the previous result, and in the commit phase applies only the DOM operations needed. The browser then paints. On the initial render, React creates the nodes and adds them to the page.",
       },
       {
         id: "render-causes",
         question: "What causes a component to render?",
-        answer: "The initial render, a state update in the component or an ancestor, or a change to a context value it reads. By default, a parent rendering also renders its children, even when their props are unchanged, unless an optimization such as memo applies.",
+        answer:
+          "The initial render, a state update in the component or an ancestor, or a change to a context value it reads. By default, a parent rendering also renders its children, even when their props are unchanged, unless an optimization such as memo applies.",
       },
       {
         id: "why-pure",
         question: "Why should rendering remain pure?",
-        answer: "React decides when and how often to call components, and Strict Mode calls them twice in development. A component that changes outside values while rendering can give different results between calls and cause bugs that are hard to trace. Side effects belong in event handlers or Effects.",
+        answer:
+          "React decides when and how often to call components, and Strict Mode calls them twice in development. A component that changes outside values while rendering can give different results between calls and cause bugs that are hard to trace. Side effects belong in event handlers or Effects.",
       },
       {
         id: "avoid-dom",
         question: "When should you avoid direct DOM manipulation?",
-        answer: "When the node is managed by React and the change could be expressed through state or props, such as text, classes, or adding and removing elements. React does not know about manual changes, so a later commit can overwrite them, and removing a managed node can cause a crash.",
+        answer:
+          "When the node is managed by React and the change could be expressed through state or props, such as text, classes, or adding and removing elements. React does not know about manual changes, so a later commit can overwrite them, and removing a managed node can cause a crash.",
       },
       {
         id: "imperative-appropriate",
         question: "When is imperative code appropriate in React?",
-        answer: "For things that are commands rather than descriptions: focusing an input, scrolling, measuring, or controlling a third-party widget. I would use a ref to reach the node, call it from an event handler when a user action caused it, and use an Effect with cleanup to synchronize with an external system.",
+        answer:
+          "For things that are commands rather than descriptions: focusing an input, scrolling, measuring, or controlling a third-party widget. I would use a ref to reach the node, call it from an event handler when a user action caused it, and use an Effect with cleanup to synchronize with an external system.",
       },
       {
         id: "model-request-states",
         question: "How would you model loading, success, and error states?",
-        answer: "With one status value instead of independent booleans, because booleans allow impossible combinations such as loading and failed together. In TypeScript I would use a discriminated union, so data exists only on success and a reason only on error, then render each case.",
+        answer:
+          "With one status value instead of independent booleans, because booleans allow impossible combinations such as loading and failed together. In TypeScript I would use a discriminated union, so data exists only on success and a reason only on error, then render each case.",
       },
       {
         id: "render-vs-commit",
         question: "What is the difference between rendering and committing?",
-        answer: "Rendering is React calling components to calculate the UI, and it should have no side effects. Committing is when React applies the resulting changes to the DOM. If the output is the same as before, a render can complete with no DOM changes.",
+        answer:
+          "Rendering is React calling components to calculate the UI, and it should have no side effects. Committing is when React applies the resulting changes to the DOM. If the output is the same as before, a render can complete with no DOM changes.",
       },
       {
         id: "derived-values",
         question: "Why should derived values usually be calculated during rendering?",
-        answer: "It keeps one source of truth, so the value cannot fall out of sync. Storing it and updating it from an Effect is also slower, because React commits a stale result and then renders again. If the calculation is genuinely expensive, useMemo can cache it.",
+        answer:
+          "It keeps one source of truth, so the value cannot fall out of sync. Storing it and updating it from an Effect is also slower, because React commits a stale result and then renders again. If the calculation is genuinely expensive, useMemo can cache it.",
       },
     ],
   },
@@ -645,7 +701,8 @@ export default function SendButton({ status }: { status: SendStatus }) {
     ],
   },
   quickReview: {
-    definition: "Declarative UI means writing what the screen should show for the current data, instead of the DOM steps to get it there.",
+    definition:
+      "Declarative UI means writing what the screen should show for the current data, instead of the DOM steps to get it there.",
     keyPoints: [
       "Components return a description of the UI from their props and state.",
       "Handlers update state; React renders, compares, and commits the necessary DOM changes.",
@@ -668,23 +725,34 @@ const labels: Record<Status, string> = {
 export default function SaveLabel({ status }: { status: Status }) {
   return <p>{labels[status]}</p>;
 }`,
-      description: "The output follows directly from the input, and Record requires a label for every status.",
+      description:
+        "The output follows directly from the input, and Record requires a label for every status.",
     },
     commonMistakes: [
       "Editing React-managed DOM directly, so React’s result and the page disagree.",
       "Mutating state, or storing values that could be calculated.",
       "Using an Effect to calculate something that belongs in rendering.",
     ],
-    interviewTrap: "“Does declarative React mean you should never interact with the DOM?” No. Imperative DOM operations are appropriate for focus, scrolling, and integrations, but React-managed UI should generally be expressed through state and props.",
-    takeaway: "Fix the state and the description, and the screen follows. Reach for the DOM only for what cannot be described.",
+    interviewTrap:
+      "“Does declarative React mean you should never interact with the DOM?” No. Imperative DOM operations are appropriate for focus, scrolling, and integrations, but React-managed UI should generally be expressed through state and props.",
+    takeaway:
+      "Fix the state and the description, and the screen follows. Reach for the DOM only for what cannot be described.",
   },
   imperativeVisual: {
     heading: "Imperative flow",
     context: "Your code carries the event all the way to the DOM.",
     steps: [
       { id: "event", title: "Event", description: "A user clicks a button." },
-      { id: "find-element", title: "Find element", description: "Your handler locates each affected DOM node." },
-      { id: "change-dom", title: "Change DOM", description: "Your handler changes each node itself." },
+      {
+        id: "find-element",
+        title: "Find element",
+        description: "Your handler locates each affected DOM node.",
+      },
+      {
+        id: "change-dom",
+        title: "Change DOM",
+        description: "Your handler changes each node itself.",
+      },
     ],
     note: "This is a simplified conceptual flow. Every element that depends on the event needs its own update.",
   },
@@ -693,15 +761,28 @@ export default function SaveLabel({ status }: { status: Status }) {
     context: "Your code stops at the state update, and React carries out the rest.",
     steps: [
       { id: "event", title: "Event", description: "A user clicks a button." },
-      { id: "update-state", title: "Update state", description: "Your handler requests the next value." },
-      { id: "render-ui", title: "Render UI", description: "React calls your components to calculate the new description." },
-      { id: "commit-changes", title: "Commit necessary DOM changes", description: "React applies only what differs, which may be nothing." },
+      {
+        id: "update-state",
+        title: "Update state",
+        description: "Your handler requests the next value.",
+      },
+      {
+        id: "render-ui",
+        title: "Render UI",
+        description: "React calls your components to calculate the new description.",
+      },
+      {
+        id: "commit-changes",
+        title: "Commit necessary DOM changes",
+        description: "React applies only what differs, which may be nothing.",
+      },
     ],
     note: "This is a simplified conceptual flow. It leaves out details such as batching, and the DOM still changes through imperative operations inside React.",
   },
   statesVisual: {
     heading: "A state-driven interface",
-    context: "Each state maps to its own interface. Indentation shows which state can follow which.",
+    context:
+      "Each state maps to its own interface. Indentation shows which state can follow which.",
     root: {
       id: "idle",
       title: "Idle",
@@ -712,8 +793,16 @@ export default function SaveLabel({ status }: { status: Status }) {
           title: "Loading",
           description: "A request is in progress. Show progress and prevent a duplicate request.",
           children: [
-            { id: "success", title: "Success", description: "One possible outcome. Show the result." },
-            { id: "error", title: "Error", description: "The other possible outcome. Explain what went wrong." },
+            {
+              id: "success",
+              title: "Success",
+              description: "One possible outcome. Show the result.",
+            },
+            {
+              id: "error",
+              title: "Error",
+              description: "The other possible outcome. Explain what went wrong.",
+            },
           ],
         },
       ],
@@ -726,9 +815,15 @@ export default function SaveLabel({ status }: { status: Status }) {
     { label: "State as a Snapshot", href: "https://react.dev/learn/state-as-a-snapshot" },
     { label: "Render and Commit", href: "https://react.dev/learn/render-and-commit" },
     { label: "Conditional Rendering", href: "https://react.dev/learn/conditional-rendering" },
-    { label: "Choosing the State Structure", href: "https://react.dev/learn/choosing-the-state-structure" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "Choosing the State Structure",
+      href: "https://react.dev/learn/choosing-the-state-structure",
+    },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
     { label: "useState reference", href: "https://react.dev/reference/react/useState" },
     { label: "useEffect reference", href: "https://react.dev/reference/react/useEffect" },
   ],
-};
+}

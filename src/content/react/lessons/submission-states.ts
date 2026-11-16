@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -23,8 +23,16 @@ export const lesson: LessonArticle = {
               title: "Submitting",
               description: "Show progress, and prevent a duplicate submission.",
               children: [
-                { id: "success", title: "Success", description: "Confirm the result, or show what comes next." },
-                { id: "error", title: "Error", description: "Explain what went wrong, keep the input, and allow a retry." },
+                {
+                  id: "success",
+                  title: "Success",
+                  description: "Confirm the result, or show what comes next.",
+                },
+                {
+                  id: "error",
+                  title: "Error",
+                  description: "Explain what went wrong, keep the input, and allow a retry.",
+                },
               ],
             },
           ],
@@ -42,15 +50,24 @@ export const lesson: LessonArticle = {
         {
           id: "form-status",
           title: "useFormStatus",
-          items: ["In a child of the form.", "Comes from react-dom.", "Ideal for reusable submit buttons."],
+          items: [
+            "In a child of the form.",
+            "Comes from react-dom.",
+            "Ideal for reusable submit buttons.",
+          ],
         },
         {
           id: "action-state",
           title: "useActionState",
-          items: ["In the component owning the form.", "Also holds the Action’s result.", "Ideal when you also need errors."],
+          items: [
+            "In the component owning the form.",
+            "Also holds the Action’s result.",
+            "Ideal when you also need errors.",
+          ],
         },
       ],
-      closing: "useTransition gives isPending for Actions started from something other than a form, and a plain status state works in any React version.",
+      closing:
+        "useTransition gives isPending for Actions started from something other than a form, and a plain status state works in any React version.",
       examples: [
         {
           id: "submit-button-status",
@@ -86,7 +103,8 @@ export default function ProfileForm() {
     </form>
   );
 }`,
-          description: "The button works in any form with no props for status. The label changes, so progress is not conveyed by appearance alone.",
+          description:
+            "The button works in any form with no props for status. The label changes, so progress is not conveyed by appearance alone.",
         },
       ],
     },
@@ -140,7 +158,8 @@ export default function NoteForm() {
     </form>
   );
 }`,
-          description: "The paragraph is always rendered, so changes to its text are announced. Here, aria-disabled keeps the button focusable, although dispatches are queued rather than dropped, so a repeat would still run. If that matters, also guard against it.",
+          description:
+            "The paragraph is always rendered, so changes to its text are announced. Here, aria-disabled keeps the button focusable, although dispatches are queued rather than dropped, so a repeat would still run. If that matters, also guard against it.",
         },
       ],
     },
@@ -156,31 +175,36 @@ export default function NoteForm() {
     {
       id: "no-feedback",
       heading: "Showing no feedback at all",
-      problem: "A form that gives no sign of submitting looks broken on a slow connection. People press again, which can create duplicates, or they leave the page and lose their work.",
+      problem:
+        "A form that gives no sign of submitting looks broken on a slow connection. People press again, which can create duplicates, or they leave the page and lose their work.",
       correction: "Change the button’s text and show progress as soon as submission starts.",
     },
     {
       id: "booleans-status",
       heading: "Tracking status with several booleans",
-      problem: "isSubmitting, isSuccess, and isError can disagree, for example after a forgotten reset, and the page then shows a spinner and a success message at the same time.",
+      problem:
+        "isSubmitting, isSuccess, and isError can disagree, for example after a forgotten reset, and the page then shows a spinner and a success message at the same time.",
       correction: "Use one status value, or the results from useActionState.",
     },
     {
       id: "form-status-wrong-place",
       heading: "Reading useFormStatus in the form’s own component",
-      problem: "Calling it in the component that renders the form gives pending false forever, because it only reads a parent form. The button never shows progress, with no error to explain why.",
+      problem:
+        "Calling it in the component that renders the form gives pending false forever, because it only reads a parent form. The button never shows progress, with no error to explain why.",
       correction: "Put the call in a child component rendered inside the form.",
     },
     {
       id: "spinner-only",
       heading: "Using only a visual spinner",
-      problem: "An animated icon gives no information to assistive technology and may be missed by others. If the icon also replaces the button’s text, the button has no accessible name while it is pending.",
+      problem:
+        "An animated icon gives no information to assistive technology and may be missed by others. If the icon also replaces the button’s text, the button has no accessible name while it is pending.",
       correction: "Keep a text label, and announce status changes through a live region.",
     },
     {
       id: "clearing-on-error",
       heading: "Clearing the form when the request fails",
-      problem: "Resetting fields before knowing the result means a failed request loses the user’s work. Having to retype a long message because of a brief network error is a good reason to give up.",
+      problem:
+        "Resetting fields before knowing the result means a failed request loses the user’s work. Having to retype a long message because of a brief network error is a good reason to give up.",
       correction: "Keep the values until success, and give a clear way to retry.",
     },
   ],
@@ -188,27 +212,32 @@ export default function NoteForm() {
     {
       id: "ss-how",
       question: "How do you show a pending state on a form in React 19?",
-      answer: "For a child inside the form, use useFormStatus, which comes from react-dom. For the component owning the form, useActionState gives isPending as well as the result. For Actions started elsewhere, useTransition provides isPending too.",
+      answer:
+        "For a child inside the form, use useFormStatus, which comes from react-dom. For the component owning the form, useActionState gives isPending as well as the result. For Actions started elsewhere, useTransition provides isPending too.",
     },
     {
       id: "ss-duplicate",
       question: "How do you prevent double submission?",
-      answer: "On the client, disable or guard the submit control while pending. That only reduces accidental repeats, so for operations where a duplicate is harmful, the server must also protect itself, such as with an idempotency key.",
+      answer:
+        "On the client, disable or guard the submit control while pending. That only reduces accidental repeats, so for operations where a duplicate is harmful, the server must also protect itself, such as with an idempotency key.",
     },
     {
       id: "ss-a11y",
       question: "How do you make submission status accessible?",
-      answer: "Use text rather than only a spinner, and announce changes with a live region that stays mounted. Keep focus somewhere sensible, since disabling a focused button can lose it, and aria-disabled is an option when focus must stay.",
+      answer:
+        "Use text rather than only a spinner, and announce changes with a live region that stays mounted. Keep focus somewhere sensible, since disabling a focused button can lose it, and aria-disabled is an option when focus must stay.",
     },
     {
       id: "ss-status-shape",
       question: "How would you model submission state?",
-      answer: "With a single status value, such as idle, submitting, success, or error, instead of several booleans that could disagree. Anything else, such as whether the button is disabled, is calculated from it, so impossible combinations cannot occur.",
+      answer:
+        "With a single status value, such as idle, submitting, success, or error, instead of several booleans that could disagree. Anything else, such as whether the button is disabled, is calculated from it, so impossible combinations cannot occur.",
     },
     {
       id: "ss-errors",
       question: "What should happen to the form when a submission fails?",
-      answer: "Keep what the user typed, explain what went wrong in plain language, and make retrying easy. Return expected failures as state rather than throwing, so the form stays on screen rather than being replaced by an Error Boundary’s fallback.",
+      answer:
+        "Keep what the user typed, explain what went wrong in plain language, and make retrying easy. Return expected failures as state rather than throwing, so the form stays on screen rather than being replaced by an Error Boundary’s fallback.",
     },
   ],
   takeaways: [
@@ -218,7 +247,8 @@ export default function NoteForm() {
     "Announce results with text, and keep the user’s input on failure.",
   ],
   quickReview: {
-    definition: "Pending and submission states communicate what a form is doing, from typing through submitting to success or error.",
+    definition:
+      "Pending and submission states communicate what a form is doing, from typing through submitting to success or error.",
     keyPoints: [
       "useFormStatus works in children of the form.",
       "useActionState works in the form’s owner.",
@@ -246,13 +276,20 @@ export default function Save() {
       "Tracking status with several booleans.",
       "Clearing the fields when a request fails.",
     ],
-    interviewTrap: "“Does disabling the button fully prevent duplicate orders?” No. It reduces accidents, while the server has to handle repeats for anything that matters.",
+    interviewTrap:
+      "“Does disabling the button fully prevent duplicate orders?” No. It reduces accidents, while the server has to handle repeats for anything that matters.",
     takeaway: "Treat every submission as a small state machine, and show each state clearly.",
   },
   sources: [
-    { label: "useFormStatus reference", href: "https://react.dev/reference/react-dom/hooks/useFormStatus" },
+    {
+      label: "useFormStatus reference",
+      href: "https://react.dev/reference/react-dom/hooks/useFormStatus",
+    },
     { label: "useActionState reference", href: "https://react.dev/reference/react/useActionState" },
-    { label: "Reacting to Input with State", href: "https://react.dev/learn/reacting-to-input-with-state" },
+    {
+      label: "Reacting to Input with State",
+      href: "https://react.dev/learn/reacting-to-input-with-state",
+    },
     { label: "W3C: Forms tutorial", href: "https://www.w3.org/WAI/tutorials/forms/" },
   ],
-};
+}

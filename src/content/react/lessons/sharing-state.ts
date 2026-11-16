@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -20,14 +20,23 @@ export const lesson: LessonArticle = {
       ],
       visual: {
         heading: "One owner, several readers",
-        context: "SearchPage owns the query. Its children receive what they need through props, and indentation shows which component renders which.",
+        context:
+          "SearchPage owns the query. Its children receive what they need through props, and indentation shows which component renders which.",
         root: {
           id: "search-page",
           title: "SearchPage",
           description: "Owns the query state, the source of truth.",
           children: [
-            { id: "search-input", title: "SearchInput", description: "Receives the query and a handler to change it." },
-            { id: "results-list", title: "ResultsList", description: "Receives the query, and shows the matching results." },
+            {
+              id: "search-input",
+              title: "SearchInput",
+              description: "Receives the query and a handler to change it.",
+            },
+            {
+              id: "results-list",
+              title: "ResultsList",
+              description: "Receives the query, and shows the matching results.",
+            },
           ],
         },
         note: "Data flows down as props, and changes travel back up through the handler the parent passed down.",
@@ -80,7 +89,8 @@ export default function SearchPage() {
     </>
   );
 }`,
-          description: "Typing updates the parent’s state, which re-renders both children with the new query. The results are calculated rather than stored.",
+          description:
+            "Typing updates the parent’s state, which re-renders both children with the new query. The results are calculated rather than stored.",
         },
       ],
     },
@@ -95,12 +105,20 @@ export default function SearchPage() {
         {
           id: "keep-local",
           title: "Keep it local when",
-          items: ["Only one component reads it.", "It describes transient UI, such as hover or a draft.", "Resetting it on unmount is fine."],
+          items: [
+            "Only one component reads it.",
+            "It describes transient UI, such as hover or a draft.",
+            "Resetting it on unmount is fine.",
+          ],
         },
         {
           id: "move-up",
           title: "Move it up when",
-          items: ["Two or more components read or change it.", "A sibling’s output depends on it.", "It must outlive the component that displays it."],
+          items: [
+            "Two or more components read or change it.",
+            "A sibling’s output depends on it.",
+            "It must outlive the component that displays it.",
+          ],
         },
       ],
     },
@@ -109,47 +127,57 @@ export default function SearchPage() {
     {
       id: "syncing-with-effects",
       heading: "Keeping two copies in sync with Effects",
-      problem: "Each component holds its own copy, and an Effect copies changes across. It seems to work, but there is an extra render with stale values, and the copies can fall out of step or even trigger each other in a loop.",
+      problem:
+        "Each component holds its own copy, and an Effect copies changes across. It seems to work, but there is an extra render with stale values, and the copies can fall out of step or even trigger each other in a loop.",
       correction: "Remove the duplicates, and put one copy in a common parent.",
     },
     {
       id: "everything-global",
       heading: "Moving all state to the top of the app",
-      problem: "A single global store seems to end every sharing problem. But state unrelated to most of the tree then re-renders far more than needed, and local concerns such as a dropdown’s open flag become everyone’s concern.",
-      correction: "Place each piece of state at the lowest common parent of the components that use it.",
+      problem:
+        "A single global store seems to end every sharing problem. But state unrelated to most of the tree then re-renders far more than needed, and local concerns such as a dropdown’s open flag become everyone’s concern.",
+      correction:
+        "Place each piece of state at the lowest common parent of the components that use it.",
     },
     {
       id: "copying-into-child",
       heading: "Copying a prop into a child’s state",
-      problem: "A child initializing its own state from a prop stops following the parent after the first render. The screen then shows two different values for what should be one fact.",
-      correction: "Read the prop directly. If the child must edit a draft, make that explicit and decide how it resets.",
+      problem:
+        "A child initializing its own state from a prop stops following the parent after the first render. The screen then shows two different values for what should be one fact.",
+      correction:
+        "Read the prop directly. If the child must edit a draft, make that explicit and decide how it resets.",
     },
   ],
   interview: [
     {
       id: "single-source",
       question: "What does single source of truth mean in React?",
-      answer: "Each piece of information has one component that owns it, and others read it through props or calculate from it. It does not mean one global store. It means no duplicates that have to be kept in sync.",
+      answer:
+        "Each piece of information has one component that owns it, and others read it through props or calculate from it. It does not mean one global store. It means no duplicates that have to be kept in sync.",
     },
     {
       id: "sibling-communication",
       question: "How do two sibling components share data?",
-      answer: "Move the state to their closest common parent. The parent passes the value down to both and passes a handler to whichever one changes it. Siblings never talk to each other directly, which keeps the data flow easy to trace.",
+      answer:
+        "Move the state to their closest common parent. The parent passes the value down to both and passes a handler to whichever one changes it. Siblings never talk to each other directly, which keeps the data flow easy to trace.",
     },
     {
       id: "where-to-put",
       question: "How do you decide where a piece of state should live?",
-      answer: "List every component that renders from it, then find their closest common parent. Place the state there. If that placement forces passing through many layers, composition or context might help, but I would start with the simplest option.",
+      answer:
+        "List every component that renders from it, then find their closest common parent. Place the state there. If that placement forces passing through many layers, composition or context might help, but I would start with the simplest option.",
     },
     {
       id: "low-as-possible",
       question: "Why keep state as low in the tree as possible?",
-      answer: "An update re-renders the owner and, by default, everything inside it. Keeping state close to where it is used limits that work and also keeps unrelated components from knowing about it, which makes each one easier to change.",
+      answer:
+        "An update re-renders the owner and, by default, everything inside it. Keeping state close to where it is used limits that work and also keeps unrelated components from knowing about it, which makes each one easier to change.",
     },
     {
       id: "avoid-effect-sync",
       question: "Why is syncing two state variables with an Effect a problem?",
-      answer: "The Effect runs after a commit, so the UI first renders with mismatched values and then renders again. It is extra work, and the sync logic can miss cases. A single source of truth makes the problem disappear rather than managing it.",
+      answer:
+        "The Effect runs after a commit, so the UI first renders with mismatched values and then renders again. It is extra work, and the sync logic can miss cases. A single source of truth makes the problem disappear rather than managing it.",
     },
   ],
   takeaways: [
@@ -159,7 +187,8 @@ export default function SearchPage() {
     "Avoid duplicating state and syncing it with Effects.",
   ],
   quickReview: {
-    definition: "Components share state by having their closest common parent own it and pass it down.",
+    definition:
+      "Components share state by having their closest common parent own it and pass it down.",
     keyPoints: [
       "One owner for each fact, though not one global place.",
       "Values flow down, and changes go up through handlers.",
@@ -196,12 +225,19 @@ export default function Parent() {
       "Moving everything to a global store by default.",
       "Copying a prop into a child’s state.",
     ],
-    interviewTrap: "“Does single source of truth mean one store for the app?” No. It means each fact has one owner, and those owners live throughout the tree.",
+    interviewTrap:
+      "“Does single source of truth mean one store for the app?” No. It means each fact has one owner, and those owners live throughout the tree.",
     takeaway: "Do not synchronize copies. Remove them, and give the fact one home.",
   },
   sources: [
-    { label: "Sharing State Between Components", href: "https://react.dev/learn/sharing-state-between-components" },
+    {
+      label: "Sharing State Between Components",
+      href: "https://react.dev/learn/sharing-state-between-components",
+    },
     { label: "Thinking in React", href: "https://react.dev/learn/thinking-in-react" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
   ],
-};
+}

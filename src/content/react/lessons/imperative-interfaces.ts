@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -14,12 +14,20 @@ export const lesson: LessonArticle = {
         {
           id: "declarative",
           title: "Declarative prop",
-          items: ["<Modal isOpen={isOpen} />", "State describes the result.", "Easy to test and to reason about."],
+          items: [
+            "<Modal isOpen={isOpen} />",
+            "State describes the result.",
+            "Easy to test and to reason about.",
+          ],
         },
         {
           id: "imperative",
           title: "Imperative method",
-          items: ["modalRef.current.open()", "Calls cause the result.", "The current state lives inside the child."],
+          items: [
+            "modalRef.current.open()",
+            "Calls cause the result.",
+            "The current state lives inside the child.",
+          ],
         },
       ],
     },
@@ -81,7 +89,8 @@ export default function Lesson() {
     </>
   );
 }`,
-          description: "The parent asks for an outcome and never sees the video element. Restarting is a true command, since no prop can express it.",
+          description:
+            "The parent asks for an outcome and never sees the video element. Restarting is a true command, since no prop can express it.",
         },
       ],
     },
@@ -115,7 +124,8 @@ export default function VideoPlayer({ src, isPlaying }: { src: string; isPlaying
 
   return <video ref={videoRef} src={src} controls />;
 }`,
-          description: "The parent only sets isPlaying, and the Effect handles the imperative play and pause. Whether the video plays is now readable from state.",
+          description:
+            "The parent only sets isPlaying, and the Effect handles the imperative play and pause. Whether the video plays is now readable from state.",
         },
       ],
     },
@@ -124,25 +134,29 @@ export default function VideoPlayer({ src, isPlaying }: { src: string; isPlaying
     {
       id: "state-in-handle",
       heading: "Exposing state changes as methods",
-      problem: "Methods such as open, close, and setValue make the parent issue commands while the real state lives in the child. The parent has to track what it asked for, and it can drift from what actually happened.",
+      problem:
+        "Methods such as open, close, and setValue make the parent issue commands while the real state lives in the child. The parent has to track what it asked for, and it can drift from what actually happened.",
       correction: "Use props for anything that describes what should be on screen.",
     },
     {
       id: "leaking-node",
       heading: "Exposing the whole DOM node when a little is needed",
-      problem: "Forwarding the ref directly lets callers do anything to the node. Soon they depend on its structure, and a markup change in your component breaks code in another part of the app.",
+      problem:
+        "Forwarding the ref directly lets callers do anything to the node. Soon they depend on its structure, and a markup change in your component breaks code in another part of the app.",
       correction: "Expose only the required methods, using useImperativeHandle.",
     },
     {
       id: "calling-during-render",
       heading: "Calling a handle’s method while rendering",
-      problem: "ref.current is not set during the first render, and calling a method there would be a side effect in rendering anyway. The result is either a crash on null or behavior that repeats on each render.",
+      problem:
+        "ref.current is not set during the first render, and calling a method there would be a side effect in rendering anyway. The result is either a crash on null or behavior that repeats on each render.",
       correction: "Call methods from event handlers or Effects.",
     },
     {
       id: "effect-chains",
       heading: "Using an imperative call to mirror a prop",
-      problem: "A parent with both state and a method call, keeping them in step in an Effect, has built two ways of doing one thing. Those paths can disagree, which produces bugs that are hard to trace.",
+      problem:
+        "A parent with both state and a method call, keeping them in step in an Effect, has built two ways of doing one thing. Those paths can disagree, which produces bugs that are hard to trace.",
       correction: "Pick the declarative path, and have the child respond to the prop.",
     },
   ],
@@ -150,27 +164,32 @@ export default function VideoPlayer({ src, isPlaying }: { src: string; isPlaying
     {
       id: "ii-when",
       question: "When is an imperative component interface appropriate?",
-      answer: "For actions that are events rather than state, such as focusing, scrolling, selecting text, or a one-off animation. If the thing can be described by a value, such as whether a modal is open, a prop is the better design.",
+      answer:
+        "For actions that are events rather than state, such as focusing, scrolling, selecting text, or a one-off animation. If the thing can be described by a value, such as whether a modal is open, a prop is the better design.",
     },
     {
       id: "ii-why-not-open-close",
       question: "Why is an isOpen prop better than open and close methods?",
-      answer: "The parent’s state then fully describes the screen, so it is easy to read, test, and restore. With methods, the state lives in the child, and the sequence of calls matters. Other components also cannot derive anything from it.",
+      answer:
+        "The parent’s state then fully describes the screen, so it is easy to read, test, and restore. With methods, the state lives in the child, and the sequence of calls matters. Other components also cannot derive anything from it.",
     },
     {
       id: "ii-wrap",
       question: "How can you keep a declarative interface over an imperative API?",
-      answer: "Take a prop, and use an Effect to translate it into the imperative calls when it changes. A VideoPlayer with isPlaying is a good example: callers set a value, while the component handles play and pause.",
+      answer:
+        "Take a prop, and use an Effect to translate it into the imperative calls when it changes. A VideoPlayer with isPlaying is a good example: callers set a value, while the component handles play and pause.",
     },
     {
       id: "ii-handle-size",
       question: "How do you design a good imperative handle?",
-      answer: "Keep it small, with methods named for what they achieve rather than how. Hide the DOM node, and describe the handle in a TypeScript interface. That keeps your markup free to change without breaking callers.",
+      answer:
+        "Keep it small, with methods named for what they achieve rather than how. Hide the DOM node, and describe the handle in a TypeScript interface. That keeps your markup free to change without breaking callers.",
     },
     {
       id: "ii-testing",
       question: "How do imperative interfaces affect testing?",
-      answer: "Tests must call methods in a certain order and then inspect the result, whereas declarative components can be rendered with given props. That is one more reason to keep them limited to real commands, and to test those through user-visible behavior.",
+      answer:
+        "Tests must call methods in a certain order and then inspect the result, whereas declarative components can be rendered with given props. That is one more reason to keep them limited to real commands, and to test those through user-visible behavior.",
     },
   ],
   takeaways: [
@@ -180,7 +199,8 @@ export default function VideoPlayer({ src, isPlaying }: { src: string; isPlaying
     "An Effect can wrap imperative APIs in a declarative prop.",
   ],
   quickReview: {
-    definition: "An imperative interface exposes methods for a parent to call, which should be reserved for actions that have no declarative form.",
+    definition:
+      "An imperative interface exposes methods for a parent to call, which should be reserved for actions that have no declarative form.",
     keyPoints: [
       "Props describe state, and methods trigger events.",
       "Focus, scroll, and one-off animations are fair uses.",
@@ -202,12 +222,20 @@ export default function VideoPlayer({ src, isPlaying }: { src: string; isPlaying
       "Forwarding the whole DOM node.",
       "Calling handle methods while rendering.",
     ],
-    interviewTrap: "“Is imperative code wrong in React?” No, but a component’s public interface should stay declarative wherever a value can describe the result.",
-    takeaway: "If you can name the state, make it a prop. If it is just an event, a small method may fit.",
+    interviewTrap:
+      "“Is imperative code wrong in React?” No, but a component’s public interface should stay declarative wherever a value can describe the result.",
+    takeaway:
+      "If you can name the state, make it a prop. If it is just an event, a small method may fit.",
   },
   sources: [
-    { label: "useImperativeHandle reference", href: "https://react.dev/reference/react/useImperativeHandle" },
+    {
+      label: "useImperativeHandle reference",
+      href: "https://react.dev/reference/react/useImperativeHandle",
+    },
     { label: "forwardRef reference", href: "https://react.dev/reference/react/forwardRef" },
-    { label: "Synchronizing with Effects", href: "https://react.dev/learn/synchronizing-with-effects" },
+    {
+      label: "Synchronizing with Effects",
+      href: "https://react.dev/learn/synchronizing-with-effects",
+    },
   ],
-};
+}

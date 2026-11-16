@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -13,12 +13,20 @@ export const lesson: LessonArticle = {
         {
           id: "allowed",
           title: "Allowed",
-          items: ["At the top level of a function component.", "At the top level of a custom Hook."],
+          items: [
+            "At the top level of a function component.",
+            "At the top level of a custom Hook.",
+          ],
         },
         {
           id: "forbidden",
           title: "Not allowed",
-          items: ["Inside conditions or loops.", "After a conditional return.", "In event handlers, or in functions passed to useMemo, useReducer, or useEffect.", "In class components, and inside try/catch/finally blocks."],
+          items: [
+            "Inside conditions or loops.",
+            "After a conditional return.",
+            "In event handlers, or in functions passed to useMemo, useReducer, or useEffect.",
+            "In class components, and inside try/catch/finally blocks.",
+          ],
         },
       ],
     },
@@ -45,7 +53,8 @@ export const lesson: LessonArticle = {
 
   return <input value={name} onChange={event => setName(event.target.value)} />;
 }`,
-          description: "It compiles, but it breaks the rules, because the number of Hook calls differs between renders. The linter reports this.",
+          description:
+            "It compiles, but it breaks the rules, because the number of Hook calls differs between renders. The linter reports this.",
           typecheckContext: { before: `import { useState } from "react";` },
         },
         {
@@ -70,7 +79,8 @@ export function Profile({ isSignedIn }: { isSignedIn: boolean }) {
 
   return <ProfileForm />;
 }`,
-          description: "Moving the Hook into its own component keeps each component’s Hook order stable. ProfileForm always calls it, and it is simply rendered or not.",
+          description:
+            "Moving the Hook into its own component keeps each component’s Hook order stable. ProfileForm always calls it, and it is simply rendered or not.",
         },
       ],
     },
@@ -98,7 +108,8 @@ export function PageTitle({ title }: { title: string | null }) {
 
   return null;
 }`,
-          description: "useEffect is called on every render, so the order stays stable, and the condition decides what the Effect does.",
+          description:
+            "useEffect is called on every render, so the order stays stable, and the condition decides what the Effect does.",
         },
       ],
     },
@@ -129,7 +140,8 @@ export function Badge({ isThemed, label }: { isThemed: boolean; label: string })
 
   return <span data-theme={theme}>{label}</span>;
 }`,
-          description: "useContext could not appear after this early return, but use can. Every other Hook in the component still has to follow the normal rules.",
+          description:
+            "useContext could not appear after this early return, but use can. Every other Hook in the component still has to follow the normal rules.",
         },
       ],
     },
@@ -146,70 +158,83 @@ export function Badge({ isThemed, label }: { isThemed: boolean; label: string })
     {
       id: "conditional-hook",
       heading: "Calling a Hook inside a condition",
-      problem: "When the condition changes, the sequence of Hook calls changes too, and later Hooks can read positions intended for other Hooks. In development React reports it, and the results can be incorrect state and crashes.",
+      problem:
+        "When the condition changes, the sequence of Hook calls changes too, and later Hooks can read positions intended for other Hooks. In development React reports it, and the results can be incorrect state and crashes.",
       correction: "Call the Hook unconditionally, and put the condition inside or after it.",
     },
     {
       id: "after-early-return",
       heading: "Calling a Hook after an early return",
-      problem: "An early return for a loading state looks harmless, but Hooks after it are skipped on some renders. This is a conditional Hook call in a different form, and it is easy to introduce when adding a guard.",
+      problem:
+        "An early return for a loading state looks harmless, but Hooks after it are skipped on some renders. This is a conditional Hook call in a different form, and it is easy to introduce when adding a guard.",
       correction: "Move Hooks above the return, or extract the rest into its own component.",
     },
     {
       id: "hook-in-handler",
       heading: "Calling a Hook in an event handler",
-      problem: "A click handler runs outside of rendering, so calling useState or useContext there is invalid. It usually comes from wanting a value at click time, and it fails with an invalid Hook call message.",
+      problem:
+        "A click handler runs outside of rendering, so calling useState or useContext there is invalid. It usually comes from wanting a value at click time, and it fails with an invalid Hook call message.",
       correction: "Call the Hook at the top level, and use its result in the handler.",
     },
     {
       id: "hook-in-loop",
       heading: "Calling a Hook in a loop",
-      problem: "A loop over a changing list means the number of Hook calls changes with the list. Adding an item shifts positions, so the state no longer corresponds to the right item.",
+      problem:
+        "A loop over a changing list means the number of Hook calls changes with the list. Adding an item shifts positions, so the state no longer corresponds to the right item.",
       correction: "Extract a component for each item, and give each a key.",
     },
     {
       id: "disable-lint",
       heading: "Disabling the rule to make it pass",
-      problem: "Suppressing rules-of-hooks removes the warning, and it leaves the problem. The bug then appears only when the condition changes, which might be rare enough to reach production.",
+      problem:
+        "Suppressing rules-of-hooks removes the warning, and it leaves the problem. The bug then appears only when the condition changes, which might be rare enough to reach production.",
       correction: "Restructure the code so that the rule is satisfied.",
     },
     {
       id: "use-in-try",
       heading: "Wrapping use in try/catch",
-      problem: "use cannot be called inside a try/catch block. A try/catch looks like the obvious way to handle a rejected Promise, and React reports an error instead of letting the code work as written.",
-      correction: "Use an Error Boundary, or provide another value with the Promise’s catch method.",
+      problem:
+        "use cannot be called inside a try/catch block. A try/catch looks like the obvious way to handle a rejected Promise, and React reports an error instead of letting the code work as written.",
+      correction:
+        "Use an Error Boundary, or provide another value with the Promise’s catch method.",
     },
   ],
   interview: [
     {
       id: "rh-what",
       question: "What are the Rules of Hooks?",
-      answer: "Call Hooks only at the top level of function components and custom Hooks. Do not call them in conditions, loops, after a conditional return, in event handlers, in class components, or in functions passed to useMemo, useReducer, or useEffect.",
+      answer:
+        "Call Hooks only at the top level of function components and custom Hooks. Do not call them in conditions, loops, after a conditional return, in event handlers, in class components, or in functions passed to useMemo, useReducer, or useEffect.",
     },
     {
       id: "rh-why",
       question: "Why must Hooks be called in the same order each time?",
-      answer: "React identifies each Hook by its position in the sequence of calls, as they have no names. With a stable order, the first useState call always gets the first state. If a call is skipped, the later ones read the wrong positions, and values get mixed up.",
+      answer:
+        "React identifies each Hook by its position in the sequence of calls, as they have no names. With a stable order, the first useState call always gets the first state. If a call is skipped, the later ones read the wrong positions, and values get mixed up.",
     },
     {
       id: "rh-conditional",
       question: "How do you run a Hook conditionally?",
-      answer: "You cannot skip the call, so you put the condition inside it. An Effect can return early, for example. Alternatively, extract a component containing the Hook, and render that component conditionally, which is often the cleanest option.",
+      answer:
+        "You cannot skip the call, so you put the condition inside it. An Effect can return early, for example. Alternatively, extract a component containing the Hook, and render that component conditionally, which is often the cleanest option.",
     },
     {
       id: "rh-use",
       question: "How is use different from other Hooks?",
-      answer: "It can be called in conditions and loops, unlike useState or useContext. It must still be called within a component or a Hook, and not inside try/catch. It reads a Promise or a context, and a rejected Promise goes to an Error Boundary.",
+      answer:
+        "It can be called in conditions and loops, unlike useState or useContext. It must still be called within a component or a Hook, and not inside try/catch. It reads a Promise or a context, and a rejected Promise goes to an Error Boundary.",
     },
     {
       id: "rh-loop",
       question: "How do you use a Hook for each item in a list?",
-      answer: "Extract a component for each item, render it with a key, and call the Hook inside. Each instance then has its own fixed sequence of Hook calls, regardless of how many items there are, and the key connects its state to the right item.",
+      answer:
+        "Extract a component for each item, render it with a key, and call the Hook inside. Each instance then has its own fixed sequence of Hook calls, regardless of how many items there are, and the key connects its state to the right item.",
     },
     {
       id: "rh-lint",
       question: "How are these rules enforced?",
-      answer: "eslint-plugin-react-hooks has a rules-of-hooks rule that catches violations at build time, and exhaustive-deps checks dependency arrays. It relies on the use prefix to recognize Hooks, which is one reason why a custom Hook needs that name.",
+      answer:
+        "eslint-plugin-react-hooks has a rules-of-hooks rule that catches violations at build time, and exhaustive-deps checks dependency arrays. It relies on the use prefix to recognize Hooks, which is one reason why a custom Hook needs that name.",
     },
   ],
   takeaways: [
@@ -219,7 +244,8 @@ export function Badge({ isThemed, label }: { isThemed: boolean; label: string })
     "use can be conditional, but it cannot go in try/catch.",
   ],
   quickReview: {
-    definition: "The Rules of Hooks require calling Hooks at the top level of components and custom Hooks, so that their order is the same on every render.",
+    definition:
+      "The Rules of Hooks require calling Hooks at the top level of components and custom Hooks, so that their order is the same on every render.",
     keyPoints: [
       "No Hooks in conditions, loops, or handlers.",
       "No Hooks after a conditional return.",
@@ -249,13 +275,20 @@ export function Notice({ isVisible }: { isVisible: boolean }) {
       "Calling a Hook inside a loop.",
       "Disabling the lint rule.",
     ],
-    interviewTrap: "“Can no Hook ever be conditional?” use can be called conditionally. The restriction applies to the other Hooks.",
+    interviewTrap:
+      "“Can no Hook ever be conditional?” use can be called conditionally. The restriction applies to the other Hooks.",
     takeaway: "Call Hooks in the same order every time, and React can keep track of them.",
   },
   sources: [
     { label: "Rules of Hooks", href: "https://react.dev/reference/rules/rules-of-hooks" },
     { label: "use reference", href: "https://react.dev/reference/react/use" },
-    { label: "State: A Component’s Memory", href: "https://react.dev/learn/state-a-components-memory" },
-    { label: "eslint-plugin-react-hooks", href: "https://react.dev/reference/eslint-plugin-react-hooks" },
+    {
+      label: "State: A Component’s Memory",
+      href: "https://react.dev/learn/state-a-components-memory",
+    },
+    {
+      label: "eslint-plugin-react-hooks",
+      href: "https://react.dev/reference/eslint-plugin-react-hooks",
+    },
   ],
-};
+}

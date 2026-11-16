@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -48,7 +48,8 @@ export default function SaveButton() {
     </button>
   );
 }`,
-          description: "The component says what it wants, not how it is done. Later, this Hook could switch to useSyncExternalStore, and no component would have to change.",
+          description:
+            "The component says what it wants, not how it is done. Later, this Hook could switch to useSyncExternalStore, and no component would have to change.",
         },
       ],
     },
@@ -101,7 +102,8 @@ export default function NameForm() {
     </form>
   );
 }`,
-          description: "The Hook is called twice, so there are two pieces of state with no connection between them.",
+          description:
+            "The Hook is called twice, so there are two pieces of state with no connection between them.",
         },
       ],
     },
@@ -128,7 +130,8 @@ export function useInterval(delayMs: number, onTick: () => void) {
     return () => window.clearInterval(id);
   }, [delayMs]);
 }`,
-          description: "A new delay restarts the timer. A new onTick function does not, yet the latest one is what gets called.",
+          description:
+            "A new delay restarts the timer. A new onTick function does not, yet the latest one is what gets called.",
         },
       ],
     },
@@ -157,31 +160,39 @@ export function useInterval(delayMs: number, onTick: () => void) {
     {
       id: "expecting-shared-state",
       heading: "Expecting a Hook to share state",
-      problem: "Calling useCart in two components and expecting them to stay in step is a common error, because the Hook’s state looks global. Each call has its own copy, so one component’s change does not reach the other.",
-      correction: "Lift the state to a common parent, or provide it through context, and read it with a Hook.",
+      problem:
+        "Calling useCart in two components and expecting them to stay in step is a common error, because the Hook’s state looks global. Each call has its own copy, so one component’s change does not reach the other.",
+      correction:
+        "Lift the state to a common parent, or provide it through context, and read it with a Hook.",
     },
     {
       id: "use-prefix-without-hooks",
       heading: "Using the prefix on an ordinary function",
-      problem: "useFormatDate that calls no Hooks tells readers and the linter something untrue. It then has to follow Rules of Hooks for no reason, so it cannot be called in a condition or loop.",
+      problem:
+        "useFormatDate that calls no Hooks tells readers and the linter something untrue. It then has to follow Rules of Hooks for no reason, so it cannot be called in a condition or loop.",
       correction: "Name it without the prefix, such as formatDate.",
     },
     {
       id: "lifecycle-hook",
       heading: "Writing lifecycle wrappers",
-      problem: "useMount(() => connect(roomId)) looks tidy, but it ignores changes to roomId. The dependency linter only checks direct useEffect calls, so it cannot warn you, and the bug stays hidden.",
-      correction: "Write useEffect directly or create a purpose-named Hook that takes roomId as an input.",
+      problem:
+        "useMount(() => connect(roomId)) looks tidy, but it ignores changes to roomId. The dependency linter only checks direct useEffect calls, so it cannot warn you, and the bug stays hidden.",
+      correction:
+        "Write useEffect directly or create a purpose-named Hook that takes roomId as an input.",
     },
     {
       id: "conditional-hook-call",
       heading: "Calling a custom Hook conditionally",
-      problem: "A custom Hook contains other Hooks, so a call inside an if changes the Hook order between renders. React reports an error, or it attaches values to the wrong calls.",
-      correction: "Call it at the top level, and pass a parameter that makes it do nothing when not needed.",
+      problem:
+        "A custom Hook contains other Hooks, so a call inside an if changes the Hook order between renders. React reports an error, or it attaches values to the wrong calls.",
+      correction:
+        "Call it at the top level, and pass a parameter that makes it do nothing when not needed.",
     },
     {
       id: "impure-hook-body",
       heading: "Doing side effects in the Hook’s body",
-      problem: "Because a Hook feels like a separate module, it is easy to fetch or write to storage in its body. That code runs during rendering, exactly as if it were written in the component.",
+      problem:
+        "Because a Hook feels like a separate module, it is easy to fetch or write to storage in its body. That code runs during rendering, exactly as if it were written in the component.",
       correction: "Put side effects in an Effect or an event handler, and keep the body pure.",
     },
   ],
@@ -189,37 +200,44 @@ export function useInterval(delayMs: number, onTick: () => void) {
     {
       id: "ch-what",
       question: "What is a custom Hook?",
-      answer: "A function whose name starts with use and that calls other Hooks, used to reuse stateful logic across components. It is written by developers rather than provided by React, and it runs as part of the calling component’s render.",
+      answer:
+        "A function whose name starts with use and that calls other Hooks, used to reuse stateful logic across components. It is written by developers rather than provided by React, and it runs as part of the calling component’s render.",
     },
     {
       id: "ch-state-shared",
       question: "If two components call the same custom Hook, do they share state?",
-      answer: "No. Each call gets independent state and Effects. They can agree only if they read from the same external source. To truly share state, lift it to a common parent or provide it through context.",
+      answer:
+        "No. Each call gets independent state and Effects. They can agree only if they read from the same external source. To truly share state, lift it to a common parent or provide it through context.",
     },
     {
       id: "ch-naming",
       question: "Why must custom Hooks start with use?",
-      answer: "It signals that the function may contain state or Effects, and it lets the linter enforce the Rules of Hooks on it and on its callers. Conversely, a function that does not call Hooks should not use the prefix.",
+      answer:
+        "It signals that the function may contain state or Effects, and it lets the linter enforce the Rules of Hooks on it and on its callers. Conversely, a function that does not call Hooks should not use the prefix.",
     },
     {
       id: "ch-when",
       question: "When should you extract a custom Hook?",
-      answer: "When logic has a clear name and repeats, and especially when wrapping an Effect, because it makes the intent clear and leaves room to change the implementation later. I would not wrap a single useState, because that adds a name with no real benefit.",
+      answer:
+        "When logic has a clear name and repeats, and especially when wrapping an Effect, because it makes the intent clear and leaves room to change the implementation later. I would not wrap a single useState, because that adds a name with no real benefit.",
     },
     {
       id: "ch-lifecycle",
       question: "Why are Hooks like useMount discouraged?",
-      answer: "They do not fit React’s synchronization model, and they hide dependencies from the linter. A useMount call quietly ignores later prop changes. Purpose-named Hooks that accept the values they depend on are safer and more descriptive.",
+      answer:
+        "They do not fit React’s synchronization model, and they hide dependencies from the linter. A useMount call quietly ignores later prop changes. Purpose-named Hooks that accept the values they depend on are safer and more descriptive.",
     },
     {
       id: "ch-callback",
       question: "How would you pass a callback to a custom Hook without restarting its Effect?",
-      answer: "Wrap the callback with useEffectEvent inside the Hook, so the Effect always calls the latest version without listing it as a dependency. On older versions, a ref holding the latest callback is the usual approach.",
+      answer:
+        "Wrap the callback with useEffectEvent inside the Hook, so the Effect always calls the latest version without listing it as a dependency. On older versions, a ref holding the latest callback is the usual approach.",
     },
     {
       id: "ch-vs-hoc",
       question: "How do custom Hooks compare with render props or higher-order components?",
-      answer: "They share logic without changing the component tree, so there are no wrapper layers, and it is clear where each value comes from. Render props remain useful when a component should also control the structure. For logic alone, Hooks are usually simplest.",
+      answer:
+        "They share logic without changing the component tree, so there are no wrapper layers, and it is clear where each value comes from. Render props remain useful when a component should also control the structure. For logic alone, Hooks are usually simplest.",
     },
   ],
   takeaways: [
@@ -229,7 +247,8 @@ export function useInterval(delayMs: number, onTick: () => void) {
     "Avoid lifecycle-style wrappers such as useMount.",
   ],
   quickReview: {
-    definition: "A custom Hook is a developer-written function, named with use, that calls other Hooks to reuse stateful logic.",
+    definition:
+      "A custom Hook is a developer-written function, named with use, that calls other Hooks to reuse stateful logic.",
     keyPoints: [
       "It shares logic, not state.",
       "It runs during rendering, so its body must stay pure.",
@@ -255,12 +274,19 @@ export function useCounter(initial = 0) {
       "Naming ordinary functions with use.",
       "Writing useMount-style wrappers.",
     ],
-    interviewTrap: "“Do custom Hooks share state between components?” No. They share the logic, and each call creates its own state.",
+    interviewTrap:
+      "“Do custom Hooks share state between components?” No. They share the logic, and each call creates its own state.",
     takeaway: "Extract logic you can name, and let components read like what they do.",
   },
   sources: [
-    { label: "Reusing Logic with Custom Hooks", href: "https://react.dev/learn/reusing-logic-with-custom-hooks" },
+    {
+      label: "Reusing Logic with Custom Hooks",
+      href: "https://react.dev/learn/reusing-logic-with-custom-hooks",
+    },
     { label: "useEffectEvent reference", href: "https://react.dev/reference/react/useEffectEvent" },
-    { label: "useSyncExternalStore reference", href: "https://react.dev/reference/react/useSyncExternalStore" },
+    {
+      label: "useSyncExternalStore reference",
+      href: "https://react.dev/reference/react/useSyncExternalStore",
+    },
   ],
-};
+}

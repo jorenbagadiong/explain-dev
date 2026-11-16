@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -51,7 +51,8 @@ export default function Playlist() {
     </button>
   );
 }`,
-          description: "A small helper avoids repeated null checks, and it satisfies the type checker. This version creates the queue on first use, in an event handler.",
+          description:
+            "A small helper avoids repeated null checks, and it satisfies the type checker. This version creates the queue on first use, in an event handler.",
         },
       ],
     },
@@ -86,7 +87,8 @@ export default function LazySection({ children }: { children: React.ReactNode })
 
   return <section ref={observe}>{isVisible ? children : <p>Scroll to load this section.</p>}</section>;
 }`,
-          description: "The observer starts when the node attaches, and it disconnects when the node is removed. useCallback keeps it from restarting on every render.",
+          description:
+            "The observer starts when the node attaches, and it disconnects when the node is removed. useCallback keeps it from restarting on every render.",
         },
       ],
     },
@@ -100,12 +102,21 @@ export default function LazySection({ children }: { children: React.ReactNode })
         {
           id: "ok-places",
           title: "Safe places for refs",
-          items: ["Event handlers.", "Effects.", "Callback refs.", "Lazy initialization, as a single exception."],
+          items: [
+            "Event handlers.",
+            "Effects.",
+            "Callback refs.",
+            "Lazy initialization, as a single exception.",
+          ],
         },
         {
           id: "bad-places",
           title: "Not during rendering",
-          items: ["Reading current to decide output.", "Writing current in the component body.", "Using a ref for a value that is displayed."],
+          items: [
+            "Reading current to decide output.",
+            "Writing current in the component body.",
+            "Using a ref for a value that is displayed.",
+          ],
         },
       ],
     },
@@ -143,7 +154,8 @@ export default function HeadingGroup({ titles }: { titles: readonly string[] }) 
     </>
   );
 }`,
-          description: "Focus goes to the first focusable element inside, with no extra element around the links. Fragment Refs are available from React 19.3.",
+          description:
+            "Focus goes to the first focusable element inside, with no extra element around the links. Fragment Refs are available from React 19.3.",
         },
       ],
     },
@@ -152,31 +164,36 @@ export default function HeadingGroup({ titles }: { titles: readonly string[] }) 
     {
       id: "expensive-argument",
       heading: "Constructing a resource in the useRef argument",
-      problem: "useRef(new VideoPlayer()) runs the constructor on every render, keeping only the first result. For a resource with real setup costs or side effects, this repeats that work again and again, for nothing.",
+      problem:
+        "useRef(new VideoPlayer()) runs the constructor on every render, keeping only the first result. For a resource with real setup costs or side effects, this repeats that work again and again, for nothing.",
       correction: "Start with null, and create it once, either lazily or in an Effect.",
     },
     {
       id: "missing-resource-cleanup",
       heading: "Forgetting to clean up a resource",
-      problem: "A map or observer held in a ref keeps running after the component unmounts. React does not know about it, so listeners and memory leak, and old callbacks can fire against something that is gone.",
+      problem:
+        "A map or observer held in a ref keeps running after the component unmounts. React does not know about it, so listeners and memory leak, and old callbacks can fire against something that is gone.",
       correction: "Dispose of it in an Effect’s cleanup, or return a cleanup from a callback ref.",
     },
     {
       id: "inline-callback-churn",
       heading: "Using an inline callback ref for costly setup",
-      problem: "An inline function is new on every render, so React cleans up and re-attaches each time. For a focus call that is harmless, while for a new observer or third-party widget it can be expensive, and it may cause flicker.",
+      problem:
+        "An inline function is new on every render, so React cleans up and re-attaches each time. For a focus call that is harmless, while for a new observer or third-party widget it can be expensive, and it may cause flicker.",
       correction: "Keep the function stable, by declaring it outside or using useCallback.",
     },
     {
       id: "ref-as-state",
       heading: "Using a ref to avoid a re-render",
-      problem: "Storing a displayed value in a ref stops the re-render, which can seem like an optimization. The screen then shows stale information until something else happens to render, which is a bug and not a performance gain.",
+      problem:
+        "Storing a displayed value in a ref stops the re-render, which can seem like an optimization. The screen then shows stale information until something else happens to render, which is a bug and not a performance gain.",
       correction: "Use state for what is on screen, and optimize elsewhere.",
     },
     {
       id: "stale-latest-ref",
       heading: "Updating a latest-value ref during rendering",
-      problem: "Writing latestRef.current = value in the component body is a common pattern, but it is a write during rendering. In a concurrent render that gets discarded, the ref holds a value that never reached the screen.",
+      problem:
+        "Writing latestRef.current = value in the component body is a common pattern, but it is a write during rendering. In a concurrent render that gets discarded, the ref holds a value that never reached the screen.",
       correction: "Update it in an Effect, or use useEffectEvent where it fits.",
     },
   ],
@@ -184,32 +201,38 @@ export default function HeadingGroup({ titles }: { titles: readonly string[] }) 
     {
       id: "ar-resources",
       question: "How would you hold a third-party widget’s instance in a component?",
-      answer: "In a ref, created once and disposed of in an Effect’s cleanup or a ref callback’s cleanup. The widget’s methods can then be called from handlers. If props change, an Effect with the right dependencies can push them to the widget.",
+      answer:
+        "In a ref, created once and disposed of in an Effect’s cleanup or a ref callback’s cleanup. The widget’s methods can then be called from handlers. If props change, an Effect with the right dependencies can push them to the widget.",
     },
     {
       id: "ar-callback-cleanup",
       question: "What changed with ref callbacks in React 19?",
-      answer: "They can return a cleanup function, which React calls on detach. Previously, React called the callback with null. If no cleanup is returned, the null call still happens for compatibility, although the docs say that will be removed in a future version.",
+      answer:
+        "They can return a cleanup function, which React calls on detach. Previously, React called the callback with null. If no cleanup is returned, the null call still happens for compatibility, although the docs say that will be removed in a future version.",
     },
     {
       id: "ar-render-rule",
       question: "Why shouldn’t refs be read or written during rendering?",
-      answer: "React cannot track them, so output based on a ref can be stale or inconsistent. A write may also come from a render that is later discarded. Lazy initialization is the exception, since it always produces the same result.",
+      answer:
+        "React cannot track them, so output based on a ref can be stale or inconsistent. A write may also come from a render that is later discarded. Lazy initialization is the exception, since it always produces the same result.",
     },
     {
       id: "ar-sync",
       question: "How do ref updates differ from state updates?",
-      answer: "A ref’s current changes synchronously and immediately, while a state update takes effect on the next render, with each render having its own snapshot. That makes refs useful inside callbacks, and it also means they never cause a re-render.",
+      answer:
+        "A ref’s current changes synchronously and immediately, while a state update takes effect on the next render, with each render having its own snapshot. That makes refs useful inside callbacks, and it also means they never cause a re-render.",
     },
     {
       id: "ar-callback-vs-effect",
       question: "When would you choose a ref callback over useEffect?",
-      answer: "When work is tied to a specific node’s lifetime, especially a conditional one. An Effect does not re-run when a node appears unless a dependency changes. A callback runs exactly on attach and detach, so it is a closer fit for observers on such nodes.",
+      answer:
+        "When work is tied to a specific node’s lifetime, especially a conditional one. An Effect does not re-run when a node appears unless a dependency changes. A callback runs exactly on attach and detach, so it is a closer fit for observers on such nodes.",
     },
     {
       id: "ar-fragment",
       question: "What are Fragment Refs?",
-      answer: "A React 19.3 feature, documented as stable, where a ref on a Fragment gives an instance that acts on a group of sibling nodes, with methods such as focus and observeUsing. It avoids adding a wrapper element, though it is not a complete DOM node.",
+      answer:
+        "A React 19.3 feature, documented as stable, where a ref on a Fragment gives an instance that acts on a group of sibling nodes, with methods such as focus and observeUsing. It avoids adding a wrapper element, though it is not a complete DOM node.",
     },
   ],
   takeaways: [
@@ -219,7 +242,8 @@ export default function HeadingGroup({ titles }: { titles: readonly string[] }) 
     "Refs are an escape hatch, and heavy use signals a design problem.",
   ],
   quickReview: {
-    definition: "Advanced ref patterns coordinate imperative resources and node lifetimes, while keeping rendering pure.",
+    definition:
+      "Advanced ref patterns coordinate imperative resources and node lifetimes, while keeping rendering pure.",
     keyPoints: [
       "Create resources lazily, not in the useRef argument.",
       "Return a cleanup from ref callbacks.",
@@ -241,20 +265,28 @@ export default function HeadingGroup({ titles }: { titles: readonly string[] }) 
     />
   );
 }`,
-      description: "The cleanup runs when the node detaches. An inline callback also re-runs on each render, so keep setup cheap.",
+      description:
+        "The cleanup runs when the node detaches. An inline callback also re-runs on each render, so keep setup cheap.",
     },
     commonMistakes: [
       "Using useRef(new Thing()).",
       "Forgetting to dispose of resources.",
       "Storing displayed values in a ref.",
     ],
-    interviewTrap: "“Is writing latestRef.current = value in the component body safe?” Not strictly. It is a write during rendering, and that render may be discarded.",
+    interviewTrap:
+      "“Is writing latestRef.current = value in the component body safe?” Not strictly. It is a write during rendering, and that render may be discarded.",
     takeaway: "Use refs at the edges, and always say how each resource gets cleaned up.",
   },
   sources: [
-    { label: "Referencing Values with Refs", href: "https://react.dev/learn/referencing-values-with-refs" },
+    {
+      label: "Referencing Values with Refs",
+      href: "https://react.dev/learn/referencing-values-with-refs",
+    },
     { label: "useRef reference", href: "https://react.dev/reference/react/useRef" },
-    { label: "Common components: ref callbacks", href: "https://react.dev/reference/react-dom/components/common" },
+    {
+      label: "Common components: ref callbacks",
+      href: "https://react.dev/reference/react-dom/components/common",
+    },
     { label: "React 19.3 release notes", href: "https://react.dev/blog/2026/09/09/react-19-3" },
   ],
-};
+}

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -105,7 +105,8 @@ export default function SignUpForm() {
     </form>
   );
 }`,
-          description: "The form still resets after the Action, but it resets to defaultValue, which now holds what the user typed.",
+          description:
+            "The form still resets after the Action, but it resets to defaultValue, which now holds what the user typed.",
         },
       ],
     },
@@ -119,12 +120,20 @@ export default function SignUpForm() {
         {
           id: "hidden-and-bind",
           title: "Hidden field or bind",
-          items: ["<input type=\"hidden\" name=\"productId\" value={id} />", "addToCart.bind(null, id), with bound arguments before formData.", "Both work before JavaScript loads with Server Functions."],
+          items: [
+            '<input type="hidden" name="productId" value={id} />',
+            "addToCart.bind(null, id), with bound arguments before formData.",
+            "Both work before JavaScript loads with Server Functions.",
+          ],
         },
         {
           id: "closure",
           title: "A function in the component",
-          items: ["Reads props and state directly.", "The simplest to write.", "Requires JavaScript to have loaded first."],
+          items: [
+            "Reads props and state directly.",
+            "The simplest to write.",
+            "Requires JavaScript to have loaded first.",
+          ],
         },
       ],
     },
@@ -132,7 +141,7 @@ export default function SignUpForm() {
       id: "server-functions",
       heading: "Where the framework comes in",
       paragraphs: [
-        "Form Actions and server code are separate ideas. A function marked with the \"use server\" directive is a Server Function, and it can also be passed to action. That part requires a framework implementing React Server Components, such as Next.js, and is not available in a purely client-side app.",
+        'Form Actions and server code are separate ideas. A function marked with the "use server" directive is a Server Function, and it can also be passed to action. That part requires a framework implementing React Server Components, such as Next.js, and is not available in a purely client-side app.',
         "The benefit is progressive enhancement: with a Server Function, users can submit before JavaScript loads, or with it disabled, as with URL-based forms.",
       ],
       examples: [
@@ -153,7 +162,8 @@ export async function addComment(formData: FormData) {
   // Save the comment here, using server-only code.
   return { error: null };
 }`,
-          description: "This module must run in a framework with Server Components support. The input is validated here, because anything can arrive from the client.",
+          description:
+            "This module must run in a framework with Server Components support. The input is validated here, because anything can arrive from the client.",
         },
       ],
     },
@@ -162,31 +172,38 @@ export async function addComment(formData: FormData) {
     {
       id: "assuming-framework",
       heading: "Assuming form Actions need a framework",
-      problem: "Actions are often introduced alongside Server Functions, which suggests they require Next.js. A plain client function works as an Action in any React 19 app. Only the server-executed part needs framework support.",
-      correction: "Use client functions freely, and use Server Functions where your framework supports them.",
+      problem:
+        "Actions are often introduced alongside Server Functions, which suggests they require Next.js. A plain client function works as an Action in any React 19 app. Only the server-executed part needs framework support.",
+      correction:
+        "Use client functions freely, and use Server Functions where your framework supports them.",
     },
     {
       id: "reset-surprise",
       heading: "Losing user input after a returned error",
-      problem: "An Action that returns a validation error still counts as successful, so React resets the uncontrolled fields. The person sees an error message and an empty form, and has to start over.",
+      problem:
+        "An Action that returns a validation error still counts as successful, so React resets the uncontrolled fields. The person sees an error message and an empty form, and has to start over.",
       correction: "Pass the submitted values back through state, and use them as defaultValue.",
     },
     {
       id: "method-prop",
       heading: "Expecting method to apply",
-      problem: "method=\"get\" is ignored when action is a function, since the method is then always POST. Code expecting a URL-based query string will not get one, with no warning about it.",
-      correction: "Use method only with a URL action. For GET-style search, use a URL action or update the URL yourself.",
+      problem:
+        'method="get" is ignored when action is a function, since the method is then always POST. Code expecting a URL-based query string will not get one, with no warning about it.',
+      correction:
+        "Use method only with a URL action. For GET-style search, use a URL action or update the URL yourself.",
     },
     {
       id: "state-after-await",
       heading: "Setting state after await without a Transition",
-      problem: "An Action runs in a Transition, but updates after an await are not tracked by it, so they can behave as urgent updates and cause a flash of intermediate UI.",
+      problem:
+        "An Action runs in a Transition, but updates after an await are not tracked by it, so they can behave as urgent updates and cause a flash of intermediate UI.",
       correction: "Wrap updates that follow an await in startTransition.",
     },
     {
       id: "server-trust",
       heading: "Trusting data in a Server Function",
-      problem: "A Server Function looks like a private function, but it is reachable through a network endpoint. Anyone can call it with any arguments, so a form’s client checks offer no protection here.",
+      problem:
+        "A Server Function looks like a private function, but it is reachable through a network endpoint. Anyone can call it with any arguments, so a form’s client checks offer no protection here.",
       correction: "Validate input and check authorization inside the Server Function.",
     },
   ],
@@ -194,32 +211,38 @@ export async function addComment(formData: FormData) {
     {
       id: "fa-what",
       question: "What are form Actions in React 19?",
-      answer: "A form’s action prop can be a function that receives FormData. React handles the submission, runs the function in a Transition, sends thrown errors to an Error Boundary, and resets uncontrolled fields on success. No onSubmit or preventDefault is needed.",
+      answer:
+        "A form’s action prop can be a function that receives FormData. React handles the submission, runs the function in a Transition, sends thrown errors to an Error Boundary, and resets uncontrolled fields on success. No onSubmit or preventDefault is needed.",
     },
     {
       id: "fa-framework",
       question: "Do form Actions require a server or a framework?",
-      answer: "No. A client function works in any React 19 app. Server Functions, marked with use server, need a framework that implements React Server Components. That is a commonly confused distinction, since the two are often shown together.",
+      answer:
+        "No. A client function works in any React 19 app. Server Functions, marked with use server, need a framework that implements React Server Components. That is a commonly confused distinction, since the two are often shown together.",
     },
     {
       id: "fa-reset",
       question: "When does a form reset automatically after an Action?",
-      answer: "After the function succeeds, React resets uncontrolled fields. Throwing prevents the reset. Returning a validation error still resets, because the function completed, so you should pass the submitted values back and use them as defaultValue.",
+      answer:
+        "After the function succeeds, React resets uncontrolled fields. Throwing prevents the reset. Returning a validation error still resets, because the function completed, so you should pass the submitted values back and use them as defaultValue.",
     },
     {
       id: "fa-enhancement",
       question: "What does progressive enhancement mean with form Actions?",
-      answer: "With a Server Function as the action, the form can submit before JavaScript has loaded, or with JavaScript disabled, as a URL-based form would. useActionState can show returned errors in that situation too, using a Client Component and a Server Function.",
+      answer:
+        "With a Server Function as the action, the form can submit before JavaScript has loaded, or with JavaScript disabled, as a URL-based form would. useActionState can show returned errors in that situation too, using a Client Component and a Server Function.",
     },
     {
       id: "fa-extra-data",
       question: "How do you pass extra data, such as an ID, to an Action?",
-      answer: "With a hidden input, which arrives as a string; with bind, which keeps types and puts arguments before formData; or with a function in the component that reads props. The first two work before JavaScript loads, and the third requires it.",
+      answer:
+        "With a hidden input, which arrives as a string; with bind, which keeps types and puts arguments before formData; or with a function in the component that reads props. The first two work before JavaScript loads, and the third requires it.",
     },
     {
       id: "fa-vs-submit",
       question: "How does a function action differ from an onSubmit handler?",
-      answer: "It receives FormData rather than an event, runs in a Transition, integrates with useFormStatus and useOptimistic, and resets uncontrolled fields. onSubmit gives you the event and full control. They can be combined, with onSubmit running first.",
+      answer:
+        "It receives FormData rather than an event, runs in a Transition, integrates with useFormStatus and useOptimistic, and resets uncontrolled fields. onSubmit gives you the event and full control. They can be combined, with onSubmit running first.",
     },
   ],
   takeaways: [
@@ -229,7 +252,8 @@ export async function addComment(formData: FormData) {
     "Validate inside Server Functions, because they are public endpoints.",
   ],
   quickReview: {
-    definition: "A form Action is a function passed to action, which React runs in a Transition with the form’s FormData.",
+    definition:
+      "A form Action is a function passed to action, which React runs in a Transition with the form’s FormData.",
     keyPoints: [
       "The method is always POST for function actions.",
       "Thrown errors go to an Error Boundary.",
@@ -260,12 +284,14 @@ export async function addComment(formData: FormData) {
       "Losing input after returning an error.",
       "Trusting input inside a Server Function.",
     ],
-    interviewTrap: "“Does returning an error stop the form from resetting?” No. Only throwing prevents the reset, so a returned error needs the values preserved.",
-    takeaway: "Actions handle the mechanics of submitting, while your code keeps the rules and the messages.",
+    interviewTrap:
+      "“Does returning an error stop the form from resetting?” No. Only throwing prevents the reset, so a returned error needs the values preserved.",
+    takeaway:
+      "Actions handle the mechanics of submitting, while your code keeps the rules and the messages.",
   },
   sources: [
     { label: "form reference", href: "https://react.dev/reference/react-dom/components/form" },
     { label: "useActionState reference", href: "https://react.dev/reference/react/useActionState" },
     { label: "React 19 release notes", href: "https://react.dev/blog/2024/12/05/react-19" },
   ],
-};
+}

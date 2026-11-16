@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -53,7 +53,8 @@ export function useTasksDispatch() {
   if (dispatch === null) throw new Error("useTasksDispatch must be used inside TasksProvider");
   return dispatch;
 }`,
-          description: "Everything about tasks lives in one module. Exporting only the provider and Hooks means you can split the contexts or add logic later without touching callers.",
+          description:
+            "Everything about tasks lives in one module. Exporting only the provider and Hooks means you can split the contexts or add logic later without touching callers.",
         },
       ],
     },
@@ -77,8 +78,16 @@ export function useTasksDispatch() {
               title: "AppShell",
               description: "Shared layout that needs no feature state.",
               children: [
-                { id: "editor-provider", title: "EditorProvider", description: "Wraps only the editor, so its frequent updates stay contained." },
-                { id: "reports", title: "ReportsPage", description: "Never reads editor state, so it is unaffected." },
+                {
+                  id: "editor-provider",
+                  title: "EditorProvider",
+                  description: "Wraps only the editor, so its frequent updates stay contained.",
+                },
+                {
+                  id: "reports",
+                  title: "ReportsPage",
+                  description: "Never reads editor state, so it is unaffected.",
+                },
               ],
             },
           ],
@@ -97,12 +106,20 @@ export function useTasksDispatch() {
         {
           id: "one-big",
           title: "One large context",
-          items: ["User, theme, cart, and notifications together.", "Any change updates every reader.", "Hard to see who depends on what."],
+          items: [
+            "User, theme, cart, and notifications together.",
+            "Any change updates every reader.",
+            "Hard to see who depends on what.",
+          ],
         },
         {
           id: "focused",
           title: "Focused contexts",
-          items: ["One concern each.", "Updates reach only relevant readers.", "Easy to move or remove one later."],
+          items: [
+            "One concern each.",
+            "Updates reach only relevant readers.",
+            "Easy to move or remove one later.",
+          ],
         },
       ],
     },
@@ -136,7 +153,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
 }`,
-          description: "The value changes only when mode does, so readers skip unrelated renders of the provider’s parent.",
+          description:
+            "The value changes only when mode does, so readers skip unrelated renders of the provider’s parent.",
         },
       ],
     },
@@ -145,31 +163,37 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     {
       id: "all-at-root",
       heading: "Putting every provider at the root",
-      problem: "A stack of providers in the root file is easy to find, but a feature’s state then lives forever, is hard to reset, and any frequent updates reach further than necessary.",
+      problem:
+        "A stack of providers in the root file is easy to find, but a feature’s state then lives forever, is hard to reset, and any frequent updates reach further than necessary.",
       correction: "Place each provider around only the components that read it.",
     },
     {
       id: "god-context",
       heading: "Combining unrelated values in one context",
-      problem: "A single AppContext is convenient to write. Since readers cannot subscribe to part of it, a notification count changing re-renders components that only wanted the user’s name.",
+      problem:
+        "A single AppContext is convenient to write. Since readers cannot subscribe to part of it, a notification count changing re-renders components that only wanted the user’s name.",
       correction: "Split contexts by concern and by how often values change.",
     },
     {
       id: "exporting-raw-context",
       heading: "Exporting the raw context everywhere",
-      problem: "Calling useContext(TasksContext) throughout the app ties every file to that context and leaves null checks in each caller. A later split or change then has to touch all of them.",
-      correction: "Export a small custom Hook from the provider’s module, and check for a missing provider there.",
+      problem:
+        "Calling useContext(TasksContext) throughout the app ties every file to that context and leaves null checks in each caller. A later split or change then has to touch all of them.",
+      correction:
+        "Export a small custom Hook from the provider’s module, and check for a missing provider there.",
     },
     {
       id: "duplicate-provider-state",
       heading: "Copying context values into local state",
-      problem: "useState(useContext(ThemeContext)) stops following the provider after the first render, so that component shows an old value forever and quietly disagrees with everything else.",
+      problem:
+        "useState(useContext(ThemeContext)) stops following the provider after the first render, so that component shows an old value forever and quietly disagrees with everything else.",
       correction: "Read from context directly, and derive what you need during rendering.",
     },
     {
       id: "memo-everything-provider",
       heading: "Memoizing provider values without a reason",
-      problem: "Wrapping every value in useMemo and useCallback adds code and dependency lists that need maintaining. If the provider only re-renders when its value changes anyway, none of this saves anything.",
+      problem:
+        "Wrapping every value in useMemo and useCallback adds code and dependency lists that need maintaining. If the provider only re-renders when its value changes anyway, none of this saves anything.",
       correction: "Add memoization when measurement shows unnecessary reader updates.",
     },
   ],
@@ -177,32 +201,38 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     {
       id: "cp-why-wrap",
       question: "Why wrap context in a dedicated provider component?",
-      answer: "It keeps state, reducer, and context wiring in one module, so the rest of the app reads as layout. Together with custom Hooks, it hides how the value is managed, which lets you change the implementation later without touching callers.",
+      answer:
+        "It keeps state, reducer, and context wiring in one module, so the rest of the app reads as layout. Together with custom Hooks, it hides how the value is managed, which lets you change the implementation later without touching callers.",
     },
     {
       id: "cp-placement",
       question: "Where should a context provider go in the tree?",
-      answer: "As low as possible while still covering every reader. That limits how much of the tree re-renders, ties the state’s lifetime to the feature, and allows different values in different areas. Truly global concerns such as a theme can go near the root.",
+      answer:
+        "As low as possible while still covering every reader. That limits how much of the tree re-renders, ties the state’s lifetime to the feature, and allows different values in different areas. Truly global concerns such as a theme can go near the root.",
     },
     {
       id: "cp-split",
       question: "When should you split a context?",
-      answer: "When unrelated values change at different rates or are read by different components. Without selectors, any change re-renders every reader. Splitting state from dispatch is a common case, since dispatch never changes.",
+      answer:
+        "When unrelated values change at different rates or are read by different components. Without selectors, any change re-renders every reader. Splitting state from dispatch is a common case, since dispatch never changes.",
     },
     {
       id: "cp-custom-hook",
       question: "Why expose a custom Hook rather than the context itself?",
-      answer: "It gives callers a simple name, handles the missing-provider check in one place, and gives non-null types. It also keeps the option open to split contexts later or change the source, without any edits to the calling code.",
+      answer:
+        "It gives callers a simple name, handles the missing-provider check in one place, and gives non-null types. It also keeps the option open to split contexts later or change the source, without any edits to the calling code.",
     },
     {
       id: "cp-reducer-pairing",
       question: "Why are reducers and context often used together?",
-      answer: "The reducer centralizes the update logic, while context delivers state and dispatch to distant components. Together they avoid prop drilling for state with many transitions. An application can have many such pairs, one per concern, rather than a single global one.",
+      answer:
+        "The reducer centralizes the update logic, while context delivers state and dispatch to distant components. Together they avoid prop drilling for state with many transitions. An application can have many such pairs, one per concern, rather than a single global one.",
     },
     {
       id: "cp-store",
       question: "When would you use an external store instead of context?",
-      answer: "When state changes frequently and many components read only parts of it, since context cannot let them subscribe to a part. An external store with selectors can update fewer components. For infrequently changing values, context is usually simple and sufficient.",
+      answer:
+        "When state changes frequently and many components read only parts of it, since context cannot let them subscribe to a part. An external store with selectors can update fewer components. For infrequently changing values, context is usually simple and sufficient.",
     },
   ],
   takeaways: [
@@ -212,7 +242,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     "Memoize provided objects when measurement calls for it.",
   ],
   quickReview: {
-    definition: "A context provider architecture puts state, contexts, and Hooks in one module, and scopes each provider to those who need it.",
+    definition:
+      "A context provider architecture puts state, contexts, and Hooks in one module, and scopes each provider to those who need it.",
     keyPoints: [
       "Export a provider and Hooks, not the raw context.",
       "Every reader re-renders when the value changes.",
@@ -240,12 +271,19 @@ export function useCartCount() {
       "One context that holds everything.",
       "Copying a context value into local state.",
     ],
-    interviewTrap: "“Should all providers go at the root?” No. Lower placement limits re-renders, and it ties state to the feature that uses it.",
+    interviewTrap:
+      "“Should all providers go at the root?” No. Lower placement limits re-renders, and it ties state to the feature that uses it.",
     takeaway: "Scope each provider to its readers, and keep its value about one thing.",
   },
   sources: [
-    { label: "Scaling Up with Reducer and Context", href: "https://react.dev/learn/scaling-up-with-reducer-and-context" },
+    {
+      label: "Scaling Up with Reducer and Context",
+      href: "https://react.dev/learn/scaling-up-with-reducer-and-context",
+    },
     { label: "useContext reference", href: "https://react.dev/reference/react/useContext" },
-    { label: "Passing Data Deeply with Context", href: "https://react.dev/learn/passing-data-deeply-with-context" },
+    {
+      label: "Passing Data Deeply with Context",
+      href: "https://react.dev/learn/passing-data-deeply-with-context",
+    },
   ],
-};
+}

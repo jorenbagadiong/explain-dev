@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -7,7 +7,7 @@ export const lesson: LessonArticle = {
       id: "what-it-does",
       heading: "What useFormStatus does",
       paragraphs: [
-        "useFormStatus returns status information about the last submission of a parent form. It is a Hook from react-dom, not from react, because it depends on the DOM’s form element: import { useFormStatus } from \"react-dom\".",
+        'useFormStatus returns status information about the last submission of a parent form. It is a Hook from react-dom, not from react, because it depends on the DOM’s form element: import { useFormStatus } from "react-dom".',
         "This is the Hook that most clearly shows that not all Hooks come from the react package. It takes no parameters and returns an object with four fields.",
       ],
       list: [
@@ -59,7 +59,8 @@ export default function ProfileForm() {
     </form>
   );
 }`,
-          description: "SubmitButton is a separate component rendered inside the form, which is what makes this work. It can be reused in any form without receiving props.",
+          description:
+            "SubmitButton is a separate component rendered inside the form, which is what makes this work. It can be reused in any form without receiving props.",
         },
       ],
     },
@@ -85,7 +86,8 @@ export default function SubmissionNotice() {
 
   return <p role="status">{typeof name === "string" ? "Requesting " + name + "…" : ""}</p>;
 }`,
-          description: "FormData.get can return a string, a File, or null, so the check keeps the output a string.",
+          description:
+            "FormData.get can return a string, a File, or null, so the check keeps the output a string.",
         },
       ],
     },
@@ -118,7 +120,8 @@ export function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     await submitAction(formData);
   });
 }`,
-          description: "The form data is read before the Transition starts, while the event’s current target is available.",
+          description:
+            "The form data is read before the Transition starts, while the event’s current target is available.",
         },
       ],
     },
@@ -132,12 +135,20 @@ export function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         {
           id: "form-status",
           title: "useFormStatus",
-          items: ["From react-dom.", "Read by a child of the form.", "Reports status only, with no result."],
+          items: [
+            "From react-dom.",
+            "Read by a child of the form.",
+            "Reports status only, with no result.",
+          ],
         },
         {
           id: "action-state",
           title: "useActionState",
-          items: ["From react.", "Called in the component that owns the form.", "Holds the Action’s returned state too."],
+          items: [
+            "From react.",
+            "Called in the component that owns the form.",
+            "Holds the Action’s returned state too.",
+          ],
         },
       ],
     },
@@ -146,53 +157,63 @@ export function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     {
       id: "same-component",
       heading: "Calling it in the component that renders the form",
-      problem: "useFormStatus above <form> in one component looks natural, but it only reads a parent form. There is none above it, so pending stays false, and no error tells you why.",
+      problem:
+        "useFormStatus above <form> in one component looks natural, but it only reads a parent form. There is none above it, so pending stays false, and no error tells you why.",
       correction: "Move the call into a child component rendered inside the form.",
     },
     {
       id: "wrong-package",
       heading: "Importing it from react",
-      problem: "Most Hooks come from react, so importing this one from there is a natural guess. It does not exist there, because it depends on the DOM, and the import fails at build time.",
-      correction: "Import it from react-dom, as in import { useFormStatus } from \"react-dom\".",
+      problem:
+        "Most Hooks come from react, so importing this one from there is a natural guess. It does not exist there, because it depends on the DOM, and the import fails at build time.",
+      correction: 'Import it from react-dom, as in import { useFormStatus } from "react-dom".',
     },
     {
       id: "url-action",
       heading: "Expecting pending with a plain form submission",
-      problem: "A form with a URL action or no action prop submits with a browser navigation. There is no Action or Transition to track, so pending does not report the wait.",
+      problem:
+        "A form with a URL action or no action prop submits with a browser navigation. There is no Action or Transition to track, so pending does not report the wait.",
       correction: "Use a function as the action, or start a Transition from onSubmit.",
     },
     {
       id: "use-form-state",
       heading: "Confusing it with useFormState",
-      problem: "useFormState was an earlier name for what is now useActionState in react. Older examples use it, and mixing the two up leads you to look for fields or arguments that do not apply.",
-      correction: "Use useActionState for an Action’s result, and useFormStatus for a form’s status.",
+      problem:
+        "useFormState was an earlier name for what is now useActionState in react. Older examples use it, and mixing the two up leads you to look for fields or arguments that do not apply.",
+      correction:
+        "Use useActionState for an Action’s result, and useFormStatus for a form’s status.",
     },
   ],
   interview: [
     {
       id: "ufs-where-from",
       question: "Where does useFormStatus come from, and why?",
-      answer: "It comes from react-dom, because it is tied to the DOM’s form element. It is a good reminder that not all Hooks are in the react package, and that a platform-specific renderer can provide its own Hooks.",
+      answer:
+        "It comes from react-dom, because it is tied to the DOM’s form element. It is a good reminder that not all Hooks are in the react package, and that a platform-specific renderer can provide its own Hooks.",
     },
     {
       id: "ufs-placement",
       question: "Why might pending always be false?",
-      answer: "The component is probably not inside the form. The Hook only reports on a parent form, so calling it in the component that renders the form never sees a submission. It could also be that the form has no function action or Transition to track.",
+      answer:
+        "The component is probably not inside the form. The Hook only reports on a parent form, so calling it in the component that renders the form never sees a submission. It could also be that the form has no function action or Transition to track.",
     },
     {
       id: "ufs-fields",
       question: "What information does it return?",
-      answer: "pending, whether a submission is running; data, the FormData being sent; method, either get or post; and action, the function passed to the form. Outside an active submission, data is null and pending is false.",
+      answer:
+        "pending, whether a submission is running; data, the FormData being sent; method, either get or post; and action, the function passed to the form. Outside an active submission, data is null and pending is false.",
     },
     {
       id: "ufs-vs-uas",
       question: "When would you use useFormStatus instead of useActionState?",
-      answer: "When a child component only needs to know about the submission, such as a reusable submit button. It needs no props, so any form can use it. If a component needs the Action’s returned result, useActionState is the right tool.",
+      answer:
+        "When a child component only needs to know about the submission, such as a reusable submit button. It needs no props, so any form can use it. If a component needs the Action’s returned result, useActionState is the right tool.",
     },
     {
       id: "ufs-benefit",
       question: "What is the design benefit of reading status this way?",
-      answer: "It avoids prop drilling for a common need. A submit button works in any form without being told about pending state, and it behaves a bit like reading a context that the form provides to its descendants.",
+      answer:
+        "It avoids prop drilling for a common need. A submit button works in any form without being told about pending state, and it behaves a bit like reading a context that the form provides to its descendants.",
     },
   ],
   takeaways: [
@@ -202,7 +223,8 @@ export function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     "It suits reusable children such as submit buttons.",
   ],
   quickReview: {
-    definition: "useFormStatus is a React DOM Hook that reports the status of a parent form’s submission.",
+    definition:
+      "useFormStatus is a React DOM Hook that reports the status of a parent form’s submission.",
     keyPoints: [
       "Import it from react-dom.",
       "It only reads a parent form.",
@@ -230,11 +252,15 @@ export default function Submit() {
       "Importing it from react.",
       "Expecting pending for a plain URL submission.",
     ],
-    interviewTrap: "“Do all Hooks come from react?” No. useFormStatus comes from react-dom, because it depends on the DOM’s form.",
+    interviewTrap:
+      "“Do all Hooks come from react?” No. useFormStatus comes from react-dom, because it depends on the DOM’s form.",
     takeaway: "Put it in a child of the form, and that child never needs a pending prop.",
   },
   sources: [
-    { label: "useFormStatus reference", href: "https://react.dev/reference/react-dom/hooks/useFormStatus" },
+    {
+      label: "useFormStatus reference",
+      href: "https://react.dev/reference/react-dom/hooks/useFormStatus",
+    },
     { label: "useActionState reference", href: "https://react.dev/reference/react/useActionState" },
   ],
-};
+}

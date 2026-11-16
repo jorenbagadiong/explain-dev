@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -41,7 +41,8 @@ export function Tags() {
     </button>
   );
 }`,
-          description: "The new array has a different identity, so React sees a change. Earlier renders keep their own untouched array.",
+          description:
+            "The new array has a different identity, so React sees a change. Earlier renders keep their own untouched array.",
         },
       ],
     },
@@ -75,7 +76,8 @@ export function LessonSearch() {
     </div>
   );
 }`,
-          description: "matches cannot fall out of step with query, because it is not stored. There is no matches state and no Effect to keep it updated.",
+          description:
+            "matches cannot fall out of step with query, because it is not stored. There is no matches state and no Effect to keep it updated.",
         },
       ],
     },
@@ -111,7 +113,8 @@ export function Profile() {
 
   return <NameInput name={name} onChange={setName} />;
 }`,
-          description: "NameInput is defined once, so it has the same identity on every render, and it keeps its DOM node and focus.",
+          description:
+            "NameInput is defined once, so it has the same identity on every render, and it keeps its DOM node and focus.",
         },
       ],
     },
@@ -128,38 +131,44 @@ export function Profile() {
         "One large context for everything: every consumer re-renders on any change, so split it.",
         "Suppressing lint rules: they usually indicate a real problem.",
       ],
-      closing: "Some of these are acceptable in context. An index key is fine for a static list that never reorders, for example. The problem is using them without considering why they can go wrong.",
+      closing:
+        "Some of these are acceptable in context. An index key is fine for a static list that never reorders, for example. The problem is using them without considering why they can go wrong.",
     },
   ],
   mistakes: [
     {
       id: "memo-everywhere",
       heading: "Memoizing everything by default",
-      problem: "Wrapping every value in useMemo or useCallback adds code, and it often has no benefit. If the child is not memoized, a stable function changes nothing. It also hides the real data flow from anyone reading the code.",
+      problem:
+        "Wrapping every value in useMemo or useCallback adds code, and it often has no benefit. If the child is not memoized, a stable function changes nothing. It also hides the real data flow from anyone reading the code.",
       correction: "Measure first, or use React Compiler, and optimize where it has an effect.",
     },
     {
       id: "fetch-in-render",
       heading: "Starting work during rendering",
-      problem: "Rendering can happen more than once, and a render may be discarded. A request or subscription started there can run repeatedly, or never be cleaned up, and it breaks the rule that rendering must be pure.",
+      problem:
+        "Rendering can happen more than once, and a render may be discarded. A request or subscription started there can run repeatedly, or never be cleaned up, and it breaks the rule that rendering must be pure.",
       correction: "Use event handlers, Effects, or framework data fetching.",
     },
     {
       id: "state-as-instance",
       heading: "Using state for values that do not affect rendering",
-      problem: "A timer ID or a previous value kept in state causes a re-render every time it changes, with no visible result. It wastes work, and it can cause loops when an Effect depends on that value.",
+      problem:
+        "A timer ID or a previous value kept in state causes a re-render every time it changes, with no visible result. It wastes work, and it can cause loops when an Effect depends on that value.",
       correction: "Use a ref for values that do not affect the output.",
     },
     {
       id: "contradictory-flags",
       heading: "Using several booleans for one status",
-      problem: "isLoading, isError, and isSuccess allow combinations that should be impossible, such as loading and error together. Each update has to set them all correctly, and one mistake leaves the UI contradicting itself.",
+      problem:
+        "isLoading, isError, and isSuccess allow combinations that should be impossible, such as loading and error together. Each update has to set them all correctly, and one mistake leaves the UI contradicting itself.",
       correction: "Use a single status value, or a discriminated union.",
     },
     {
       id: "overusing-context",
       heading: "Reaching for context to avoid passing props",
-      problem: "Context makes data flow harder to see, and it ties components to a provider. Passing a prop through two levels is often clearer, and much of the drilling can be solved by composing children instead.",
+      problem:
+        "Context makes data flow harder to see, and it ties components to a provider. Passing a prop through two levels is often clearer, and much of the drilling can be solved by composing children instead.",
       correction: "Start with props or composition, and use context for widely needed values.",
     },
   ],
@@ -167,32 +176,38 @@ export function Profile() {
     {
       id: "ap-common",
       question: "What are some common React anti-patterns?",
-      answer: "Mutating state, storing derived values in state, chaining Effects to sync state, defining components inside components, unstable keys, and side effects during rendering. Most of them work against the model where UI is calculated from props and state.",
+      answer:
+        "Mutating state, storing derived values in state, chaining Effects to sync state, defining components inside components, unstable keys, and side effects during rendering. Most of them work against the model where UI is calculated from props and state.",
     },
     {
       id: "ap-derived",
       question: "Why is storing derived values in state a problem?",
-      answer: "It creates two sources of truth that must be kept in step, and any update can forget one. Synchronizing with an Effect adds a render with stale data. Calculating during rendering is simpler and always correct, and useMemo can cache it if it is truly expensive.",
+      answer:
+        "It creates two sources of truth that must be kept in step, and any update can forget one. Synchronizing with an Effect adds a render with stale data. Calculating during rendering is simpler and always correct, and useMemo can cache it if it is truly expensive.",
     },
     {
       id: "ap-nested",
       question: "What happens if you define a component inside another?",
-      answer: "It is a new function on each render, so React sees a different type at that position. It removes the old instance and creates a new one, resetting state and DOM, which can lose input focus. Define components at the top level and pass what they need as props.",
+      answer:
+        "It is a new function on each render, so React sees a different type at that position. It removes the old instance and creates a new one, resetting state and DOM, which can lose input focus. Define components at the top level and pass what they need as props.",
     },
     {
       id: "ap-prop-state",
       question: "What is wrong with copying props into state?",
-      answer: "useState only uses its initial value on the first render, so the state stops following the prop. Usually you should read the prop directly. If you do want an initial value, name it initialValue to be clear, and use a key to reset it when necessary.",
+      answer:
+        "useState only uses its initial value on the first render, so the state stops following the prop. Usually you should read the prop directly. If you do want an initial value, name it initialValue to be clear, and use a key to reset it when necessary.",
     },
     {
       id: "ap-index-key",
       question: "When is an array index an acceptable key?",
-      answer: "When the list is static, never reorders or filters, and its items have no state of their own. Otherwise, the index moves with the position rather than the item, so state and DOM can end up on the wrong item. A stable ID from the data is the safer default.",
+      answer:
+        "When the list is static, never reorders or filters, and its items have no state of their own. Otherwise, the index moves with the position rather than the item, so state and DOM can end up on the wrong item. A stable ID from the data is the safer default.",
     },
     {
       id: "ap-ref-render",
       question: "Why shouldn’t you read or write a ref during rendering?",
-      answer: "React does not track refs, so changing one does not trigger a render, and reading one makes output depend on something React does not know about. That breaks the purity of rendering. Use refs in handlers and Effects, and use state for what affects output.",
+      answer:
+        "React does not track refs, so changing one does not trigger a render, and reading one makes output depend on something React does not know about. That breaks the purity of rendering. Use refs in handlers and Effects, and use state for what affects output.",
     },
   ],
   takeaways: [
@@ -202,7 +217,8 @@ export function Profile() {
     "Effects are for outside systems, not for syncing state.",
   ],
   quickReview: {
-    definition: "React anti-patterns are habits that seem to work at first, but which conflict with React’s model, such as mutation and redundant state.",
+    definition:
+      "React anti-patterns are habits that seem to work at first, but which conflict with React’s model, such as mutation and redundant state.",
     keyPoints: [
       "Mutated state keeps the same identity.",
       "Calculate derived values during rendering.",
@@ -226,16 +242,26 @@ export function Profile() {
       "Defining a component inside a component.",
       "Mutating state, then setting the same reference.",
     ],
-    interviewTrap: "“Is an index key always wrong?” No. It is fine for a static list with no reordering, although a stable ID is the safer default.",
+    interviewTrap:
+      "“Is an index key always wrong?” No. It is fine for a static list with no reordering, although a stable ID is the safer default.",
     takeaway: "When code feels like it is fighting React, it probably is.",
   },
   sources: [
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
-    { label: "Choosing the State Structure", href: "https://react.dev/learn/choosing-the-state-structure" },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
+    {
+      label: "Choosing the State Structure",
+      href: "https://react.dev/learn/choosing-the-state-structure",
+    },
     { label: "Updating Arrays in State", href: "https://react.dev/learn/updating-arrays-in-state" },
     { label: "Keeping Components Pure", href: "https://react.dev/learn/keeping-components-pure" },
-    { label: "Preserving and Resetting State", href: "https://react.dev/learn/preserving-and-resetting-state" },
+    {
+      label: "Preserving and Resetting State",
+      href: "https://react.dev/learn/preserving-and-resetting-state",
+    },
     { label: "Rendering Lists", href: "https://react.dev/learn/rendering-lists" },
     { label: "useRef reference", href: "https://react.dev/reference/react/useRef" },
   ],
-};
+}

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -55,7 +55,8 @@ export default function App() {
     </ThemeContext>
   );
 }`,
-          description: "Sidebar does not mention the theme at all. Keeping the value in state means every reader updates when it changes.",
+          description:
+            "Sidebar does not mention the theme at all. Keeping the value in state means every reader updates when it changes.",
         },
       ],
     },
@@ -116,10 +117,12 @@ export default function Page({ posts }: { posts: readonly Post[] }) {
     </Layout>
   );
 }`,
-          description: "Layout no longer needs a posts prop, because the data goes straight from Page to Posts.",
+          description:
+            "Layout no longer needs a posts prop, because the data goes straight from Page to Posts.",
         },
       ],
-      closing: "Good fits for context include theming, the current account, routing, and state shared by distant components, often paired with a reducer.",
+      closing:
+        "Good fits for context include theming, the current account, routing, and state shared by distant components, often paired with a reducer.",
     },
     {
       id: "update-cost",
@@ -149,7 +152,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   return <SessionContext value={value}>{children}</SessionContext>;
 }`,
-          description: "Without useMemo, each render of the provider would create a new object and update every reader. This is an optimization rather than a requirement.",
+          description:
+            "Without useMemo, each render of the provider would create a new object and update every reader. This is an optimization rather than a requirement.",
         },
       ],
     },
@@ -158,31 +162,39 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     {
       id: "context-everywhere",
       heading: "Reaching for context at the first sign of prop passing",
-      problem: "Two or three levels of props feel repetitive, so context seems cleaner. But it hides where data comes from and ties components to a provider, which makes them harder to reuse and to test.",
-      correction: "Keep passing props, or restructure with children, and adopt context when those stop working well.",
+      problem:
+        "Two or three levels of props feel repetitive, so context seems cleaner. But it hides where data comes from and ties components to a provider, which makes them harder to reuse and to test.",
+      correction:
+        "Keep passing props, or restructure with children, and adopt context when those stop working well.",
     },
     {
       id: "provider-same-component",
       heading: "Expecting useContext to see a provider in the same component",
-      problem: "Providing a value and reading it within one component returns the outer value or the default. It looks as if the provider is broken, but the search only goes upward from the caller.",
+      problem:
+        "Providing a value and reading it within one component returns the outer value or the default. It looks as if the provider is broken, but the search only goes upward from the caller.",
       correction: "Move the reading code into a child component rendered inside the provider.",
     },
     {
       id: "new-object-value",
       heading: "Passing a new object on every render",
-      problem: "value={{ user, signOut }} creates a new object each time the provider renders. Under Object.is, that is a change, so every reader re-renders even when nothing inside is different.",
-      correction: "Memoize the value when it is a measured problem, or split contexts that change at different rates.",
+      problem:
+        "value={{ user, signOut }} creates a new object each time the provider renders. Under Object.is, that is a change, so every reader re-renders even when nothing inside is different.",
+      correction:
+        "Memoize the value when it is a measured problem, or split contexts that change at different rates.",
     },
     {
       id: "default-confusion",
       heading: "Treating the default as a fallback for undefined",
-      problem: "A provider with value={undefined} returns undefined to readers, and the default is ignored. A missing value prop, or a misspelled one such as theme=, causes the same surprise.",
-      correction: "Always pass value explicitly. Remember the default only applies when there is no provider at all.",
+      problem:
+        "A provider with value={undefined} returns undefined to readers, and the default is ignored. A missing value prop, or a misspelled one such as theme=, causes the same surprise.",
+      correction:
+        "Always pass value explicitly. Remember the default only applies when there is no provider at all.",
     },
     {
       id: "context-as-store",
       heading: "Treating context as a complete state manager",
-      problem: "One large context holding everything looks like a simple store. But every reader updates on any change, since there are no selectors, so unrelated parts of the page re-render together.",
+      problem:
+        "One large context holding everything looks like a simple store. But every reader updates on any change, since there are no selectors, so unrelated parts of the page re-render together.",
       correction: "Keep contexts focused and separate, and keep state local whenever it can be.",
     },
   ],
@@ -190,32 +202,38 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     {
       id: "what-context-does",
       question: "What problem does context solve?",
-      answer: "It lets a parent provide a value to any component below without passing props through every level. It suits data needed widely or by distant components, such as a theme or the current user, where intermediate components have no use for it.",
+      answer:
+        "It lets a parent provide a value to any component below without passing props through every level. It suits data needed widely or by distant components, such as a theme or the current user, where intermediate components have no use for it.",
     },
     {
       id: "context-vs-props",
       question: "When would you avoid context and just pass props?",
-      answer: "When only a few levels are involved, or when composition with children can remove the middle layers. Props make data flow explicit, and they keep components reusable. Context adds an implicit dependency, so I would rather add it only when simpler options fall short.",
+      answer:
+        "When only a few levels are involved, or when composition with children can remove the middle layers. Props make data flow explicit, and they keep components reusable. Context adds an implicit dependency, so I would rather add it only when simpler options fall short.",
     },
     {
       id: "nearest-provider",
       question: "How does a component decide which provider’s value to read?",
-      answer: "It uses the nearest provider above it for that context, and a nested one overrides an outer one. The search only goes upward, so a provider in the same component does not count. Without any provider, it gets the default.",
+      answer:
+        "It uses the nearest provider above it for that context, and a nested one overrides an outer one. The search only goes upward, so a provider in the same component does not count. Without any provider, it gets the default.",
     },
     {
       id: "context-rerenders",
       question: "How do context changes affect rendering?",
-      answer: "When the value changes under Object.is, every component reading that context re-renders, even if it is wrapped in memo. That is why new object literals are a problem. Splitting contexts and memoizing the value both reduce the cost.",
+      answer:
+        "When the value changes under Object.is, every component reading that context re-renders, even if it is wrapped in memo. That is why new object literals are a problem. Splitting contexts and memoizing the value both reduce the cost.",
     },
     {
       id: "context-vs-redux",
       question: "Is context a replacement for a state management library?",
-      answer: "Not directly. Context transports a value, and something else, such as useState or useReducer, still holds it. It has no selectors, so readers cannot subscribe to a part of it. For frequently changing shared state, an external store may fit better.",
+      answer:
+        "Not directly. Context transports a value, and something else, such as useState or useReducer, still holds it. It has no selectors, so readers cannot subscribe to a part of it. For frequently changing shared state, an external store may fit better.",
     },
     {
       id: "default-value-use",
       question: "What is the default value in createContext for?",
-      answer: "It is used when a component reads the context with no provider above it. A sensible default keeps components working without setup, which helps in tests. It never changes, so anything dynamic needs a provider with state.",
+      answer:
+        "It is used when a component reads the context with no provider above it. A sensible default keeps components working without setup, which helps in tests. It never changes, so anything dynamic needs a provider with state.",
     },
   ],
   takeaways: [
@@ -225,7 +243,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     "A changed value re-renders every reader, and memo does not block it.",
   ],
   quickReview: {
-    definition: "Context lets a component provide a value to everything below it, without passing props through each level.",
+    definition:
+      "Context lets a component provide a value to everything below it, without passing props through each level.",
     keyPoints: [
       "createContext, then render it as a provider, then read with useContext.",
       "The nearest provider above wins.",
@@ -246,18 +265,22 @@ export default function Greeting() {
 
   return <p>Language: {locale}</p>;
 }`,
-      description: "With no provider above, this reads the default of \"en\".",
+      description: 'With no provider above, this reads the default of "en".',
     },
     commonMistakes: [
       "Adopting context before trying props or composition.",
       "Providing and reading in the same component.",
       "Passing a new object value on every render.",
     ],
-    interviewTrap: "“Does memo stop context updates?” No. A component that reads a context re-renders when its value changes, regardless of memo.",
+    interviewTrap:
+      "“Does memo stop context updates?” No. A component that reads a context re-renders when its value changes, regardless of memo.",
     takeaway: "Use context for widely needed values, and keep explicit props as the default.",
   },
   sources: [
-    { label: "Passing Data Deeply with Context", href: "https://react.dev/learn/passing-data-deeply-with-context" },
+    {
+      label: "Passing Data Deeply with Context",
+      href: "https://react.dev/learn/passing-data-deeply-with-context",
+    },
     { label: "useContext reference", href: "https://react.dev/reference/react/useContext" },
   ],
-};
+}

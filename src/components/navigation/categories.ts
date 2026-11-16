@@ -1,24 +1,22 @@
-import { Cloud, Layers3, PanelsTopLeft, Server } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Cloud, Layers3, PanelsTopLeft, Server } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
-export type LearningCategory = "frontend" | "backend" | "fullstack" | "devops";
+export type LearningCategory = "frontend" | "backend" | "fullstack" | "devops"
 
 export type NavigationCategory = {
-  id: LearningCategory;
-  label: string;
-  description: string;
-  icon: LucideIcon;
-} & (
-  | { status: "available"; href: string }
-  | { status: "coming-soon"; href?: never }
-);
+  id: LearningCategory
+  label: string
+  description: string
+  icon: LucideIcon
+} & ({ status: "available"; href: string } | { status: "coming-soon"; href?: never })
 
 // Add an href only when its category page has been implemented.
 export const categories: readonly NavigationCategory[] = [
   {
     id: "frontend",
     label: "Frontend Development",
-    description: "Build clear, accessible interfaces and understand how the web works in the browser.",
+    description:
+      "Build clear, accessible interfaces and understand how the web works in the browser.",
     icon: PanelsTopLeft,
     href: "/frontend",
     status: "available",
@@ -26,7 +24,8 @@ export const categories: readonly NavigationCategory[] = [
   {
     id: "backend",
     label: "Backend Development",
-    description: "Explore the server-side foundations that power reliable applications and services.",
+    description:
+      "Explore the server-side foundations that power reliable applications and services.",
     icon: Server,
     status: "coming-soon",
   },
@@ -44,4 +43,4 @@ export const categories: readonly NavigationCategory[] = [
     icon: Cloud,
     status: "coming-soon",
   },
-];
+]

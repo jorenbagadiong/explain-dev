@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -38,7 +38,8 @@ it("adds a task and clears the field", async () => {
   expect(screen.getByRole("listitem").textContent).toContain("Write tests");
   expect((screen.getByLabelText("New task") as HTMLInputElement).value).toBe("");
 });`,
-          description: "This depends on the separate packages @testing-library/react and @testing-library/user-event, which are not installed here. It also assumes a TodoApp in your own code.",
+          description:
+            "This depends on the separate packages @testing-library/react and @testing-library/user-event, which are not installed here. It also assumes a TodoApp in your own code.",
         },
       ],
     },
@@ -70,7 +71,8 @@ it("closes on Escape and returns focus to the trigger", async () => {
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(document.activeElement).toBe(trigger);
 });`,
-          description: "This uses external packages that are not installed in this project. jsdom does not do layout, so visual focus and scrolling still need a real browser.",
+          description:
+            "This uses external packages that are not installed in this project. jsdom does not do layout, so visual focus and scrolling still need a real browser.",
         },
       ],
     },
@@ -105,7 +107,8 @@ it("reports only valid, trimmed addresses", () => {
   handle("  ana@example.com ");
   expect(onSubmit).toHaveBeenCalledWith("ana@example.com");
 });`,
-          description: "This one runs with what this project already has. Logic separated from markup can be tested with no rendering, and the interaction tests can then cover the wiring.",
+          description:
+            "This one runs with what this project already has. Logic separated from markup can be tested with no rendering, and the interaction tests can then cover the wiring.",
         },
       ],
     },
@@ -120,12 +123,20 @@ it("reports only valid, trimmed addresses", () => {
         {
           id: "component-level",
           title: "Component tests",
-          items: ["Fast, with many cases.", "Good for logic and wiring.", "No layout or real rendering."],
+          items: [
+            "Fast, with many cases.",
+            "Good for logic and wiring.",
+            "No layout or real rendering.",
+          ],
         },
         {
           id: "browser-level",
           title: "Real browser tests",
-          items: ["Slower, with few cases.", "Good for critical flows.", "Verify layout, focus, and scrolling."],
+          items: [
+            "Slower, with few cases.",
+            "Good for critical flows.",
+            "Verify layout, focus, and scrolling.",
+          ],
         },
       ],
     },
@@ -134,31 +145,36 @@ it("reports only valid, trimmed addresses", () => {
     {
       id: "calling-handlers-directly",
       heading: "Calling props directly instead of interacting",
-      problem: "Pulling onClick from a rendered element and calling it skips everything a real click involves. The test would pass, even if the button is disabled or hidden, or has been covered by something else.",
+      problem:
+        "Pulling onClick from a rendered element and calling it skips everything a real click involves. The test would pass, even if the button is disabled or hidden, or has been covered by something else.",
       correction: "Use a real interaction, such as user.click, so that those conditions apply.",
     },
     {
       id: "selector-coupling",
       heading: "Finding controls by class or structure",
-      problem: "Selecting by a class or a child position breaks whenever the markup or styling changes. The behavior is the same, but the test fails, so people lose trust in it.",
+      problem:
+        "Selecting by a class or a child position breaks whenever the markup or styling changes. The behavior is the same, but the test fails, so people lose trust in it.",
       correction: "Find controls by role, label, or visible text.",
     },
     {
       id: "too-many-steps",
       heading: "Testing a whole application in one test",
-      problem: "A test covering ten flows in a row fails at the first problem, hiding the rest, and it is hard to tell what broke. It is also slow to run and awkward to maintain.",
+      problem:
+        "A test covering ten flows in a row fails at the first problem, hiding the rest, and it is hard to tell what broke. It is also slow to run and awkward to maintain.",
       correction: "Keep each test focused on one behavior, and share setup through helpers.",
     },
     {
       id: "ignoring-keyboard",
       heading: "Testing only with clicks",
-      problem: "A suite that only clicks can pass while a control cannot be reached with Tab or activated with a key. Keyboard users are then blocked, and nothing in the suite would ever catch it.",
+      problem:
+        "A suite that only clicks can pass while a control cannot be reached with Tab or activated with a key. Keyboard users are then blocked, and nothing in the suite would ever catch it.",
       correction: "Add keyboard paths for important controls, and verify where focus ends up.",
     },
     {
       id: "jsdom-visibility",
       heading: "Trusting jsdom for visual behavior",
-      problem: "Because jsdom has no layout, a test cannot tell if an element is covered, off-screen, or zero-sized. A test can pass for a button that no real user is able to see or reach.",
+      problem:
+        "Because jsdom has no layout, a test cannot tell if an element is covered, off-screen, or zero-sized. A test can pass for a button that no real user is able to see or reach.",
       correction: "Cover layout-dependent behavior with a real browser test.",
     },
   ],
@@ -166,27 +182,32 @@ it("reports only valid, trimmed addresses", () => {
     {
       id: "ti-how",
       question: "How do you test a user interaction?",
-      answer: "Render the component, find controls as a person would, by role or label, perform the action with user-event, and assert on what changes on screen. That follows arrange, act, assert. It verifies the behavior rather than which internal functions ran.",
+      answer:
+        "Render the component, find controls as a person would, by role or label, perform the action with user-event, and assert on what changes on screen. That follows arrange, act, assert. It verifies the behavior rather than which internal functions ran.",
     },
     {
       id: "ti-keyboard-q",
       question: "How do you test keyboard accessibility in component tests?",
-      answer: "With user-event’s tab and keyboard methods, asserting on document.activeElement, and on the result of key presses such as Escape. This catches a lot, but jsdom has no layout, so visible focus and scrolling still need a real browser.",
+      answer:
+        "With user-event’s tab and keyboard methods, asserting on document.activeElement, and on the result of key presses such as Escape. This catches a lot, but jsdom has no layout, so visible focus and scrolling still need a real browser.",
     },
     {
       id: "ti-mock-fn",
       question: "When should you use a mock function in an interaction test?",
-      answer: "When the component’s job is to report something to its parent, such as onSubmit. A mock records the call, so you can verify the arguments. For behavior visible on screen, I assert on the screen instead, because that is what users experience.",
+      answer:
+        "When the component’s job is to report something to its parent, such as onSubmit. A mock records the call, so you can verify the arguments. For behavior visible on screen, I assert on the screen instead, because that is what users experience.",
     },
     {
       id: "ti-e2e",
       question: "When would you write an end-to-end test instead?",
-      answer: "For critical flows spanning several pages or depending on real layout, such as checkout. They give the most confidence, but they are slow and can be flaky, so I keep them few. Component tests handle variations and edge cases more cheaply.",
+      answer:
+        "For critical flows spanning several pages or depending on real layout, such as checkout. They give the most confidence, but they are slow and can be flaky, so I keep them few. Component tests handle variations and edge cases more cheaply.",
     },
     {
       id: "ti-pass-broken",
       question: "How could an interaction test pass when the feature is broken?",
-      answer: "By calling a handler directly rather than interacting, by not awaiting async work, by mocking the broken part, or by using jsdom for something that needs layout. Good tests use realistic interactions, and they would actually fail if the behavior stopped working.",
+      answer:
+        "By calling a handler directly rather than interacting, by not awaiting async work, by mocking the broken part, or by using jsdom for something that needs layout. Good tests use realistic interactions, and they would actually fail if the behavior stopped working.",
     },
   ],
   takeaways: [
@@ -196,7 +217,8 @@ it("reports only valid, trimmed addresses", () => {
     "Use real browsers for layout, and for a few critical flows.",
   ],
   quickReview: {
-    definition: "Testing interactions means exercising a component through realistic input and accessible controls, then asserting on the result.",
+    definition:
+      "Testing interactions means exercising a component through realistic input and accessible controls, then asserting on the result.",
     keyPoints: [
       "Arrange, act, assert.",
       "Use user-event rather than calling handlers directly.",
@@ -209,20 +231,25 @@ it("reports only valid, trimmed addresses", () => {
       title: "One interaction",
       language: "tsx",
       code: `await user.click(screen.getByRole("button", { name: "Save" }));`,
-      description: "user and screen come from a separate package, not installed here. This finds the button as a user would, then clicks it.",
+      description:
+        "user and screen come from a separate package, not installed here. This finds the button as a user would, then clicks it.",
     },
     commonMistakes: [
       "Calling onClick directly.",
       "Finding controls by class name.",
       "Testing only with mouse clicks.",
     ],
-    interviewTrap: "“Does a passing jsdom test prove the button is usable?” No. jsdom has no layout, so the button could be covered or off-screen.",
+    interviewTrap:
+      "“Does a passing jsdom test prove the button is usable?” No. jsdom has no layout, so the button could be covered or off-screen.",
     takeaway: "If a person could not do what your test does, the test is not telling you much.",
   },
   sources: [
-    { label: "Testing Library: user-event", href: "https://testing-library.com/docs/user-event/intro/" },
+    {
+      label: "Testing Library: user-event",
+      href: "https://testing-library.com/docs/user-event/intro/",
+    },
     { label: "Testing Library: queries", href: "https://testing-library.com/docs/queries/about/" },
     { label: "Vitest: mocking", href: "https://vitest.dev/guide/mocking" },
     { label: "Vitest: test environment", href: "https://vitest.dev/guide/environment" },
   ],
-};
+}

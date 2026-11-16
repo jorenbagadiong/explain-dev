@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -38,7 +38,8 @@ export default function Page() {
     </ThemeContext>
   );
 }`,
-          description: "The context is rendered directly as the provider. Because the value comes from state, changing it re-renders Panel. The default of \"light\" is unused here, since a provider exists.",
+          description:
+            'The context is rendered directly as the provider. Because the value comes from state, changing it re-renders Panel. The default of "light" is unused here, since a provider exists.',
         },
       ],
     },
@@ -88,7 +89,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return <CartContext value={{ count, add: () => setCount(previous => previous + 1) }}>{children}</CartContext>;
 }`,
-          description: "Callers get a non-null Cart, and a missing provider fails with a clear message. The new object each render is acceptable until it is measured to be a cost.",
+          description:
+            "Callers get a non-null Cart, and a missing provider fails with a clear message. The new object each render is acceptable until it is measured to be a cost.",
         },
       ],
     },
@@ -121,7 +123,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return <AuthContext value={value}>{children}</AuthContext>;
 }`,
-          description: "Readers now update only when user changes, and not whenever the provider’s parent renders.",
+          description:
+            "Readers now update only when user changes, and not whenever the provider’s parent renders.",
         },
       ],
     },
@@ -130,31 +133,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "same-component-provider",
       heading: "Reading a context in the component that provides it",
-      problem: "Calling useContext and rendering the provider in one component returns the outer value or the default. It looks as if the provider is ignored, but the Hook only looks at what is above the caller.",
+      problem:
+        "Calling useContext and rendering the provider in one component returns the outer value or the default. It looks as if the provider is ignored, but the Hook only looks at what is above the caller.",
       correction: "Render a child inside the provider, and call useContext there.",
     },
     {
       id: "memo-blocks-context",
       heading: "Expecting memo to stop context updates",
-      problem: "A memo-wrapped component that reads a context still re-renders when the value changes. Trying to stop this with memo does nothing, since memo only compares props, and context is a separate input.",
+      problem:
+        "A memo-wrapped component that reads a context still re-renders when the value changes. Trying to stop this with memo does nothing, since memo only compares props, and context is a separate input.",
       correction: "Split the context, memoize the value, or move the read into a smaller child.",
     },
     {
       id: "undefined-value",
       heading: "Passing undefined to the provider",
-      problem: "A forgotten value prop, or one under the wrong name, provides undefined to everyone below. Since a provider exists, the default is not used, and readers crash with errors that look unrelated.",
+      problem:
+        "A forgotten value prop, or one under the wrong name, provides undefined to everyone below. Since a provider exists, the default is not used, and readers crash with errors that look unrelated.",
       correction: "Always pass value explicitly, and use a checked custom Hook where it helps.",
     },
     {
       id: "conditional-use-context",
       heading: "Calling useContext conditionally",
-      problem: "useContext follows the Rules of Hooks, so calling it inside a condition or loop changes the Hook order between renders. React reports an error, or the wrong values may be returned.",
-      correction: "Call it at the top level. If you need conditional reading, the use API can read a context conditionally.",
+      problem:
+        "useContext follows the Rules of Hooks, so calling it inside a condition or loop changes the Hook order between renders. React reports an error, or the wrong values may be returned.",
+      correction:
+        "Call it at the top level. If you need conditional reading, the use API can read a context conditionally.",
     },
     {
       id: "new-context-per-render",
       heading: "Creating a context inside a component",
-      problem: "createContext inside a component body produces a new context on each render. Providers and readers then hold different references, so readers fall back to the default and the value never arrives.",
+      problem:
+        "createContext inside a component body produces a new context on each render. Providers and readers then hold different references, so readers fall back to the default and the value never arrives.",
       correction: "Create contexts at module level, usually in their own file.",
     },
   ],
@@ -162,32 +171,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "use-context-returns",
       question: "What does useContext return?",
-      answer: "The value passed to the closest provider of that context above the calling component, or the createContext default if there is none. It also subscribes the component, so it re-renders when that value changes.",
+      answer:
+        "The value passed to the closest provider of that context above the calling component, or the createContext default if there is none. It also subscribes the component, so it re-renders when that value changes.",
     },
     {
       id: "provider-not-seen",
       question: "Why might useContext not see a provider?",
-      answer: "The provider may be in the same component or below it, since the search only goes upward. It could be missing, the value prop may be misspelled, or a duplicated module may have produced two context objects with different identities.",
+      answer:
+        "The provider may be in the same component or below it, since the search only goes upward. It could be missing, the value prop may be misspelled, or a duplicated module may have produced two context objects with different identities.",
     },
     {
       id: "context-memo-q",
       question: "Does React.memo prevent re-renders from context?",
-      answer: "No. A component that reads a context re-renders when the value changes, whatever memo does. memo compares props only, so splitting contexts or memoizing the provided value are the tools that actually help.",
+      answer:
+        "No. A component that reads a context re-renders when the value changes, whatever memo does. memo compares props only, so splitting contexts or memoizing the provided value are the tools that actually help.",
     },
     {
       id: "object-value-rerender",
       question: "Why can passing an object to a provider cause extra re-renders?",
-      answer: "React compares the value with Object.is, and an object literal is new each time the provider renders, even with identical contents. So all readers update. useMemo around the object, with useCallback for functions, keeps it stable.",
+      answer:
+        "React compares the value with Object.is, and an object literal is new each time the provider renders, even with identical contents. So all readers update. useMemo around the object, with useCallback for functions, keeps it stable.",
     },
     {
       id: "default-when-used",
       question: "When is the createContext default used?",
-      answer: "Only when no matching provider exists above the reader. It is not used for a provider with an undefined value. Defaults never change, so a useful one keeps components working in tests, and dynamic values need state in a provider.",
+      answer:
+        "Only when no matching provider exists above the reader. It is not used for a provider with an undefined value. Defaults never change, so a useful one keeps components working in tests, and dynamic values need state in a provider.",
     },
     {
       id: "use-vs-use-context",
       question: "How does use(Context) differ from useContext?",
-      answer: "Both read the nearest provider. The use API can also be called inside conditions and loops, while useContext must be at the top level like other Hooks. Otherwise, useContext remains a fine default for ordinary reading.",
+      answer:
+        "Both read the nearest provider. The use API can also be called inside conditions and loops, while useContext must be at the top level like other Hooks. Otherwise, useContext remains a fine default for ordinary reading.",
     },
   ],
   takeaways: [
@@ -197,7 +212,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     "Wrap contexts in custom Hooks to give clearer errors.",
   ],
   quickReview: {
-    definition: "useContext reads and subscribes to the nearest provider’s value for a given context.",
+    definition:
+      "useContext reads and subscribes to the nearest provider’s value for a given context.",
     keyPoints: [
       "It searches upward only.",
       "Values are compared with Object.is.",
@@ -233,11 +249,15 @@ export default function Page() {
       "Expecting memo to block context updates.",
       "Providing undefined, and expecting the default.",
     ],
-    interviewTrap: "“If a provider passes undefined, do readers get the default?” No. The default only applies when no provider exists at all.",
+    interviewTrap:
+      "“If a provider passes undefined, do readers get the default?” No. The default only applies when no provider exists at all.",
     takeaway: "Know where the value comes from: the nearest provider above, and nothing else.",
   },
   sources: [
     { label: "useContext reference", href: "https://react.dev/reference/react/useContext" },
-    { label: "Passing Data Deeply with Context", href: "https://react.dev/learn/passing-data-deeply-with-context" },
+    {
+      label: "Passing Data Deeply with Context",
+      href: "https://react.dev/learn/passing-data-deeply-with-context",
+    },
   ],
-};
+}

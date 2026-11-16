@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -40,7 +40,8 @@ export default function OrderSummary({ items }: OrderSummaryProps) {
     </section>
   );
 }`,
-          description: "The empty case has a different shape altogether, so it gets its own return statement.",
+          description:
+            "The empty case has a different shape altogether, so it gets its own return statement.",
         },
       ],
     },
@@ -71,7 +72,8 @@ export default function InboxTitle({ unread, isOffline }: InboxTitleProps) {
     </header>
   );
 }`,
-          description: "The ternary picks between two strings. Each && either adds a paragraph or leaves a hole, and the number is compared rather than used directly.",
+          description:
+            "The ternary picks between two strings. Each && either adds a paragraph or leaves a hole, and the number is compared rather than used directly.",
         },
       ],
     },
@@ -106,63 +108,77 @@ export default function StatusLabel({ status }: { status: Status }) {
 
   return <p>Status: {label}</p>;
 }`,
-          description: "The variable is local to this render, so reassigning it does not affect purity. The markup below stays flat however many branches there are.",
+          description:
+            "The variable is local to this render, so reassigning it does not affect purity. The markup below stays flat however many branches there are.",
         },
       ],
-      closing: "Conditional rendering also affects state. A component removed from the tree loses its state, so hiding something with a condition is not the same as hiding it with CSS.",
+      closing:
+        "Conditional rendering also affects state. A component removed from the tree loses its state, so hiding something with a condition is not the same as hiding it with CSS.",
     },
   ],
   mistakes: [
     {
       id: "number-on-left",
       heading: "Using a number on the left of &&",
-      problem: "{messages.length && <Inbox />} reads as if nothing shows for an empty list. But when the length is 0, the whole expression evaluates to 0, and React renders that number on the page.",
+      problem:
+        "{messages.length && <Inbox />} reads as if nothing shows for an empty list. But when the length is 0, the whole expression evaluates to 0, and React renders that number on the page.",
       correction: "Make the left side a boolean, as in {messages.length > 0 && <Inbox />}.",
     },
     {
       id: "nested-ternaries",
       heading: "Nesting ternaries deeply",
-      problem: "A chain of conditional operators compiles fine, but its branches become hard to match up. A later change is likely to land on the wrong branch, and reviewers struggle to see every case.",
-      correction: "Use an early return, assign to a variable above the return, or extract a child component for each case.",
+      problem:
+        "A chain of conditional operators compiles fine, but its branches become hard to match up. A later change is likely to land on the wrong branch, and reviewers struggle to see every case.",
+      correction:
+        "Use an early return, assign to a variable above the return, or extract a child component for each case.",
     },
     {
       id: "condition-resets-state",
       heading: "Forgetting that removing a component destroys its state",
-      problem: "Toggling {isOpen && <Form />} seems equivalent to hiding the form. But React removes the component when the condition is false, so anything typed into it is gone when it comes back.",
-      correction: "Keep the state in a parent if it must survive, or hide the element with CSS when both the state and the DOM should remain.",
+      problem:
+        "Toggling {isOpen && <Form />} seems equivalent to hiding the form. But React removes the component when the condition is false, so anything typed into it is gone when it comes back.",
+      correction:
+        "Keep the state in a parent if it must survive, or hide the element with CSS when both the state and the DOM should remain.",
     },
     {
       id: "statement-in-jsx",
       heading: "Writing an if statement inside JSX braces",
-      problem: "An if inside braces is a syntax error, because braces only accept expressions. It is a common first attempt, since the same code would be valid a few lines higher.",
-      correction: "Move the if above the return, or use a conditional expression inside the braces.",
+      problem:
+        "An if inside braces is a syntax error, because braces only accept expressions. It is a common first attempt, since the same code would be valid a few lines higher.",
+      correction:
+        "Move the if above the return, or use a conditional expression inside the braces.",
     },
   ],
   interview: [
     {
       id: "ways-to-conditionally-render",
       question: "What are the common ways to render conditionally in React?",
-      answer: "An if statement with an early return, assigning JSX to a variable, the conditional operator inside markup, and logical AND for something-or-nothing cases. They are all plain JavaScript, so the choice comes down to readability.",
+      answer:
+        "An if statement with an early return, assigning JSX to a variable, the conditional operator inside markup, and logical AND for something-or-nothing cases. They are all plain JavaScript, so the choice comes down to readability.",
     },
     {
       id: "zero-pitfall",
       question: "What is the problem with {count && <Badge />}?",
-      answer: "When count is 0, && returns 0, and React renders numbers, so a 0 appears on the page. The fix is a boolean on the left side, such as count > 0. Values like false, null, and undefined render nothing, which is why the bug only shows for zero.",
+      answer:
+        "When count is 0, && returns 0, and React renders numbers, so a 0 appears on the page. The fix is a boolean on the left side, such as count > 0. Values like false, null, and undefined render nothing, which is why the bug only shows for zero.",
     },
     {
       id: "return-null",
       question: "Is it acceptable for a component to return null?",
-      answer: "Yes, it renders nothing and is valid. It can be surprising, though, because the parent’s JSX still shows the component. Often the parent should decide whether to include it, unless the child truly owns that decision.",
+      answer:
+        "Yes, it renders nothing and is valid. It can be surprising, though, because the parent’s JSX still shows the component. Often the parent should decide whether to include it, unless the child truly owns that decision.",
     },
     {
       id: "css-vs-condition",
       question: "What is the difference between hiding with a condition and hiding with CSS?",
-      answer: "A condition removes the component from the tree, so its state and DOM are destroyed and re-created on return. CSS keeps both alive and only changes visibility. I choose based on whether the state should survive and on the cost of mounting.",
+      answer:
+        "A condition removes the component from the tree, so its state and DOM are destroyed and re-created on return. CSS keeps both alive and only changes visibility. I choose based on whether the state should survive and on the cost of mounting.",
     },
     {
       id: "no-special-syntax",
       question: "Why doesn’t React have a template directive like v-if?",
-      answer: "JSX is JavaScript, so React reuses the language’s own control flow rather than adding its own. Elements are plain values, which means choosing between them with normal operators needs nothing extra.",
+      answer:
+        "JSX is JavaScript, so React reuses the language’s own control flow rather than adding its own. Elements are plain values, which means choosing between them with normal operators needs nothing extra.",
     },
   ],
   takeaways: [
@@ -172,7 +188,8 @@ export default function StatusLabel({ status }: { status: Status }) {
     "A conditionally removed component loses its state.",
   ],
   quickReview: {
-    definition: "Conditional rendering means returning different elements using ordinary JavaScript control flow.",
+    definition:
+      "Conditional rendering means returning different elements using ordinary JavaScript control flow.",
     keyPoints: [
       "Early returns suit a special case that changes the whole result.",
       "A ternary chooses between two results inside markup.",
@@ -194,11 +211,16 @@ export default function StatusLabel({ status }: { status: Status }) {
       "Nesting ternaries until the branches are unreadable.",
       "Expecting state to survive a conditional removal.",
     ],
-    interviewTrap: "“Are {show && <Form />} and hiding with CSS the same?” No. The condition destroys the form’s state and DOM, while CSS keeps both.",
-    takeaway: "Use the plainest JavaScript that reads well, and remember what removal does to state.",
+    interviewTrap:
+      "“Are {show && <Form />} and hiding with CSS the same?” No. The condition destroys the form’s state and DOM, while CSS keeps both.",
+    takeaway:
+      "Use the plainest JavaScript that reads well, and remember what removal does to state.",
   },
   sources: [
     { label: "Conditional Rendering", href: "https://react.dev/learn/conditional-rendering" },
-    { label: "Preserving and Resetting State", href: "https://react.dev/learn/preserving-and-resetting-state" },
+    {
+      label: "Preserving and Resetting State",
+      href: "https://react.dev/learn/preserving-and-resetting-state",
+    },
   ],
-};
+}

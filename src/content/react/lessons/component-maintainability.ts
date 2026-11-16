@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -43,7 +43,8 @@ export function LessonSummary({ lessons }: { lessons: readonly Lesson[] }) {
     </p>
   );
 }`,
-          description: "The rule can be tested with no rendering, and other features can reuse it. The component only describes how to display the result.",
+          description:
+            "The rule can be tested with no rendering, and other features can reuse it. The component only describes how to display the result.",
         },
       ],
     },
@@ -75,7 +76,8 @@ export function SaveMessage({ status }: { status: SaveStatus }) {
       return <p role="alert">{status.message}</p>;
   }
 }`,
-          description: "A message exists only when saving has failed, so the type rules out contradictory states, and the switch handles each kind in one place.",
+          description:
+            "A message exists only when saving has failed, so the type rules out contradictory states, and the switch handles each kind in one place.",
         },
       ],
     },
@@ -88,14 +90,24 @@ export function SaveMessage({ status }: { status: SaveStatus }) {
       ],
       visual: {
         heading: "Separating wiring from display",
-        context: "Indentation shows what renders what. Knowledge of the outside world stays in the top component.",
+        context:
+          "Indentation shows what renders what. Knowledge of the outside world stays in the top component.",
         root: {
           id: "feature",
           title: "LessonPage",
           description: "Connects to routing and data, and passes plain values down.",
           children: [
-            { id: "list", title: "LessonList", description: "Receives lessons as props, and knows nothing about where they came from." },
-            { id: "filter", title: "LessonFilter", description: "Receives a value and an onChange prop." },
+            {
+              id: "list",
+              title: "LessonList",
+              description:
+                "Receives lessons as props, and knows nothing about where they came from.",
+            },
+            {
+              id: "filter",
+              title: "LessonFilter",
+              description: "Receives a value and an onChange prop.",
+            },
           ],
         },
         note: "This is a guideline. A small app may not need the separation, and it should not be applied mechanically.",
@@ -114,31 +126,36 @@ export function SaveMessage({ status }: { status: SaveStatus }) {
     {
       id: "god-component",
       heading: "Letting one component do everything",
-      problem: "A component that fetches, validates, and renders a whole page has many reasons to change. Every edit risks unrelated behavior, and any test has to set up all of it, so people become reluctant to touch it.",
+      problem:
+        "A component that fetches, validates, and renders a whole page has many reasons to change. Every edit risks unrelated behavior, and any test has to set up all of it, so people become reluctant to touch it.",
       correction: "Split by responsibility, and move rules into plain functions.",
     },
     {
       id: "boolean-props",
       heading: "Adding a boolean prop for every variation",
-      problem: "isCompact, isPrimary, and hideIcon multiply into combinations that nobody has tested. Each new requirement adds another flag, and the component’s body fills with conditions, until no one is sure what is valid.",
+      problem:
+        "isCompact, isPrimary, and hideIcon multiply into combinations that nobody has tested. Each new requirement adds another flag, and the component’s body fills with conditions, until no one is sure what is valid.",
       correction: "Use composition with children, or one variant prop.",
     },
     {
       id: "premature-abstraction",
       heading: "Abstracting too early",
-      problem: "A shared component made after seeing only two similar cases often guesses wrong about what varies. Later needs arrive as more options, and it becomes harder to understand than the duplicated code ever was.",
+      problem:
+        "A shared component made after seeing only two similar cases often guesses wrong about what varies. Later needs arrive as more options, and it becomes harder to understand than the duplicated code ever was.",
       correction: "Tolerate some repetition until the real pattern is clear.",
     },
     {
       id: "splitting-too-much",
       heading: "Splitting everything into tiny components",
-      problem: "Dozens of tiny components passing props between them can make simple behavior difficult to follow. A reader must jump between files to understand one screen, so the code is harder to change.",
+      problem:
+        "Dozens of tiny components passing props between them can make simple behavior difficult to follow. A reader must jump between files to understand one screen, so the code is harder to change.",
       correction: "Extract when a piece has its own purpose, state, or reuse.",
     },
     {
       id: "vague-names",
       heading: "Using vague names",
-      problem: "Names such as Wrapper, Manager, or utils say nothing about their purpose, and they attract unrelated code. Readers then need to open each file to find out what it does, which slows every later change.",
+      problem:
+        "Names such as Wrapper, Manager, or utils say nothing about their purpose, and they attract unrelated code. Readers then need to open each file to find out what it does, which slows every later change.",
       correction: "Name things for what they mean in the application.",
     },
   ],
@@ -146,32 +163,38 @@ export function SaveMessage({ status }: { status: SaveStatus }) {
     {
       id: "cm-split",
       question: "How do you decide when to split a component?",
-      answer: "When a piece has its own reason to change, its own state, or real reuse, or when logic is hiding among markup. Line count alone is a weak signal. Splitting has a cost as well, since each new component adds an interface and a name to understand.",
+      answer:
+        "When a piece has its own reason to change, its own state, or real reuse, or when logic is hiding among markup. Line count alone is a weak signal. Splitting has a cost as well, since each new component adds an interface and a name to understand.",
     },
     {
       id: "cm-maintainable",
       question: "What makes a component maintainable?",
-      answer: "A clear responsibility, a small and honest props interface, good names, and few hidden dependencies. Someone can understand it quickly, change it safely, and test it without the entire app. Good tests and consistent conventions support that as well.",
+      answer:
+        "A clear responsibility, a small and honest props interface, good names, and few hidden dependencies. Someone can understand it quickly, change it safely, and test it without the entire app. Good tests and consistent conventions support that as well.",
     },
     {
       id: "cm-reuse",
       question: "When should you make a component reusable?",
-      answer: "After a pattern has actually appeared a few times, and I can see what really varies. Designing for imagined reuse often leads to many options that are never used. A little duplication costs less than the wrong abstraction, which is hard to undo.",
+      answer:
+        "After a pattern has actually appeared a few times, and I can see what really varies. Designing for imagined reuse often leads to many options that are never used. A little duplication costs less than the wrong abstraction, which is hard to undo.",
     },
     {
       id: "cm-coupling",
       question: "How do you reduce coupling in React components?",
-      answer: "Pass data through props or children rather than reaching for global systems everywhere, and keep the wiring to those systems in a few feature-level components. Plain functions hold rules. Then display components can be reused and tested on their own.",
+      answer:
+        "Pass data through props or children rather than reaching for global systems everywhere, and keep the wiring to those systems in a few feature-level components. Plain functions hold rules. Then display components can be reused and tested on their own.",
     },
     {
       id: "cm-structure",
       question: "How would you organize a large React codebase?",
-      answer: "Usually by feature, keeping components, Hooks, and tests that change together close, with a small shared area for truly generic pieces. React does not require any particular structure, so consistency and clear boundaries matter more than specific folder names.",
+      answer:
+        "Usually by feature, keeping components, Hooks, and tests that change together close, with a small shared area for truly generic pieces. React does not require any particular structure, so consistency and clear boundaries matter more than specific folder names.",
     },
     {
       id: "cm-state-location",
       question: "How does the location of state affect maintainability?",
-      answer: "State kept as low as possible limits what re-renders, and it limits what must understand that state. Lifting it only when components truly share it keeps each one simple. Global state used by default spreads knowledge widely, which makes changes riskier.",
+      answer:
+        "State kept as low as possible limits what re-renders, and it limits what must understand that state. Lifting it only when components truly share it keeps each one simple. Global state used by default spreads knowledge widely, which makes changes riskier.",
     },
   ],
   takeaways: [
@@ -181,7 +204,8 @@ export function SaveMessage({ status }: { status: SaveStatus }) {
     "Wait for real patterns before abstracting.",
   ],
   quickReview: {
-    definition: "Component maintainability means keeping responsibilities, naming, and dependencies understandable as features grow.",
+    definition:
+      "Component maintainability means keeping responsibilities, naming, and dependencies understandable as features grow.",
     keyPoints: [
       "One clear responsibility per component.",
       "Name things for what they mean.",
@@ -203,14 +227,27 @@ export function SaveMessage({ status }: { status: SaveStatus }) {
       "Adding a boolean prop for each variation.",
       "Abstracting after seeing only two cases.",
     ],
-    interviewTrap: "“Is a 300-line component always bad?” Not necessarily. Length is a clue, and responsibilities are what count.",
+    interviewTrap:
+      "“Is a 300-line component always bad?” Not necessarily. Length is a clue, and responsibilities are what count.",
     takeaway: "Make the next change easier, because there will always be a next change.",
   },
   sources: [
     { label: "Thinking in React", href: "https://react.dev/learn/thinking-in-react" },
-    { label: "Sharing State Between Components", href: "https://react.dev/learn/sharing-state-between-components" },
-    { label: "Passing Props to a Component", href: "https://react.dev/learn/passing-props-to-a-component" },
-    { label: "Reusing Logic with Custom Hooks", href: "https://react.dev/learn/reusing-logic-with-custom-hooks" },
-    { label: "Importing and Exporting Components", href: "https://react.dev/learn/importing-and-exporting-components" },
+    {
+      label: "Sharing State Between Components",
+      href: "https://react.dev/learn/sharing-state-between-components",
+    },
+    {
+      label: "Passing Props to a Component",
+      href: "https://react.dev/learn/passing-props-to-a-component",
+    },
+    {
+      label: "Reusing Logic with Custom Hooks",
+      href: "https://react.dev/learn/reusing-logic-with-custom-hooks",
+    },
+    {
+      label: "Importing and Exporting Components",
+      href: "https://react.dev/learn/importing-and-exporting-components",
+    },
   ],
-};
+}

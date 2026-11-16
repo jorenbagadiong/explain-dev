@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -14,7 +14,11 @@ export const lesson: LessonArticle = {
         {
           id: "shared",
           title: "Usually belongs in the component",
-          items: ["Accessibility behavior.", "Consistent visual states.", "Structure of its own parts."],
+          items: [
+            "Accessibility behavior.",
+            "Consistent visual states.",
+            "Structure of its own parts.",
+          ],
         },
         {
           id: "caller",
@@ -52,7 +56,8 @@ export default function Toolbar() {
     </Button>
   );
 }`,
-          description: "The component owns variant styling and a safer default type, while everything else passes through. Spreading is appropriate here, because this is a genuine wrapper around one element.",
+          description:
+            "The component owns variant styling and a safer default type, while everything else passes through. Spreading is appropriate here, because this is a genuine wrapper around one element.",
         },
       ],
     },
@@ -111,64 +116,77 @@ export default function Faq({ question, answer }: { question: string; answer: st
     {
       id: "business-logic-in-shared",
       heading: "Putting screen-specific logic in a shared component",
-      problem: "A shared Card that fetches its own data or knows about a specific page cannot be used anywhere else without bringing all of that along. Tests also need to set up that page’s world.",
-      correction: "Keep shared components generic, and pass data and callbacks from the screen that owns them.",
+      problem:
+        "A shared Card that fetches its own data or knows about a specific page cannot be used anywhere else without bringing all of that along. Tests also need to set up that page’s world.",
+      correction:
+        "Keep shared components generic, and pass data and callbacks from the screen that owns them.",
     },
     {
       id: "missing-rest-props",
       heading: "Not forwarding native attributes",
-      problem: "A Button that accepts only label and onClick cannot receive aria-label or disabled. Callers either work around it or you keep adding one prop at a time, and accessibility is often the part that gets missed.",
+      problem:
+        "A Button that accepts only label and onClick cannot receive aria-label or disabled. Callers either work around it or you keep adding one prop at a time, and accessibility is often the part that gets missed.",
       correction: "Accept the element’s native props and spread them onto the element.",
     },
     {
       id: "wrong-abstraction",
       heading: "Forcing different things into one abstraction",
-      problem: "Two pieces of UI that merely look alike may change for different reasons. Sharing one component then needs flags for each case, and each change risks breaking the other screen.",
+      problem:
+        "Two pieces of UI that merely look alike may change for different reasons. Sharing one component then needs flags for each case, and each change risks breaking the other screen.",
       correction: "Keep them separate until they prove to change together.",
     },
     {
       id: "default-submit",
       heading: "Forgetting a button’s default type",
-      problem: "A plain button inside a form defaults to type submit. A shared Button used for Cancel inside a form will submit that form when clicked, which is a confusing bug far from the component.",
+      problem:
+        "A plain button inside a form defaults to type submit. A shared Button used for Cancel inside a form will submit that form when clicked, which is a confusing bug far from the component.",
       correction: "Default to type button in your shared component, and let callers override it.",
     },
     {
       id: "no-style-escape",
       heading: "Blocking all customization",
-      problem: "Dropping className when wrapping an element means callers cannot adjust spacing or layout. They then add wrapper divs or copy the component, which is how a design system loses its value.",
-      correction: "Merge a caller’s className with your own, so spacing and layout stay adjustable.",
+      problem:
+        "Dropping className when wrapping an element means callers cannot adjust spacing or layout. They then add wrapper divs or copy the component, which is how a design system loses its value.",
+      correction:
+        "Merge a caller’s className with your own, so spacing and layout stay adjustable.",
     },
   ],
   interview: [
     {
       id: "reuse-what",
       question: "What makes a component truly reusable?",
-      answer: "It makes only the decisions that apply everywhere it is used, and it leaves screen-specific ones to its caller through props and children. It is also accessible by default and accepts native attributes, so callers rarely need to work around it.",
+      answer:
+        "It makes only the decisions that apply everywhere it is used, and it leaves screen-specific ones to its caller through props and children. It is also accessible by default and accepts native attributes, so callers rarely need to work around it.",
     },
     {
       id: "reuse-when",
       question: "When should you extract a shared component?",
-      answer: "When the same decision repeats and a fix should reach every use, usually after seeing it a few times. Things that merely look alike may need to change for different reasons, so some duplication is better than the wrong abstraction.",
+      answer:
+        "When the same decision repeats and a fix should reach every use, usually after seeing it a few times. Things that merely look alike may need to change for different reasons, so some duplication is better than the wrong abstraction.",
     },
     {
       id: "hook-or-component",
       question: "How do you decide between a shared component and a custom Hook?",
-      answer: "If markup and appearance repeat, use a component. If only the logic repeats and the markup varies, use a custom Hook. Sometimes you want both, with a Hook for the behavior and a component built on top of it.",
+      answer:
+        "If markup and appearance repeat, use a component. If only the logic repeats and the markup varies, use a custom Hook. Sometimes you want both, with a Hook for the behavior and a component built on top of it.",
     },
     {
       id: "spread-props-q",
       question: "Why spread native props onto a wrapped element?",
-      answer: "Callers can add aria-label, disabled, or data attributes without you adding a prop for each. ComponentProps gives you the right types. I limit spreading to real wrappers of one element, because it can otherwise hide what a component accepts.",
+      answer:
+        "Callers can add aria-label, disabled, or data attributes without you adding a prop for each. ComponentProps gives you the right types. I limit spreading to real wrappers of one element, because it can otherwise hide what a component accepts.",
     },
     {
       id: "generic-limits",
       question: "What are the risks of making components too generic?",
-      answer: "Options multiply, and combinations go untested. The component becomes hard to change, since every caller depends on it. Over-general APIs also tend to be harder to use than a simple specific component, so I would generalize only for real, repeated needs.",
+      answer:
+        "Options multiply, and combinations go untested. The component becomes hard to change, since every caller depends on it. Over-general APIs also tend to be harder to use than a simple specific component, so I would generalize only for real, repeated needs.",
     },
     {
       id: "undo-abstraction",
       question: "What would you do with a shared component that keeps gaining special cases?",
-      answer: "I would consider splitting it, or copying it back into the callers that diverged. If special cases accumulate, it is a sign those uses are not really the same thing, and a duplicated component can be simpler than a heavily conditional shared one.",
+      answer:
+        "I would consider splitting it, or copying it back into the callers that diverged. If special cases accumulate, it is a sign those uses are not really the same thing, and a duplicated component can be simpler than a heavily conditional shared one.",
     },
   ],
   takeaways: [
@@ -178,7 +196,8 @@ export default function Faq({ question, answer }: { question: string; answer: st
     "Wait for real repetition, and undo abstractions that stop fitting.",
   ],
   quickReview: {
-    definition: "A reusable component owns only the decisions shared by all its uses, and leaves the rest to its callers.",
+    definition:
+      "A reusable component owns only the decisions shared by all its uses, and leaves the rest to its callers.",
     keyPoints: [
       "ComponentProps types a wrapper’s native attributes.",
       "Default buttons to type button.",
@@ -202,12 +221,19 @@ export function TextInput({ className = "", ...props }: ComponentProps<"input">)
       "Dropping aria attributes and className.",
       "Sharing things that only look similar.",
     ],
-    interviewTrap: "“Should you remove all duplication?” No. Duplication that is accidental should stay, since sharing it couples things that change for different reasons.",
+    interviewTrap:
+      "“Should you remove all duplication?” No. Duplication that is accidental should stay, since sharing it couples things that change for different reasons.",
     takeaway: "Share a decision only when you want it to change everywhere at once.",
   },
   sources: [
     { label: "Thinking in React", href: "https://react.dev/learn/thinking-in-react" },
-    { label: "Reusing Logic with Custom Hooks", href: "https://react.dev/learn/reusing-logic-with-custom-hooks" },
-    { label: "Passing Props to a Component", href: "https://react.dev/learn/passing-props-to-a-component" },
+    {
+      label: "Reusing Logic with Custom Hooks",
+      href: "https://react.dev/learn/reusing-logic-with-custom-hooks",
+    },
+    {
+      label: "Passing Props to a Component",
+      href: "https://react.dev/learn/passing-props-to-a-component",
+    },
   ],
-};
+}

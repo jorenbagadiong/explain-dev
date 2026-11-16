@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "C",
@@ -41,14 +41,17 @@ export default function ConnectionStatus() {
 
   return <p>{isOnline ? "Online" : "Disconnected"}</p>;
 }`,
-          description: "subscribe is defined outside the component, so React does not re-subscribe on each render. The server snapshot assumes online for the HTML.",
+          description:
+            "subscribe is defined outside the component, so React does not re-subscribe on each render. The server snapshot assumes online for the HTML.",
         },
       ],
     },
     {
       id: "the-contract",
       heading: "The contract for each function",
-      paragraphs: ["Each argument has a specific job, and bugs usually come from breaking one of these rules."],
+      paragraphs: [
+        "Each argument has a specific job, and bugs usually come from breaking one of these rules.",
+      ],
       list: [
         "subscribe receives a callback, subscribes it to the store, and returns a cleanup function. The store calls the callback whenever it changes.",
         "getSnapshot returns the current data. While the store has not changed, repeated calls must return the same value, because React compares results with Object.is.",
@@ -98,7 +101,8 @@ export default function TaskCount() {
     </button>
   );
 }`,
-          description: "add replaces the array, so getSnapshot returns one stable reference until the data actually changes. Module-level stores like this one are shared across requests on a server, so a real server-rendered app needs more care.",
+          description:
+            "add replaces the array, so getSnapshot returns one stable reference until the data actually changes. Module-level stores like this one are shared across requests on a server, so a real server-rendered app needs more care.",
         },
       ],
     },
@@ -132,7 +136,8 @@ export function useMediaQuery(query: string): boolean {
     () => false,
   );
 }`,
-          description: "Components usually call this Hook through a custom Hook like this one. subscribe changes only when query does. The snapshot functions return booleans, which compare equal by value, so inline versions are safe here.",
+          description:
+            "Components usually call this Hook through a custom Hook like this one. subscribe changes only when query does. The snapshot functions return booleans, which compare equal by value, so inline versions are safe here.",
         },
       ],
     },
@@ -149,64 +154,76 @@ export function useMediaQuery(query: string): boolean {
     {
       id: "new-snapshot",
       heading: "Returning a new object from getSnapshot",
-      problem: "return { todos: store.todos } looks harmless, but it creates a new reference on every call. React sees a change each time, producing an infinite loop and an error about caching the result.",
+      problem:
+        "return { todos: store.todos } looks harmless, but it creates a new reference on every call. React sees a change each time, producing an infinite loop and an error about caching the result.",
       correction: "Return existing immutable data, or cache the snapshot until the store changes.",
     },
     {
       id: "inline-subscribe",
       heading: "Defining subscribe inline",
-      problem: "An inline subscribe is a new function on each render, so React resubscribes every time. It works, but it causes needless churn, and it may be expensive for a real store or a network connection.",
+      problem:
+        "An inline subscribe is a new function on each render, so React resubscribes every time. It works, but it causes needless churn, and it may be expensive for a real store or a network connection.",
       correction: "Define it outside the component, or use useCallback when it depends on props.",
     },
     {
       id: "no-server-snapshot",
       heading: "Omitting getServerSnapshot in server-rendered code",
-      problem: "Without it, server rendering throws an error, and it can force client-only rendering up to a Suspense boundary. Reading browser APIs there is impossible, so the component has no initial value.",
+      problem:
+        "Without it, server rendering throws an error, and it can force client-only rendering up to a Suspense boundary. Reading browser APIs there is impossible, so the component has no initial value.",
       correction: "Provide a server snapshot that matches what the client uses during hydration.",
     },
     {
       id: "instead-of-state",
       heading: "Using it for state React could own",
-      problem: "A hand-written store for local UI state looks clean, but it gives up Transitions for those updates and adds subscription code that useState does not need.",
+      problem:
+        "A hand-written store for local UI state looks clean, but it gives up Transitions for those updates and adds subscription code that useState does not need.",
       correction: "Use useState or useReducer unless the state truly lives outside React.",
     },
     {
       id: "mismatched-server-value",
       heading: "Returning different data at hydration",
-      problem: "A server snapshot that reads something different on the client produces a hydration mismatch. This appears when the function reads live browser data rather than what the server used.",
-      correction: "Serialize the server’s data for the client, or use a fixed value during hydration.",
+      problem:
+        "A server snapshot that reads something different on the client produces a hydration mismatch. This appears when the function reads live browser data rather than what the server used.",
+      correction:
+        "Serialize the server’s data for the client, or use a fixed value during hydration.",
     },
   ],
   interview: [
     {
       id: "uses-what",
       question: "What is useSyncExternalStore for?",
-      answer: "It subscribes a component to data outside React, such as a browser API or a third-party store, and it keeps the rendered output consistent with that data. State that React can own should use useState or useReducer instead.",
+      answer:
+        "It subscribes a component to data outside React, such as a browser API or a third-party store, and it keeps the rendered output consistent with that data. State that React can own should use useState or useReducer instead.",
     },
     {
       id: "uses-why-not-effect",
       question: "Why not subscribe with useEffect and useState?",
-      answer: "That can work, but with concurrent rendering, different parts of the tree could read different values from a mutable store during one render, which is called tearing. This Hook guarantees a consistent snapshot, and it handles server snapshots too.",
+      answer:
+        "That can work, but with concurrent rendering, different parts of the tree could read different values from a mutable store during one render, which is called tearing. This Hook guarantees a consistent snapshot, and it handles server snapshots too.",
     },
     {
       id: "uses-snapshot-rule",
       question: "What is the rule for getSnapshot?",
-      answer: "While the store is unchanged, repeated calls must return the same value, compared with Object.is, and the value must be immutable. Returning a new object each time causes an infinite loop and an error about caching.",
+      answer:
+        "While the store is unchanged, repeated calls must return the same value, compared with Object.is, and the value must be immutable. Returning a new object each time causes an infinite loop and an error about caching.",
     },
     {
       id: "uses-server",
       question: "What does getServerSnapshot do?",
-      answer: "It provides the snapshot during server rendering and hydration, and it must return the same data in both. Without it, server rendering throws. A common approach is to send the server’s data to the client through the page and read it back.",
+      answer:
+        "It provides the snapshot during server rendering and hydration, and it must return the same data in both. Without it, server rendering throws. A common approach is to send the server’s data to the client through the page and read it back.",
     },
     {
       id: "uses-transition",
       question: "How does it behave during a Transition?",
-      answer: "Store updates cannot be non-blocking. If the store changes during a Transition, React restarts the update as blocking, so every component shows the same store version. So suspending on store values can bring up fallbacks, which harms the experience.",
+      answer:
+        "Store updates cannot be non-blocking. If the store changes during a Transition, React restarts the update as blocking, so every component shows the same store version. So suspending on store values can bring up fallbacks, which harms the experience.",
     },
     {
       id: "uses-resubscribe",
       question: "When does React re-subscribe?",
-      answer: "Whenever a render passes a different subscribe function. An inline definition does this every time, so it should be defined outside the component or memoized with useCallback if it depends on props.",
+      answer:
+        "Whenever a render passes a different subscribe function. An inline definition does this every time, so it should be defined outside the component or memoized with useCallback if it depends on props.",
     },
   ],
   takeaways: [
@@ -216,7 +233,8 @@ export function useMediaQuery(query: string): boolean {
     "Prefer useState and useReducer when React can own the state.",
   ],
   quickReview: {
-    definition: "useSyncExternalStore subscribes a component to an external store and returns a consistent snapshot of its data.",
+    definition:
+      "useSyncExternalStore subscribes a component to an external store and returns a consistent snapshot of its data.",
     keyPoints: [
       "Arguments are subscribe, getSnapshot, and getServerSnapshot.",
       "getSnapshot is compared with Object.is.",
@@ -229,7 +247,10 @@ export function useMediaQuery(query: string): boolean {
       title: "Subscribing",
       language: "tsx",
       code: `const value = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);`,
-      typecheckContext: { before: `import { useSyncExternalStore } from "react";\ndeclare const store: { subscribe: (callback: () => void) => () => void; getSnapshot: () => number };\nexport function useExample() {`, after: "return value;\n}" },
+      typecheckContext: {
+        before: `import { useSyncExternalStore } from "react";\ndeclare const store: { subscribe: (callback: () => void) => () => void; getSnapshot: () => number };\nexport function useExample() {`,
+        after: "return value;\n}",
+      },
       description: "React reads the snapshot when rendering and re-renders when it changes.",
     },
     commonMistakes: [
@@ -237,11 +258,16 @@ export function useMediaQuery(query: string): boolean {
       "Writing subscribe inline in the component.",
       "Leaving out getServerSnapshot with server rendering.",
     ],
-    interviewTrap: "“Can store updates be marked as Transitions?” No. A store change forces a blocking update to keep all components consistent.",
-    takeaway: "Reach for it only at the boundary with non-React data, and keep its snapshots stable.",
+    interviewTrap:
+      "“Can store updates be marked as Transitions?” No. A store change forces a blocking update to keep all components consistent.",
+    takeaway:
+      "Reach for it only at the boundary with non-React data, and keep its snapshots stable.",
   },
   sources: [
-    { label: "useSyncExternalStore reference", href: "https://react.dev/reference/react/useSyncExternalStore" },
+    {
+      label: "useSyncExternalStore reference",
+      href: "https://react.dev/reference/react/useSyncExternalStore",
+    },
     { label: "useTransition reference", href: "https://react.dev/reference/react/useTransition" },
   ],
-};
+}

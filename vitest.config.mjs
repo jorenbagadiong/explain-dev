@@ -1,6 +1,6 @@
-import { fileURLToPath } from "node:url";
-import { labBuildIdentity } from "./scripts/lab-build.mjs";
-import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "node:url"
+import { labBuildIdentity } from "./scripts/lab-build.mjs"
+import { defineConfig } from "vitest/config"
 
 export default defineConfig({
   define: { "process.env.NEXT_PUBLIC_LAB_BUILD_ID": JSON.stringify(labBuildIdentity()) },
@@ -13,4 +13,4 @@ export default defineConfig({
     unstubGlobals: true,
     restoreMocks: true,
   },
-});
+})

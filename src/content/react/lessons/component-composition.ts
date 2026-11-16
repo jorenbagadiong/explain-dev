@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -44,7 +44,8 @@ export default function ProductGrid({ products }: { products: readonly Product[]
     </section>
   );
 }`,
-          description: "Price knows nothing about cards, and ProductCard knows nothing about grids. Each can be reused or changed separately.",
+          description:
+            "Price knows nothing about cards, and ProductCard knows nothing about grids. Each can be reused or changed separately.",
         },
       ],
     },
@@ -57,7 +58,8 @@ export default function ProductGrid({ products }: { products: readonly Product[]
       ],
       visual: {
         heading: "Mapping a feature to components",
-        context: "A searchable product table, broken into a tree. Indentation shows which component renders which.",
+        context:
+          "A searchable product table, broken into a tree. Indentation shows which component renders which.",
         root: {
           id: "table",
           title: "FilterableProductTable",
@@ -69,7 +71,11 @@ export default function ProductGrid({ products }: { products: readonly Product[]
               title: "ProductTable",
               description: "Displays and filters the list.",
               children: [
-                { id: "category-row", title: "ProductCategoryRow", description: "One category heading." },
+                {
+                  id: "category-row",
+                  title: "ProductCategoryRow",
+                  description: "One category heading.",
+                },
                 { id: "product-row", title: "ProductRow", description: "One product." },
               ],
             },
@@ -88,12 +94,20 @@ export default function ProductGrid({ products }: { products: readonly Product[]
         {
           id: "flags",
           title: "Growing through flags",
-          items: ["One component with many boolean props.", "Combinations multiply, and some make no sense.", "Every new need changes shared code."],
+          items: [
+            "One component with many boolean props.",
+            "Combinations multiply, and some make no sense.",
+            "Every new need changes shared code.",
+          ],
         },
         {
           id: "parts",
           title: "Growing through composition",
-          items: ["Small parts that callers arrange.", "Each use case reads clearly.", "New needs often add a part and change nothing else."],
+          items: [
+            "Small parts that callers arrange.",
+            "Each use case reads clearly.",
+            "New needs often add a part and change nothing else.",
+          ],
         },
       ],
       examples: [
@@ -127,7 +141,8 @@ export default function DeleteDialog({ onConfirm, onCancel }: { onConfirm: () =>
     </Dialog>
   );
 }`,
-          description: "Dialog provides the frame, and DeleteDialog supplies its own content without any new props on Dialog.",
+          description:
+            "Dialog provides the frame, and DeleteDialog supplies its own content without any new props on Dialog.",
         },
       ],
     },
@@ -144,64 +159,77 @@ export default function DeleteDialog({ onConfirm, onCancel }: { onConfirm: () =>
     {
       id: "boolean-explosion",
       heading: "Adding a boolean prop for every variation",
-      problem: "Each flag looks like a small change, but flags multiply into combinations nobody tested. Soon a component has branches for isCompact, isDark, and hasIcon together, and a fix for one case breaks another.",
+      problem:
+        "Each flag looks like a small change, but flags multiply into combinations nobody tested. Soon a component has branches for isCompact, isDark, and hasIcon together, and a fix for one case breaks another.",
       correction: "Extract shared parts, and let separate components compose them for each case.",
     },
     {
       id: "god-component",
       heading: "Letting one component do everything",
-      problem: "A page component that fetches, filters, formats, and renders is easy to start. Over time, it becomes hard to test or change safely, because every edit risks something unrelated in the same file.",
+      problem:
+        "A page component that fetches, filters, formats, and renders is easy to start. Over time, it becomes hard to test or change safely, because every edit risks something unrelated in the same file.",
       correction: "Split along responsibilities, keeping state at the lowest common parent.",
     },
     {
       id: "wrapper-noise",
       heading: "Creating wrappers that add nothing",
-      problem: "A StyledBox around a single div, or a component that only passes props through, adds one more file to read and one more layer in DevTools without offering any new capability.",
-      correction: "Remove the layer unless it names something meaningful, or enforces a consistent rule.",
+      problem:
+        "A StyledBox around a single div, or a component that only passes props through, adds one more file to read and one more layer in DevTools without offering any new capability.",
+      correction:
+        "Remove the layer unless it names something meaningful, or enforces a consistent rule.",
     },
     {
       id: "inheritance-thinking",
       heading: "Trying to reuse through inheritance",
-      problem: "Developers from class-based backgrounds may reach for a base component to extend. React’s model does not support this well, so shared behavior gets stuck in a hierarchy that is hard to change.",
+      problem:
+        "Developers from class-based backgrounds may reach for a base component to extend. React’s model does not support this well, so shared behavior gets stuck in a hierarchy that is hard to change.",
       correction: "Share UI through composition, and share logic through custom Hooks.",
     },
     {
       id: "premature-abstraction",
       heading: "Abstracting after one use",
-      problem: "Generalizing a component before a second use forces you to guess future needs. The guess is often wrong, which leaves options nobody uses and an abstraction that does not fit the real second case.",
-      correction: "Wait for real repetition, and allow some duplication until the shared shape becomes clear.",
+      problem:
+        "Generalizing a component before a second use forces you to guess future needs. The guess is often wrong, which leaves options nobody uses and an abstraction that does not fit the real second case.",
+      correction:
+        "Wait for real repetition, and allow some duplication until the shared shape becomes clear.",
     },
   ],
   interview: [
     {
       id: "why-composition",
       question: "Why does React favor composition over inheritance?",
-      answer: "Components are functions that return elements, so combining them is natural and explicit. Composition gives reuse without a fragile hierarchy, since behavior and structure stay visible at the call site. Shared logic can go in custom Hooks.",
+      answer:
+        "Components are functions that return elements, so combining them is natural and explicit. Composition gives reuse without a fragile hierarchy, since behavior and structure stay visible at the call site. Shared logic can go in custom Hooks.",
     },
     {
       id: "split-when",
       question: "How do you decide when to split a component?",
-      answer: "When a part has its own clear job, is used in more than one place, or holds logic worth isolating. I also watch for names containing and, or for state that only part of the component uses. I would not split purely to reduce the line count.",
+      answer:
+        "When a part has its own clear job, is used in more than one place, or holds logic worth isolating. I also watch for names containing and, or for state that only part of the component uses. I would not split purely to reduce the line count.",
     },
     {
       id: "boolean-props",
       question: "What is the problem with many boolean props?",
-      answer: "They create combinations that are hard to test, and some make no sense together. The component’s logic becomes tangled with each new flag. Replacing them with composition or a single variant prop often reduces the number of possible states.",
+      answer:
+        "They create combinations that are hard to test, and some make no sense together. The component’s logic becomes tangled with each new flag. Replacing them with composition or a single variant prop often reduces the number of possible states.",
     },
     {
       id: "data-shape",
       question: "How does your data model influence your component structure?",
-      answer: "UI and data often share the same structure, so a component usually maps to one piece of the data. A list of categories with products suggests a table, a category row, and a product row, which makes data flow and naming straightforward.",
+      answer:
+        "UI and data often share the same structure, so a component usually maps to one piece of the data. A list of categories with products suggests a table, a category row, and a product row, which makes data flow and naming straightforward.",
     },
     {
       id: "state-placement-composition",
       question: "Where does state go in a composed feature?",
-      answer: "At the closest common parent of the components that need it. Children then receive values and callbacks. Composition shapes the tree, and state placement follows it. Good placement also limits how much of the tree re-renders on each update.",
+      answer:
+        "At the closest common parent of the components that need it. Children then receive values and callbacks. Composition shapes the tree, and state placement follows it. Good placement also limits how much of the tree re-renders on each update.",
     },
     {
       id: "over-split-cost",
       question: "Can a codebase have too many small components?",
-      answer: "Yes. Reading becomes jumping across files, props are passed through layers that do not use them, and abstractions may lock in the wrong shape. I would rather have a slightly larger component with a clear purpose, and extract it once a real need shows up.",
+      answer:
+        "Yes. Reading becomes jumping across files, props are passed through layers that do not use them, and abstractions may lock in the wrong shape. I would rather have a slightly larger component with a clear purpose, and extract it once a real need shows up.",
     },
   ],
   takeaways: [
@@ -211,7 +239,8 @@ export default function DeleteDialog({ onConfirm, onCancel }: { onConfirm: () =>
     "Extract when there is a real reason, and not just to shorten a file.",
   ],
   quickReview: {
-    definition: "Composition is building features by combining focused components instead of inheriting or configuring through flags.",
+    definition:
+      "Composition is building features by combining focused components instead of inheriting or configuring through flags.",
     keyPoints: [
       "Each component should have a job you can name.",
       "Data shape often suggests component shape.",
@@ -246,12 +275,16 @@ export default function Page() {
       "Creating wrappers that add no capability.",
       "Generalizing before a second use exists.",
     ],
-    interviewTrap: "“Is smaller always better?” No. Over-splitting scatters simple logic. Split when a part has its own purpose.",
+    interviewTrap:
+      "“Is smaller always better?” No. Over-splitting scatters simple logic. Split when a part has its own purpose.",
     takeaway: "Compose small parts until the top level reads like a description of the feature.",
   },
   sources: [
     { label: "Thinking in React", href: "https://react.dev/learn/thinking-in-react" },
     { label: "Your First Component", href: "https://react.dev/learn/your-first-component" },
-    { label: "Passing Props to a Component", href: "https://react.dev/learn/passing-props-to-a-component" },
+    {
+      label: "Passing Props to a Component",
+      href: "https://react.dev/learn/passing-props-to-a-component",
+    },
   ],
-};
+}

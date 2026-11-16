@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -27,7 +27,8 @@ export const lesson: LessonArticle = {
     </header>
   );
 }`,
-          description: "The markup is ordinary JavaScript by the time it runs, so it can read the variables declared above it. Parentheses let the return value span several lines.",
+          description:
+            "The markup is ordinary JavaScript by the time it runs, so it can read the variables declared above it. Parentheses let the return value span several lines.",
         },
       ],
     },
@@ -48,7 +49,7 @@ export const lesson: LessonArticle = {
       heading: "Embedding JavaScript with curly braces",
       paragraphs: [
         "Curly braces open a window back into JavaScript, and any expression can go inside: a variable, a property, or a function call. They work in two places, as text content inside a tag and as an attribute value immediately after the equals sign.",
-        "Quotes and braces mean different things. alt=\"Photo\" passes a string, alt={caption} reads a variable, and alt=\"{caption}\" passes the literal text {caption}. Double curlies are not special syntax either: in style={{ color: \"red\" }}, the outer pair is the JSX brace and the inner pair is an ordinary object.",
+        'Quotes and braces mean different things. alt="Photo" passes a string, alt={caption} reads a variable, and alt="{caption}" passes the literal text {caption}. Double curlies are not special syntax either: in style={{ color: "red" }}, the outer pair is the JSX brace and the inner pair is an ordinary object.',
       ],
       examples: [
         {
@@ -70,10 +71,12 @@ export default function EventCard() {
     </article>
   );
 }`,
-          description: "The text uses a property and a function call. The style prop receives an object with camelCase keys, although a CSS class is usually the better choice for anything beyond a small dynamic value.",
+          description:
+            "The text uses a property and a function call. The style prop receives an object with camelCase keys, although a CSS class is usually the better choice for anything beyond a small dynamic value.",
         },
       ],
-      closing: "Braces cannot name a tag, so <{tag}> does not work. To choose a tag dynamically, store it in a capitalized variable and render that variable as the tag.",
+      closing:
+        "Braces cannot name a tag, so <{tag}> does not work. To choose a tag dynamically, store it in a capitalized variable and render that variable as the tag.",
     },
     {
       id: "when-to-skip-jsx",
@@ -87,58 +90,72 @@ export default function EventCard() {
     {
       id: "adjacent-roots",
       heading: "Returning adjacent tags without a wrapper",
-      problem: "Two sibling tags in a return statement look harmless, but each one compiles to a separate JavaScript object, and a function can only return one value. The compiler reports an error.",
-      correction: "Wrap them in a Fragment when you do not want an extra DOM element, or in a real parent when the layout needs one.",
+      problem:
+        "Two sibling tags in a return statement look harmless, but each one compiles to a separate JavaScript object, and a function can only return one value. The compiler reports an error.",
+      correction:
+        "Wrap them in a Fragment when you do not want an extra DOM element, or in a real parent when the layout needs one.",
     },
     {
       id: "rendering-objects",
       heading: "Rendering an object as text",
-      problem: "Writing {person} inside a heading seems like it should print the person, but React cannot convert an arbitrary object into text. It throws an error saying objects are not valid as a React child.",
-      correction: "Render a specific property, such as {person.name}, or map a collection into elements.",
+      problem:
+        "Writing {person} inside a heading seems like it should print the person, but React cannot convert an arbitrary object into text. It throws an error saying objects are not valid as a React child.",
+      correction:
+        "Render a specific property, such as {person.name}, or map a collection into elements.",
     },
     {
       id: "braces-in-quotes",
       heading: "Putting braces inside quotes",
-      problem: "An attribute such as src=\"{imageUrl}\" looks like interpolation, but quotes create a plain string, so the browser receives the literal characters {imageUrl} and the image fails to load.",
-      correction: "Use braces alone, as in src={imageUrl}. Build combined values with an expression inside the braces.",
+      problem:
+        'An attribute such as src="{imageUrl}" looks like interpolation, but quotes create a plain string, so the browser receives the literal characters {imageUrl} and the image fails to load.',
+      correction:
+        "Use braces alone, as in src={imageUrl}. Build combined values with an expression inside the braces.",
     },
     {
       id: "html-attribute-names",
       heading: "Copying HTML attribute names unchanged",
-      problem: "Pasted HTML often keeps class and for. These collide with JavaScript reserved words, so TypeScript rejects them and React warns in the console, because JSX attributes map to object keys.",
-      correction: "Use className and htmlFor, and write other multi-word attributes in camelCase. A converter can help with large pieces of pasted markup.",
+      problem:
+        "Pasted HTML often keeps class and for. These collide with JavaScript reserved words, so TypeScript rejects them and React warns in the console, because JSX attributes map to object keys.",
+      correction:
+        "Use className and htmlFor, and write other multi-word attributes in camelCase. A converter can help with large pieces of pasted markup.",
     },
   ],
   interview: [
     {
       id: "what-is-jsx",
       question: "What is JSX, and why does React code use it?",
-      answer: "JSX is a syntax extension that lets you write markup inside JavaScript. A compiler turns it into element-creating calls before the code runs. React code uses it because a component’s rendering logic and markup stay together, and nested structure is easier to read than nested function calls.",
+      answer:
+        "JSX is a syntax extension that lets you write markup inside JavaScript. A compiler turns it into element-creating calls before the code runs. React code uses it because a component’s rendering logic and markup stay together, and nested structure is easier to read than nested function calls.",
     },
     {
       id: "jsx-vs-html",
       question: "How does JSX differ from HTML?",
-      answer: "It is stricter and follows JavaScript rules. Every tag must close, a component returns one root, most attributes are camelCase, and class becomes className. Curly braces also embed live JavaScript expressions, which HTML has no equivalent for.",
+      answer:
+        "It is stricter and follows JavaScript rules. Every tag must close, a component returns one root, most attributes are camelCase, and class becomes className. Curly braces also embed live JavaScript expressions, which HTML has no equivalent for.",
     },
     {
       id: "single-root-why",
       question: "Why must a component return a single root element?",
-      answer: "JSX compiles to JavaScript objects, and a function cannot return two values without wrapping them. The usual fix is a Fragment, which groups the elements without adding a node to the DOM.",
+      answer:
+        "JSX compiles to JavaScript objects, and a function cannot return two values without wrapping them. The usual fix is a Fragment, which groups the elements without adding a node to the DOM.",
     },
     {
       id: "double-curlies",
       question: "What do double curly braces mean in JSX?",
-      answer: "They are not special syntax. The outer braces switch into JavaScript, and the inner braces create an object literal. You see this most with the style prop, which takes an object with camelCase keys instead of a CSS string.",
+      answer:
+        "They are not special syntax. The outer braces switch into JavaScript, and the inner braces create an object literal. You see this most with the style prop, which takes an object with camelCase keys instead of a CSS string.",
     },
     {
       id: "jsx-required",
       question: "Can you use React without JSX?",
-      answer: "Yes. JSX is a convenience over element creation, so you can call createElement yourself and get the same element objects. Most projects still use JSX for readability, and it is mainly avoided when a project has no build step.",
+      answer:
+        "Yes. JSX is a convenience over element creation, so you can call createElement yourself and get the same element objects. Most projects still use JSX for readability, and it is mainly avoided when a project has no build step.",
     },
     {
       id: "expressions-only",
       question: "Why can you put a ternary inside JSX braces but not an if statement?",
-      answer: "Braces accept expressions, which produce a value. An if statement is a statement and produces no value to embed. To branch with if, do it above the return and store the result in a variable, or return early.",
+      answer:
+        "Braces accept expressions, which produce a value. An if statement is a statement and produces no value to embed. To branch with if, do it above the return and store the result in a variable, or return early.",
     },
   ],
   takeaways: [
@@ -148,7 +165,8 @@ export default function EventCard() {
     "Objects cannot be rendered directly as children, so render a property or map a collection.",
   ],
   quickReview: {
-    definition: "JSX is markup-like syntax in JavaScript that compiles to element objects before it runs.",
+    definition:
+      "JSX is markup-like syntax in JavaScript that compiles to element objects before it runs.",
     keyPoints: [
       "One root per component, or a Fragment when no wrapper is wanted.",
       "Every tag closes, including <img /> and <br />.",
@@ -172,15 +190,19 @@ export default function EventCard() {
     },
     commonMistakes: [
       "Rendering a whole object, as in {person}, instead of one of its properties.",
-      "Writing src=\"{url}\", which passes literal text rather than the variable.",
+      'Writing src="{url}", which passes literal text rather than the variable.',
       "Keeping HTML’s class and for attributes.",
     ],
-    interviewTrap: "“Is JSX just HTML in JavaScript?” No. It compiles to JavaScript, follows stricter rules, and embeds expressions. React can also be used without it.",
+    interviewTrap:
+      "“Is JSX just HTML in JavaScript?” No. It compiles to JavaScript, follows stricter rules, and embeds expressions. React can also be used without it.",
     takeaway: "Read JSX as JavaScript that describes UI, and its rules stop feeling arbitrary.",
   },
   sources: [
     { label: "Writing Markup with JSX", href: "https://react.dev/learn/writing-markup-with-jsx" },
-    { label: "JavaScript in JSX with Curly Braces", href: "https://react.dev/learn/javascript-in-jsx-with-curly-braces" },
+    {
+      label: "JavaScript in JSX with Curly Braces",
+      href: "https://react.dev/learn/javascript-in-jsx-with-curly-braces",
+    },
     { label: "createElement reference", href: "https://react.dev/reference/react/createElement" },
   ],
-};
+}

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -67,7 +67,8 @@ export default function FeedbackForm() {
     </form>
   );
 }`,
-          description: "The timeout stands in for a real request. isSending is a calculated constant rather than a second piece of state.",
+          description:
+            "The timeout stands in for a real request. isSending is a calculated constant rather than a second piece of state.",
         },
       ],
     },
@@ -105,10 +106,12 @@ export default function PackingSummary() {
     </>
   );
 }`,
-          description: "Neither count is stored. A handler that changes items does not need to remember to update anything else.",
+          description:
+            "Neither count is stored. A handler that changes items does not need to remember to update anything else.",
         },
       ],
-      closing: "If a calculation is genuinely expensive, useMemo can cache it, but it remains derived data rather than state.",
+      closing:
+        "If a calculation is genuinely expensive, useMemo can cache it, but it remains derived data rather than state.",
     },
     {
       id: "avoid-duplication",
@@ -144,7 +147,8 @@ export default function PlanSelect() {
     </>
   );
 }`,
-          description: "The selected plan is always current, because it is looked up from the source each render.",
+          description:
+            "The selected plan is always current, because it is looked up from the source each render.",
         },
       ],
     },
@@ -161,64 +165,78 @@ export default function PlanSelect() {
     {
       id: "contradictory-flags",
       heading: "Using booleans that can contradict each other",
-      problem: "Adding isLoading, isError, and isSuccess as separate state seems natural as needs appear. But nothing prevents two from being true, so one missed setter leaves the UI in a state you never designed.",
+      problem:
+        "Adding isLoading, isError, and isSuccess as separate state seems natural as needs appear. But nothing prevents two from being true, so one missed setter leaves the UI in a state you never designed.",
       correction: "Use one status value, and calculate any booleans from it.",
     },
     {
       id: "storing-derived",
       heading: "Storing what you can calculate",
-      problem: "Keeping fullName in state alongside firstName and lastName means every handler must update three values. Missing one displays stale data, and the extra state adds no information.",
-      correction: "Calculate it during rendering, as in const fullName = firstName + \" \" + lastName.",
+      problem:
+        "Keeping fullName in state alongside firstName and lastName means every handler must update three values. Missing one displays stale data, and the extra state adds no information.",
+      correction:
+        'Calculate it during rendering, as in const fullName = firstName + " " + lastName.',
     },
     {
       id: "mirror-prop",
       heading: "Mirroring a prop in state",
-      problem: "useState(messageColor) only uses the prop on the first render, so later changes from the parent are ignored. The component appears stuck on its first value, which is a confusing bug to find.",
-      correction: "Use the prop directly. If you do want only the initial value, name it initialColor so the intent is clear.",
+      problem:
+        "useState(messageColor) only uses the prop on the first render, so later changes from the parent are ignored. The component appears stuck on its first value, which is a confusing bug to find.",
+      correction:
+        "Use the prop directly. If you do want only the initial value, name it initialColor so the intent is clear.",
     },
     {
       id: "duplicate-object",
       heading: "Keeping the same object in two state variables",
-      problem: "Storing a list and also a selected item object means an edit to the list leaves the selection holding old data. The screen then shows two different versions of one thing.",
+      problem:
+        "Storing a list and also a selected item object means an edit to the list leaves the selection holding old data. The screen then shows two different versions of one thing.",
       correction: "Store the selected ID, and look up the object during rendering.",
     },
     {
       id: "separate-related",
       heading: "Splitting state that always changes together",
-      problem: "Separate x and y variables work, but every handler has to update both, and a forgotten one leaves them mismatched. The reverse mistake also exists: a single object holding unrelated values forces extra copying on each update.",
-      correction: "Group values that change together, and keep unrelated values in separate variables.",
+      problem:
+        "Separate x and y variables work, but every handler has to update both, and a forgotten one leaves them mismatched. The reverse mistake also exists: a single object holding unrelated values forces extra copying on each update.",
+      correction:
+        "Group values that change together, and keep unrelated values in separate variables.",
     },
   ],
   interview: [
     {
       id: "good-structure",
       question: "What makes a good state structure?",
-      answer: "It holds the minimum needed, so nothing can be calculated from anything else, and no values can contradict each other. Related values are grouped, data is not duplicated, and nesting is shallow enough that updates stay simple.",
+      answer:
+        "It holds the minimum needed, so nothing can be calculated from anything else, and no values can contradict each other. Related values are grouped, data is not duplicated, and nesting is shallow enough that updates stay simple.",
     },
     {
       id: "derived-state-q",
       question: "What is derived state, and how should you handle it?",
-      answer: "It is any value calculable from existing state or props. Calculate it during rendering instead of storing it, so it cannot get out of sync. If the calculation is genuinely slow, wrap it in useMemo, which caches it but does not make it state.",
+      answer:
+        "It is any value calculable from existing state or props. Calculate it during rendering instead of storing it, so it cannot get out of sync. If the calculation is genuinely slow, wrap it in useMemo, which caches it but does not make it state.",
     },
     {
       id: "booleans-vs-status",
       question: "Why prefer a single status over several booleans?",
-      answer: "Independent booleans allow impossible combinations, such as sending and sent both being true. A single status can only be one value at a time. You can still calculate readable booleans from it, and those can never disagree.",
+      answer:
+        "Independent booleans allow impossible combinations, such as sending and sent both being true. A single status can only be one value at a time. You can still calculate readable booleans from it, and those can never disagree.",
     },
     {
       id: "selected-object",
       question: "Should you store a selected item as an object or as an ID?",
-      answer: "As an ID. The object already exists in the list, so storing it again creates a duplicate that goes stale when the list changes. Looking it up during rendering always gives the current version.",
+      answer:
+        "As an ID. The object already exists in the list, so storing it again creates a duplicate that goes stale when the list changes. Looking it up during rendering always gives the current version.",
     },
     {
       id: "normalize",
       question: "How would you handle deeply nested state?",
-      answer: "I would normalize it: a flat object keyed by ID, with each entry holding its children’s IDs. Updates then touch only the affected entries. If the nesting is rarely updated, I might leave it as is, and Immer can also reduce the boilerplate.",
+      answer:
+        "I would normalize it: a flat object keyed by ID, with each entry holding its children’s IDs. Updates then touch only the affected entries. If the nesting is rarely updated, I might leave it as is, and Immer can also reduce the boilerplate.",
     },
     {
       id: "mirror-prop-ok",
       question: "Is copying a prop into state ever acceptable?",
-      answer: "Yes, when you deliberately want to ignore later updates, as with an initial value. The convention is to name it initialThing or defaultThing so readers understand. If the state should follow the prop, use the prop directly.",
+      answer:
+        "Yes, when you deliberately want to ignore later updates, as with an initial value. The convention is to name it initialThing or defaultThing so readers understand. If the state should follow the prop, use the prop directly.",
     },
   ],
   takeaways: [
@@ -228,7 +246,8 @@ export default function PlanSelect() {
     "Flatten deep nesting when updates become awkward.",
   ],
   quickReview: {
-    definition: "Good state structure keeps only what cannot be calculated, in a shape that cannot contradict itself.",
+    definition:
+      "Good state structure keeps only what cannot be calculated, in a shape that cannot contradict itself.",
     keyPoints: [
       "Group what changes together, and separate what does not.",
       "One status value beats several booleans.",
@@ -255,12 +274,20 @@ export default function Name() {
       "Storing totals or filtered lists in state.",
       "Holding a selected object alongside its list.",
     ],
-    interviewTrap: "“Should a filtered list be in state, since it changes?” No. It changes because its inputs do, so calculate it from them.",
-    takeaway: "For every piece of state, ask whether it could be calculated or could contradict something else.",
+    interviewTrap:
+      "“Should a filtered list be in state, since it changes?” No. It changes because its inputs do, so calculate it from them.",
+    takeaway:
+      "For every piece of state, ask whether it could be calculated or could contradict something else.",
   },
   sources: [
-    { label: "Choosing the State Structure", href: "https://react.dev/learn/choosing-the-state-structure" },
+    {
+      label: "Choosing the State Structure",
+      href: "https://react.dev/learn/choosing-the-state-structure",
+    },
     { label: "Thinking in React", href: "https://react.dev/learn/thinking-in-react" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
   ],
-};
+}

@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -35,7 +35,8 @@ export default function LessonList() {
     </ul>
   );
 }`,
-          description: "Each list item gets a key from its data, which is how React tells items apart across updates. The next lesson covers keys in depth.",
+          description:
+            "Each list item gets a key from its data, which is how React tells items apart across updates. The next lesson covers keys in depth.",
         },
       ],
     },
@@ -73,7 +74,8 @@ export default function OpenTasks({ tasks }: { tasks: readonly Task[] }) {
     </ul>
   );
 }`,
-          description: "The empty case is handled explicitly, because an empty list would otherwise render as a blank area with no explanation.",
+          description:
+            "The empty case is handled explicitly, because an empty list would otherwise render as a blank area with no explanation.",
         },
       ],
     },
@@ -109,7 +111,8 @@ export default function Glossary({ terms }: { terms: readonly Term[] }) {
     </dl>
   );
 }`,
-          description: "Fragment leaves no trace in the DOM, so dt and dd remain direct children of dl, which the HTML structure requires.",
+          description:
+            "Fragment leaves no trace in the DOM, so dt and dd remain direct children of dl, which the HTML structure requires.",
         },
       ],
     },
@@ -125,53 +128,64 @@ export default function Glossary({ terms }: { terms: readonly Term[] }) {
     {
       id: "missing-return",
       heading: "Forgetting to return from a block-bodied arrow function",
-      problem: "An arrow function with braces, as in item => { <li /> }, needs an explicit return. Without one, every call returns undefined, so the list renders nothing and shows no error.",
+      problem:
+        "An arrow function with braces, as in item => { <li /> }, needs an explicit return. Without one, every call returns undefined, so the list renders nothing and shows no error.",
       correction: "Add return, or use parentheses for an implicit return, as in item => (<li />).",
     },
     {
       id: "missing-keys",
       heading: "Omitting keys",
-      problem: "Elements created by map without a key make React log a warning, and it falls back to matching items by position. When the list changes order, this can attach state to the wrong item.",
+      problem:
+        "Elements created by map without a key make React log a warning, and it falls back to matching items by position. When the list changes order, this can attach state to the wrong item.",
       correction: "Give each element a stable key that comes from the data.",
     },
     {
       id: "key-on-wrong-element",
       heading: "Putting the key on the wrong element",
-      problem: "A key placed on an inner element, such as the li inside a mapped ListItem component, has no effect, because React compares the elements in the array itself. The warning stays, and identity is still positional.",
-      correction: "Put the key on the outermost element returned from the map callback, as in <ListItem key={id} />.",
+      problem:
+        "A key placed on an inner element, such as the li inside a mapped ListItem component, has no effect, because React compares the elements in the array itself. The warning stays, and identity is still positional.",
+      correction:
+        "Put the key on the outermost element returned from the map callback, as in <ListItem key={id} />.",
     },
     {
       id: "sort-mutates",
       heading: "Sorting the original array during rendering",
-      problem: "Array sort and reverse change the array in place. Calling them on props or state during rendering mutates data the component does not own, which breaks purity and can corrupt the source.",
-      correction: "Use toSorted, or copy first with [...items].sort(), so the original stays untouched.",
+      problem:
+        "Array sort and reverse change the array in place. Calling them on props or state during rendering mutates data the component does not own, which breaks purity and can corrupt the source.",
+      correction:
+        "Use toSorted, or copy first with [...items].sort(), so the original stays untouched.",
     },
   ],
   interview: [
     {
       id: "how-to-render-list",
       question: "How do you render a list in React?",
-      answer: "Keep the data in an array and use map to turn each item into an element with a stable key. React renders the resulting array in place. To show a subset, I filter first and calculate the result during rendering.",
+      answer:
+        "Keep the data in an array and use map to turn each item into an element with a stable key. React renders the resulting array in place. To show a subset, I filter first and calculate the result during rendering.",
     },
     {
       id: "why-map-not-foreach",
       question: "Why use map rather than forEach to render a list?",
-      answer: "map returns a new array, and that array is what React renders. forEach returns undefined, so nothing would appear unless you pushed into an array yourself. Pushing to a local array also works, but map is more direct.",
+      answer:
+        "map returns a new array, and that array is what React renders. forEach returns undefined, so nothing would appear unless you pushed into an array yourself. Pushing to a local array also works, but map is more direct.",
     },
     {
       id: "fragment-keys",
       question: "How do you give a key to a group of nodes without adding a wrapper?",
-      answer: "Use the explicit Fragment imported from React, as in <Fragment key={id}>. The shorthand <>...</> cannot take attributes. The Fragment adds no DOM node, which matters inside structures such as dl or table.",
+      answer:
+        "Use the explicit Fragment imported from React, as in <Fragment key={id}>. The shorthand <>...</> cannot take attributes. The Fragment adds no DOM node, which matters inside structures such as dl or table.",
     },
     {
       id: "filtered-list-state",
       question: "Should a filtered list be stored in state?",
-      answer: "Usually not. It can be calculated from the source list and the filter during rendering, so it always stays correct. Storing it creates a second copy that must be kept in sync, and useMemo can cache the calculation if it proves expensive.",
+      answer:
+        "Usually not. It can be calculated from the source list and the filter during rendering, so it always stays correct. Storing it creates a second copy that must be kept in sync, and useMemo can cache the calculation if it proves expensive.",
     },
     {
       id: "long-lists",
       question: "What would you do if a list of many items were slow to render?",
-      answer: "First measure, because the cost may be elsewhere. Then consider pagination or virtualization, which only renders what is visible, and check that each row’s work is reasonable. I would not add memoization before knowing it addresses the actual cost.",
+      answer:
+        "First measure, because the cost may be elsewhere. Then consider pagination or virtualization, which only renders what is visible, and check that each row’s work is reasonable. I would not add memoization before knowing it addresses the actual cost.",
     },
   ],
   takeaways: [
@@ -203,11 +217,12 @@ export default function Glossary({ terms }: { terms: readonly Term[] }) {
       "Placing the key inside the mapped component instead of on it.",
       "Calling sort on the original array while rendering.",
     ],
-    interviewTrap: "“Where does the key go?” On the element returned from map, not on an element inside that component, because React compares the array’s direct items.",
+    interviewTrap:
+      "“Where does the key go?” On the element returned from map, not on an element inside that component, because React compares the array’s direct items.",
     takeaway: "Describe one item, map it over the data, and let the data drive the screen.",
   },
   sources: [
     { label: "Rendering Lists", href: "https://react.dev/learn/rendering-lists" },
     { label: "Keeping Components Pure", href: "https://react.dev/learn/keeping-components-pure" },
   ],
-};
+}

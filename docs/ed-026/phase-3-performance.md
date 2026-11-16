@@ -4,14 +4,14 @@ Fresh measurements after scope cleanup and the confirmed storage fix, against co
 
 The browser records actual parent-frame script bodies, including existing prefetch loads, and compresses each script separately with gzip level 9. These are script-body totals, not network-transfer timing, isolated feature bytes or Core Web Vitals measurements.
 
-| Route | HEAD raw / gzip bytes | Final raw / gzip bytes | Delta raw / gzip bytes |
-| --- | ---: | ---: | ---: |
-| `/progress` | Route did not exist | **575,889 / 174,288** | New route |
-| `/frontend/react/use-ref` | 562,409 / 170,758 | **572,920 / 173,901** | **+10,511 / +3,143** |
-| `/frontend/react/use-state` | 562,409 / 170,758 | **572,920 / 173,901** | **+10,511 / +3,143** |
-| `/frontend/react/introduction-to-react` | 562,409 / 170,758 | **572,920 / 173,901** | **+10,511 / +3,143** |
-| `/practice` | 566,337 / 172,156 | **567,121 / 172,361** | **+784 / +205** |
-| `/practice/react/use-state-counter` | 1,073,707 / 341,622 | **1,084,002 / 344,716** | **+10,295 / +3,094** |
+| Route                                   | HEAD raw / gzip bytes |  Final raw / gzip bytes | Delta raw / gzip bytes |
+| --------------------------------------- | --------------------: | ----------------------: | ---------------------: |
+| `/progress`                             |   Route did not exist |   **575,889 / 174,288** |              New route |
+| `/frontend/react/use-ref`               |     562,409 / 170,758 |   **572,920 / 173,901** |   **+10,511 / +3,143** |
+| `/frontend/react/use-state`             |     562,409 / 170,758 |   **572,920 / 173,901** |   **+10,511 / +3,143** |
+| `/frontend/react/introduction-to-react` |     562,409 / 170,758 |   **572,920 / 173,901** |   **+10,511 / +3,143** |
+| `/practice`                             |     566,337 / 172,156 |   **567,121 / 172,361** |        **+784 / +205** |
+| `/practice/react/use-state-counter`     |   1,073,707 / 341,622 | **1,084,002 / 344,716** |   **+10,295 / +3,094** |
 
 The baseline `/progress` request loads a 404 shell (553,501 / 167,298), not a dashboard. Its numerical shell difference is +22,388 / +6,990; that is not a like-for-like dashboard delta. The table correctly reports the new route total.
 

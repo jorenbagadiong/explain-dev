@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -70,7 +70,8 @@ export default function AddressForm() {
     </form>
   );
 }`,
-          description: "Changing country and fixing city happen in one action, so no render can show a city from the wrong country. An Effect would allow one in between.",
+          description:
+            "Changing country and fixing city happen in one action, so no render can show a city from the wrong country. An Effect would allow one in between.",
         },
       ],
     },
@@ -119,7 +120,8 @@ export default function Expenses() {
     </form>
   );
 }`,
-          description: "Rows have stable IDs rather than indexes, so editing and adding stay correct. total can never be out of date.",
+          description:
+            "Rows have stable IDs rather than indexes, so editing and adding stay correct. total can never be out of date.",
         },
       ],
     },
@@ -169,7 +171,8 @@ export default function Checkout() {
     </form>
   );
 }`,
-          description: "email is above the conditional, so it survives moving between steps. When the step changes, also move focus to the new content’s heading, so keyboard users know something has changed.",
+          description:
+            "email is above the conditional, so it survives moving between steps. When the step changes, also move focus to the new content’s heading, so keyboard users know something has changed.",
         },
       ],
     },
@@ -186,64 +189,78 @@ export default function Checkout() {
     {
       id: "effect-chains",
       heading: "Chaining Effects between fields",
-      problem: "One Effect resets city when country changes, and another updates shipping when city changes. Each runs after a commit, so several renders show inconsistent values, and the sequence becomes hard to follow.",
-      correction: "Handle it in the event handler or a reducer action, and calculate what you can during rendering.",
+      problem:
+        "One Effect resets city when country changes, and another updates shipping when city changes. Each runs after a commit, so several renders show inconsistent values, and the sequence becomes hard to follow.",
+      correction:
+        "Handle it in the event handler or a reducer action, and calculate what you can during rendering.",
     },
     {
       id: "state-in-steps",
       heading: "Keeping each step’s state inside the step",
-      problem: "Local state in a step component is destroyed when the step unmounts. Going back to a previous step shows an empty form, which looks like the application lost the user’s data.",
-      correction: "Lift the values above the step components, or keep all steps mounted and hidden.",
+      problem:
+        "Local state in a step component is destroyed when the step unmounts. Going back to a previous step shows an empty form, which looks like the application lost the user’s data.",
+      correction:
+        "Lift the values above the step components, or keep all steps mounted and hidden.",
     },
     {
       id: "index-rows",
       heading: "Using the index as the key for dynamic rows",
-      problem: "A row list keyed by index misbehaves as soon as a middle row is removed: inputs keep their position while the data shifts, so uncontrolled values and focus attach to the wrong row.",
+      problem:
+        "A row list keyed by index misbehaves as soon as a middle row is removed: inputs keep their position while the data shifts, so uncontrolled values and focus attach to the wrong row.",
       correction: "Give each row a stable ID when it is created.",
     },
     {
       id: "one-state-per-field",
       heading: "Adding dozens of separate state variables",
-      problem: "Twenty useState calls work, but related updates such as a reset then need twenty setters. It is easy to miss one, and that leaves part of the form in its previous state.",
+      problem:
+        "Twenty useState calls work, but related updates such as a reset then need twenty setters. It is easy to miss one, and that leaves part of the form in its previous state.",
       correction: "Use an object or a reducer, with one action for reset.",
     },
     {
       id: "validate-at-end-only",
       heading: "Validating only at the final step",
-      problem: "Discovering on step five that step one has an error sends someone back through the whole form. It also makes the error harder to find, since the field is no longer on screen.",
-      correction: "Validate each step before moving on, and validate everything again on final submit.",
+      problem:
+        "Discovering on step five that step one has an error sends someone back through the whole form. It also makes the error harder to find, since the field is no longer on screen.",
+      correction:
+        "Validate each step before moving on, and validate everything again on final submit.",
     },
   ],
   interview: [
     {
       id: "cf-state",
       question: "How do you manage state in a complex form?",
-      answer: "I start with the shape: what truly is state, and what can be calculated. A reducer suits many related updates, because one action can change several fields consistently. Everything derived, such as totals, is calculated during rendering.",
+      answer:
+        "I start with the shape: what truly is state, and what can be calculated. A reducer suits many related updates, because one action can change several fields consistently. Everything derived, such as totals, is calculated during rendering.",
     },
     {
       id: "cf-dependent",
       question: "How do you handle dependent fields?",
-      answer: "Update them together in the same event handler or reducer action. So choosing a country sets the first valid city at once, and no render ever shows a mismatched pair. An Effect would commit an inconsistent state first and then correct it.",
+      answer:
+        "Update them together in the same event handler or reducer action. So choosing a country sets the first valid city at once, and no render ever shows a mismatched pair. An Effect would commit an inconsistent state first and then correct it.",
     },
     {
       id: "cf-multistep",
       question: "How would you build a multi-step form?",
-      answer: "Keep values in a parent above the steps, since a step’s own state is destroyed on unmount. A step value decides what renders. Validate before moving on and again on submit, show progress, and move focus to the new step’s heading.",
+      answer:
+        "Keep values in a parent above the steps, since a step’s own state is destroyed on unmount. A step value decides what renders. Validate before moving on and again on submit, show progress, and move focus to the new step’s heading.",
     },
     {
       id: "cf-dynamic-rows",
       question: "How do you handle a form with dynamically added rows?",
-      answer: "Store rows as an array of objects with stable IDs created when each is added, and use those as keys. Update them immutably with map and filter. Using the index would attach state and focus to the wrong row after a removal.",
+      answer:
+        "Store rows as an array of objects with stable IDs created when each is added, and use those as keys. Update them immutably with map and filter. Using the index would attach state and focus to the wrong row after a removal.",
     },
     {
       id: "cf-library",
       question: "When would you use a form library?",
-      answer: "When a form has many fields, complex validation shared through schemas, or field arrays, and when subscription-based updates would avoid re-rendering the whole form. For simpler forms, React’s tools are enough, and they do not add a dependency.",
+      answer:
+        "When a form has many fields, complex validation shared through schemas, or field arrays, and when subscription-based updates would avoid re-rendering the whole form. For simpler forms, React’s tools are enough, and they do not add a dependency.",
     },
     {
       id: "cf-performance",
       question: "How do you keep a large controlled form responsive?",
-      answer: "Split it so that each section owns its state, or use uncontrolled inputs where nothing needs the value until submit. Memoizing expensive sections helps after measuring. If typing is slow, finding what re-renders on each keystroke comes first.",
+      answer:
+        "Split it so that each section owns its state, or use uncontrolled inputs where nothing needs the value until submit. Memoizing expensive sections helps after measuring. If typing is slow, finding what re-renders on each keystroke comes first.",
     },
   ],
   takeaways: [
@@ -253,7 +270,8 @@ export default function Checkout() {
     "Give dynamic rows stable IDs.",
   ],
   quickReview: {
-    definition: "Managing a complex form means keeping dependent fields consistent by using a single source of truth and calculated values.",
+    definition:
+      "Managing a complex form means keeping dependent fields consistent by using a single source of truth and calculated values.",
     keyPoints: [
       "One event, one consistent state change.",
       "Avoid chains of Effects between fields.",
@@ -268,7 +286,9 @@ export default function Checkout() {
       code: `function handleCountryChange(country: string) {
   setAddress({ country, city: citiesByCountry[country][0] });
 }`,
-      typecheckContext: { before: `declare const citiesByCountry: Record<string, string[]>;\ndeclare const setAddress: (next: { country: string; city: string }) => void;` },
+      typecheckContext: {
+        before: `declare const citiesByCountry: Record<string, string[]>;\ndeclare const setAddress: (next: { country: string; city: string }) => void;`,
+      },
       description: "One update means no render ever shows a mismatched city.",
     },
     commonMistakes: [
@@ -276,13 +296,23 @@ export default function Checkout() {
       "Holding each step’s state inside the step.",
       "Keying dynamic rows by index.",
     ],
-    interviewTrap: "“Should a city reset in an Effect when the country changes?” No. That renders a mismatch first, so update both in the same event.",
+    interviewTrap:
+      "“Should a city reset in an Effect when the country changes?” No. That renders a mismatch first, so update both in the same event.",
     takeaway: "Complex forms stay simple when each event produces one consistent state.",
   },
   sources: [
-    { label: "Reacting to Input with State", href: "https://react.dev/learn/reacting-to-input-with-state" },
-    { label: "Extracting State Logic into a Reducer", href: "https://react.dev/learn/extracting-state-logic-into-a-reducer" },
-    { label: "You Might Not Need an Effect", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+    {
+      label: "Reacting to Input with State",
+      href: "https://react.dev/learn/reacting-to-input-with-state",
+    },
+    {
+      label: "Extracting State Logic into a Reducer",
+      href: "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+    },
+    {
+      label: "You Might Not Need an Effect",
+      href: "https://react.dev/learn/you-might-not-need-an-effect",
+    },
     { label: "W3C: Forms tutorial", href: "https://www.w3.org/WAI/tutorials/forms/" },
   ],
-};
+}

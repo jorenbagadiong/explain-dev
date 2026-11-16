@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "B",
@@ -65,7 +65,8 @@ export default function SearchBar() {
     </>
   );
 }`,
-          description: "The parent can only focus and clear. Writing to value is safe here, because this input is uncontrolled and React does not manage its value.",
+          description:
+            "The parent can only focus and clear. Writing to value is safe here, because this input is uncontrolled and React does not manage its value.",
         },
       ],
     },
@@ -108,7 +109,8 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
     </section>
   );
 }`,
-          description: "The parent asks for an outcome and does not need to know which nodes are involved.",
+          description:
+            "The parent asks for an outcome and does not need to know which nodes are involved.",
         },
       ],
     },
@@ -123,12 +125,22 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
         {
           id: "good-fit",
           title: "Reasonable uses",
-          items: ["Focusing a field.", "Scrolling to a position.", "Playing or pausing media.", "Starting a one-off animation."],
+          items: [
+            "Focusing a field.",
+            "Scrolling to a position.",
+            "Playing or pausing media.",
+            "Starting a one-off animation.",
+          ],
         },
         {
           id: "poor-fit",
           title: "Prefer a prop",
-          items: ["Opening or closing a dialog.", "Setting a value.", "Choosing a tab.", "Anything that describes what should be on screen."],
+          items: [
+            "Opening or closing a dialog.",
+            "Setting a value.",
+            "Choosing a tab.",
+            "Anything that describes what should be on screen.",
+          ],
         },
       ],
     },
@@ -137,25 +149,30 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
     {
       id: "modal-handle",
       heading: "Exposing state changes through a handle",
-      problem: "modalRef.current.open() seems convenient, but the parent’s state no longer describes the screen. Other components cannot see whether the modal is open, and the imperative calls have to be kept in step with everything else.",
+      problem:
+        "modalRef.current.open() seems convenient, but the parent’s state no longer describes the screen. Other components cannot see whether the modal is open, and the imperative calls have to be kept in step with everything else.",
       correction: "Use a prop such as isOpen, and let the parent’s state drive it.",
     },
     {
       id: "expecting-dom-node",
       heading: "Expecting the ref to hold a DOM node",
-      problem: "Once a component uses a handle, the parent’s ref holds your object, not the node. Calling ref.current.getBoundingClientRect() fails unless you exposed it, which is confusing if you expected a normal DOM ref.",
-      correction: "Add the method you need to the handle, and describe the handle in a TypeScript interface.",
+      problem:
+        "Once a component uses a handle, the parent’s ref holds your object, not the node. Calling ref.current.getBoundingClientRect() fails unless you exposed it, which is confusing if you expected a normal DOM ref.",
+      correction:
+        "Add the method you need to the handle, and describe the handle in a TypeScript interface.",
     },
     {
       id: "missing-deps",
       heading: "Omitting dependencies the handle uses",
-      problem: "A handle method that reads a prop but has an empty dependency array keeps seeing the value from its first creation. The stale behavior only appears after that prop changes, so it can be hard to spot.",
+      problem:
+        "A handle method that reads a prop but has an empty dependency array keeps seeing the value from its first creation. The stale behavior only appears after that prop changes, so it can be hard to spot.",
       correction: "List every reactive value used by createHandle, and let the lint rule check it.",
     },
     {
       id: "using-forward-ref-new",
       heading: "Reaching for forwardRef in new React 19 code",
-      problem: "Many older examples wrap components in forwardRef. That is no longer necessary in React 19 and only adds a layer, though existing code that uses it keeps working.",
+      problem:
+        "Many older examples wrap components in forwardRef. That is no longer necessary in React 19 and only adds a layer, though existing code that uses it keeps working.",
       correction: "Accept ref as a prop in new components.",
     },
   ],
@@ -163,27 +180,32 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
     {
       id: "uih-what",
       question: "What does useImperativeHandle do?",
-      answer: "It customizes the value a parent receives through a ref. Rather than the DOM node, the parent gets an object you define with chosen methods. That lets a component keep its node private and expose only a small, purposeful interface.",
+      answer:
+        "It customizes the value a parent receives through a ref. Rather than the DOM node, the parent gets an object you define with chosen methods. That lets a component keep its node private and expose only a small, purposeful interface.",
     },
     {
       id: "uih-why-not-direct",
       question: "Why not just pass the ref to the DOM element?",
-      answer: "Often that is fine. But it gives the parent the whole node, which it could use to change anything. A handle limits the interface, so the component can change its internals freely, and it can offer methods that coordinate several nodes.",
+      answer:
+        "Often that is fine. But it gives the parent the whole node, which it could use to change anything. A handle limits the interface, so the component can change its internals freely, and it can offer methods that coordinate several nodes.",
     },
     {
       id: "uih-prop-instead",
       question: "When should you use a prop instead?",
-      answer: "Whenever the behavior can be described declaratively. Opening a modal should be an isOpen prop, since the parent’s state then fully describes the UI. Handles are for commands with no declarative form, such as focusing or scrolling.",
+      answer:
+        "Whenever the behavior can be described declaratively. Opening a modal should be an isOpen prop, since the parent’s state then fully describes the UI. Handles are for commands with no declarative form, such as focusing or scrolling.",
     },
     {
       id: "uih-react19",
       question: "How did React 19 change how you use this Hook?",
-      answer: "ref became a regular prop for function components, so you destructure it and pass it to useImperativeHandle. Before that, you wrapped the component in forwardRef to receive it. Old code still works, but new code does not need the wrapper.",
+      answer:
+        "ref became a regular prop for function components, so you destructure it and pass it to useImperativeHandle. Before that, you wrapped the component in forwardRef to receive it. Old code still works, but new code does not need the wrapper.",
     },
     {
       id: "uih-deps",
       question: "What happens if you omit the dependencies argument?",
-      answer: "createHandle runs again after each render, and the new object is assigned to the ref. With an array, it re-runs only when a dependency changes under Object.is. Listing them correctly keeps methods from reading stale props.",
+      answer:
+        "createHandle runs again after each render, and the new object is assigned to the ref. With an array, it re-runs only when a dependency changes under Object.is. Listing them correctly keeps methods from reading stale props.",
     },
   ],
   takeaways: [
@@ -193,7 +215,8 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
     "If it can be a prop, make it a prop.",
   ],
   quickReview: {
-    definition: "useImperativeHandle defines the object a parent receives through a ref, in place of the DOM node.",
+    definition:
+      "useImperativeHandle defines the object a parent receives through a ref, in place of the DOM node.",
     keyPoints: [
       "useImperativeHandle(ref, createHandle, dependencies).",
       "It suits focus, scroll, animation, and selection.",
@@ -208,7 +231,10 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
       code: `useImperativeHandle(ref, () => ({
   focus: () => inputRef.current?.focus(),
 }), []);`,
-      typecheckContext: { before: `import { useImperativeHandle, useRef, type Ref } from "react";\nexport function Example({ ref }: { ref?: Ref<{ focus: () => void }> }) {\nconst inputRef = useRef<HTMLInputElement>(null);`, after: "return <input ref={inputRef} />;\n}" },
+      typecheckContext: {
+        before: `import { useImperativeHandle, useRef, type Ref } from "react";\nexport function Example({ ref }: { ref?: Ref<{ focus: () => void }> }) {\nconst inputRef = useRef<HTMLInputElement>(null);`,
+        after: "return <input ref={inputRef} />;\n}",
+      },
       description: "The parent gets a focus method and nothing else.",
     },
     commonMistakes: [
@@ -216,11 +242,15 @@ export default function Post({ ref }: { ref?: Ref<PostHandle> }) {
       "Expecting a DOM node from the ref.",
       "Leaving out dependencies that the handle uses.",
     ],
-    interviewTrap: "“Is an imperative handle a good way to control a modal?” Usually not. An isOpen prop keeps the state visible and declarative.",
+    interviewTrap:
+      "“Is an imperative handle a good way to control a modal?” Usually not. An isOpen prop keeps the state visible and declarative.",
     takeaway: "Keep handles small, and use them only for true commands.",
   },
   sources: [
-    { label: "useImperativeHandle reference", href: "https://react.dev/reference/react/useImperativeHandle" },
+    {
+      label: "useImperativeHandle reference",
+      href: "https://react.dev/reference/react/useImperativeHandle",
+    },
     { label: "useRef reference", href: "https://react.dev/reference/react/useRef" },
   ],
-};
+}

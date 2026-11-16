@@ -1,4 +1,4 @@
-import type { LessonArticle } from "@/content/react/article-types";
+import type { LessonArticle } from "@/content/react/article-types"
 
 export const lesson: LessonArticle = {
   tier: "A",
@@ -37,7 +37,8 @@ export default function MoveButton() {
     </button>
   );
 }`,
-          description: "The setter receives a new object, so React knows to render. The spread keeps y as it was.",
+          description:
+            "The setter receives a new object, so React knows to render. The spread keeps y as it was.",
         },
       ],
     },
@@ -75,7 +76,8 @@ export default function ProfileForm() {
     </form>
   );
 }`,
-          description: "The name attribute decides which key is overridden, and the spread keeps the other field.",
+          description:
+            "The name attribute decides which key is overridden, and the spread keeps the other field.",
         },
       ],
     },
@@ -115,10 +117,12 @@ export default function CityPicker() {
     </button>
   );
 }`,
-          description: "Both the outer object and the address are new. Deeply nested state gets verbose, which often signals that the state shape should be flatter.",
+          description:
+            "Both the outer object and the address are new. Deeply nested state gets verbose, which often signals that the state shape should be flatter.",
         },
       ],
-      closing: "If nested updates are frequent, flatten the state or consider the separate Immer library, whose use-immer package lets you write mutating-style code that produces a new object. It is optional and not part of React.",
+      closing:
+        "If nested updates are frequent, flatten the state or consider the separate Immer library, whose use-immer package lets you write mutating-style code that produces a new object. It is optional and not part of React.",
     },
     {
       id: "why-immutability",
@@ -136,53 +140,65 @@ export default function CityPicker() {
     {
       id: "direct-mutation",
       heading: "Changing a property and calling the setter with the same object",
-      problem: "user.name = \"Ana\" followed by setUser(user) looks complete. But the reference has not changed, so React compares it with Object.is, sees no difference, and may skip the render entirely.",
-      correction: "Pass a new object, such as setUser({ ...user, name: \"Ana\" }).",
+      problem:
+        'user.name = "Ana" followed by setUser(user) looks complete. But the reference has not changed, so React compares it with Object.is, sees no difference, and may skip the render entirely.',
+      correction: 'Pass a new object, such as setUser({ ...user, name: "Ana" }).',
     },
     {
       id: "shallow-copy-trap",
       heading: "Assuming spread copies deeply",
-      problem: "const next = { ...person } followed by next.address.city = \"Davao\" appears safe. But next.address is the same object as person.address, so the old state has been mutated too, which can break earlier renders and history.",
-      correction: "Copy each level you change, or use structuredClone only if you truly need a full deep copy.",
+      problem:
+        'const next = { ...person } followed by next.address.city = "Davao" appears safe. But next.address is the same object as person.address, so the old state has been mutated too, which can break earlier renders and history.',
+      correction:
+        "Copy each level you change, or use structuredClone only if you truly need a full deep copy.",
     },
     {
       id: "partial-update",
       heading: "Passing only the changed field",
-      problem: "Class components merged state updates, so setProfile({ firstName }) may look right. useState replaces the whole value, so the other fields vanish and controlled inputs can break.",
-      correction: "Spread the previous object first, or keep unrelated values in separate state variables.",
+      problem:
+        "Class components merged state updates, so setProfile({ firstName }) may look right. useState replaces the whole value, so the other fields vanish and controlled inputs can break.",
+      correction:
+        "Spread the previous object first, or keep unrelated values in separate state variables.",
     },
     {
       id: "deep-nesting",
       heading: "Keeping unnecessarily deep state",
-      problem: "A tree of nested objects makes every update long and easy to get wrong. Each level must be copied, so a small change takes many lines, and mistakes in those copies produce silent mutation.",
-      correction: "Flatten the state, usually by storing items by ID, or use a reducer to centralize the update logic.",
+      problem:
+        "A tree of nested objects makes every update long and easy to get wrong. Each level must be copied, so a small change takes many lines, and mistakes in those copies produce silent mutation.",
+      correction:
+        "Flatten the state, usually by storing items by ID, or use a reducer to centralize the update logic.",
     },
   ],
   interview: [
     {
       id: "why-not-mutate",
       question: "Why shouldn’t you mutate an object in React state?",
-      answer: "React decides whether state changed by comparing references with Object.is. A mutated object has the same reference, so the update can be skipped. It also changes data earlier renders rely on, which undermines snapshots and any comparison based on identity.",
+      answer:
+        "React decides whether state changed by comparing references with Object.is. A mutated object has the same reference, so the update can be skipped. It also changes data earlier renders rely on, which undermines snapshots and any comparison based on identity.",
     },
     {
       id: "spread-shallow",
       question: "What does it mean that spread is shallow?",
-      answer: "It copies one level of properties. Nested objects are copied by reference, so the new and old objects share them. Changing a nested value requires copying each level along the path to that value.",
+      answer:
+        "It copies one level of properties. Nested objects are copied by reference, so the new and old objects share them. Changing a nested value requires copying each level along the path to that value.",
     },
     {
       id: "nested-update-q",
       question: "How do you update a deeply nested value in state?",
-      answer: "Copy from the top down: spread the outer object, then spread each nested object on the way to the change. If that gets unwieldy, I would flatten the state, use a reducer, or use Immer, which is a separate library.",
+      answer:
+        "Copy from the top down: spread the outer object, then spread each nested object on the way to the change. If that gets unwieldy, I would flatten the state, use a reducer, or use Immer, which is a separate library.",
     },
     {
       id: "local-mutation-allowed",
       question: "Is mutating an object ever acceptable in an event handler?",
-      answer: "Yes, if you created the object just now and nothing else references it, such as building a new object before passing it to the setter. The rule is about objects already in state, because other renders may depend on those.",
+      answer:
+        "Yes, if you created the object just now and nothing else references it, such as building a new object before passing it to the setter. The rule is about objects already in state, because other renders may depend on those.",
     },
     {
       id: "setstate-merge",
       question: "Does useState merge objects like class setState did?",
-      answer: "No, it replaces the value entirely. Passing only one field discards the others. This is why object updates spread the previous value first, and it is a reason to split unrelated values into separate state variables.",
+      answer:
+        "No, it replaces the value entirely. Passing only one field discards the others. This is why object updates spread the previous value first, and it is a reason to split unrelated values into separate state variables.",
     },
   ],
   takeaways: [
@@ -192,7 +208,8 @@ export default function CityPicker() {
     "Deep nesting is often a sign to flatten the state shape.",
   ],
   quickReview: {
-    definition: "Updating an object immutably means creating a changed copy and passing it to the setter, leaving the old object untouched.",
+    definition:
+      "Updating an object immutably means creating a changed copy and passing it to the setter, leaving the old object untouched.",
     keyPoints: [
       "React compares references with Object.is.",
       "Spread is shallow, and nested objects stay shared.",
@@ -208,19 +225,26 @@ export default function CityPicker() {
   ...person,
   address: { ...person.address, city: "Davao" },
 });`,
-      typecheckContext: { before: `type Person = { name: string; address: { city: string } };\ndeclare const person: Person;\ndeclare const setPerson: (next: Person) => void;` },
-      description: "The outer object and the address are both new, and everything else carries over.",
+      typecheckContext: {
+        before: `type Person = { name: string; address: { city: string } };\ndeclare const person: Person;\ndeclare const setPerson: (next: Person) => void;`,
+      },
+      description:
+        "The outer object and the address are both new, and everything else carries over.",
     },
     commonMistakes: [
       "Mutating a property, then passing the same object to the setter.",
       "Assuming spread makes a deep copy.",
       "Passing only one field, as if useState merged updates.",
     ],
-    interviewTrap: "“Does { ...person } copy the address too?” No. It copies the reference, so changing next.address.city also changes the old state.",
+    interviewTrap:
+      "“Does { ...person } copy the address too?” No. It copies the reference, so changing next.address.city also changes the old state.",
     takeaway: "If a value is in state, do not change it. Make a new one.",
   },
   sources: [
-    { label: "Updating Objects in State", href: "https://react.dev/learn/updating-objects-in-state" },
+    {
+      label: "Updating Objects in State",
+      href: "https://react.dev/learn/updating-objects-in-state",
+    },
     { label: "useState reference", href: "https://react.dev/reference/react/useState" },
   ],
-};
+}
