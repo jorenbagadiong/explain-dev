@@ -54,8 +54,8 @@ describe("useState counter practice page", () => {
     const notice = html.match(/<aside\b[^>]*data-lab-limitations=""[^>]*>([\s\S]*?)<\/aside>/)![1]
     expect(notice).toContain("Research prototype.")
     expect(notice).toContain("TypeScript types are removed, not checked.")
-    expect(notice).toContain("Network requests are blocked.")
-    expect(notice).toContain("Drafts and progress are stored only in this browser")
+    expect(notice).toContain("Sandbox networking is restricted")
+    expect(notice).toContain("Drafts and learning progress are saved in this browser")
   })
 
   it("passes the starter file to the lazily loaded workspace", () => {
