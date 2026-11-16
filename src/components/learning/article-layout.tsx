@@ -7,6 +7,7 @@ import { ArticleModes } from "@/components/learning/article-modes";
 import { InterviewPanel, QuickReviewPanel } from "@/components/learning/article-panels";
 import { CodeBlock } from "@/components/learning/code-block";
 import { LessonPractice } from "@/components/learning/lesson-practice";
+import { LessonActivityControl } from "@/components/learning/lesson-activity-control";
 import { categories } from "@/components/navigation/categories";
 import type { ArticleSection as SectionContent, ArticleSource, ArticleQuickReview, CodeExample, ComparisonColumn, InterviewQuestion } from "@/content/react/article-types";
 import { frontendTechnologies } from "@/lib/learning/frontend-technologies";
@@ -64,6 +65,7 @@ export function ArticleLayout({ topic, heading, eyebrow, sections, sources, quic
           review={<QuickReviewPanel review={quickReview} />}
           interview={<InterviewPanel questions={questions} />}
         />
+        <LessonActivityControl lessonId={topic.id} />
         <footer className="mt-12 border-t pt-6">
           <h2 className="text-lg font-semibold">Continue with the official React documentation</h2>
           <ul className="mt-3 flex flex-wrap gap-x-6">{sources.map((source) => <li key={source.href}><a href={source.href} className="inline-flex min-h-11 items-center rounded-md py-2 text-sm text-primary underline underline-offset-4">{source.label}</a></li>)}</ul>

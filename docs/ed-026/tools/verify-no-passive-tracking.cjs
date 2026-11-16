@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-// ED-026 Phase 2: browsing never records lesson activity, and no existing page ships the new modules.
+// ED-026: browsing never records activity; Phase 3 explicitly ships only the lesson control.
 // Run against a production build (any profile): yarn build && yarn start -p 3118
 //   ENGINE=chromium|firefox node docs/ed-026/tools/verify-no-passive-tracking.cjs
 // Reports go to OUT (default /tmp/explain-dev-ed026). Fresh browser contexts only.
@@ -10,7 +10,8 @@ const base = process.env.BASE || "http://localhost:3118";
 const out = `${process.env.OUT || "/tmp/explain-dev-ed026"}/${engine}`;
 const report = { engine, checks: [], errors: [] };
 const check = (name, passed, evidence) => { report.checks.push({ name, passed: Boolean(passed), evidence }); if (!passed) console.log("FAIL", name, JSON.stringify(evidence)); };
-const MARKERS = ["explain-dev:v1:lesson-activity", "explain-dev-backup", "no-restorable-data"];
+// Phase 3 intentionally ships a small explicit lesson control; backup/restore must remain absent.
+const MARKERS = ["explain-dev-backup", "no-restorable-data"];
 const lessons = ["/frontend/react/use-state", "/frontend/react/introduction-to-react", "/frontend/react/use-ref", "/frontend/react/rendering-lists"];
 
 (async () => {
@@ -61,7 +62,7 @@ const lessons = ["/frontend/react/use-state", "/frontend/react/introduction-to-r
     const keys = await page.evaluate(() => Object.keys(window.localStorage));
     check("no Explain Dev keys exist after browsing", !keys.some((key) => key.startsWith("explain-dev:")), keys);
     const shipped = [...scripts].filter(([, body]) => MARKERS.some((marker) => body.includes(marker))).map(([url]) => url);
-    check(`no loaded script (${scripts.size}) contains lesson-activity or backup code`, scripts.size > 0 && shipped.length === 0, shipped);
+    check(`no loaded script (${scripts.size}) contains backup or restore code`, scripts.size > 0 && shipped.length === 0, shipped);
     check("no application errors", report.errors.length === 0, report.errors);
     report.visited = visited;
     await context.close();

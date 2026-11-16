@@ -76,10 +76,19 @@ describe("Coding Lab lazy-loading boundary", () => {
       .filter((file) => /^\s*["']use client["']/.test(readFileSync(file, "utf8")));
     for (const file of clientFiles) expect(reachable(file).files, path.relative(src, file)).not.toContain("lib/progress/catalog.ts");
   });
-  it("adds no lesson-activity or backup code to existing pages until a page opts in", () => {
+  it("keeps dashboard, backup and restore code out of existing lesson and Practice pages", () => {
     for (const entry of ordinaryEntries) {
       const { files } = reachable(entry);
-      expect(files.filter((file) => file.startsWith("lib/progress/") || file === "lib/storage/lesson-activity.ts"), path.relative(src, entry)).toEqual([]);
+      expect(files.filter((file) => file.startsWith("lib/progress/") || file === "components/progress/progress-dashboard.tsx"), path.relative(src, entry)).toEqual([]);
+    }
+  });
+
+  it.each(["components/progress/progress-dashboard.tsx", "components/learning/lesson-activity-control.tsx"])("%s never reaches execution or grading code", (entry) => {
+    const { files, packages } = reachable(path.join(src, entry));
+    expect(packages.filter((name) => SANDBOX_PACKAGES.test(name))).toEqual([]);
+    expect(files.filter((file) => LAB_MODULES.some((module) => file.startsWith(module)))).toEqual([]);
+    for (const forbidden of ["lib/progress/catalog.ts", "lib/progress/backup.ts", "lib/progress/restore.ts", "lib/lab/grading.ts", "lib/lab/challenges.ts"]) {
+      expect(files).not.toContain(forbidden);
     }
   });
 

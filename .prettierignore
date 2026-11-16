@@ -1,0 +1,33 @@
+# Dependencies, generated files and environment-specific declarations.
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+yarn.lock
+public/lab-runtime/runtime.js
+.agents/
+.codex/
+.aws/
+
+# Historical audit evidence (including the protected ED-023 artifacts).
+docs/**
+!docs/ed-026/
+docs/ed-026/**
+!docs/ed-026/phase-3-*.md
+!docs/ed-026/tools/
+docs/ed-026/tools/**
+!docs/ed-026/tools/verify-phase3.cjs
+
+# Audited execution, grading, storage and release boundaries stay byte-identical.
+src/lab-runtime/
+src/lib/lab/
+src/content/labs/
+src/lib/security/
+src/lib/storage/challenge-progress.ts
+src/lib/storage/preferences.ts
+preview-host/
+scripts/
+next.config.ts
+vite.lab-runtime.config.mts

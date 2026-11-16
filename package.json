@@ -18,6 +18,8 @@
     "release:smoke": "node scripts/release/smoke-test.mjs",
     "preview-host": "node scripts/preview-host-server.mjs",
     "start": "next start",
+    "format": "prettier --write .prettierrc.json src/app/progress/page.tsx src/components/progress src/components/learning/lesson-activity-control.tsx src/lib/progress/dashboard-summary.ts src/lib/progress/dashboard-summary.test.ts src/lib/storage/local-environment.test.ts docs/ed-026/tools/verify-phase3.cjs",
+    "format:check": "prettier --check .prettierrc.json src/app/progress/page.tsx src/components/progress src/components/learning/lesson-activity-control.tsx src/lib/progress/dashboard-summary.ts src/lib/progress/dashboard-summary.test.ts src/lib/storage/local-environment.test.ts docs/ed-026/tools/verify-phase3.cjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
@@ -51,6 +53,7 @@
     "eslint": "9",
     "eslint-config-next": "^16.4.5",
     "postcss": "^8.5.32",
+    "prettier": "3.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.0",
     "vite": "^8.3.6",

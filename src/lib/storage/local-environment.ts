@@ -22,6 +22,22 @@ export function browserProgressEnvironment(): LocalProgressEnvironment {
   return { storage: () => window.localStorage, locks, now: () => new Date() };
 }
 
+/** Finish the current task while retaining the lock. Firefox can keep a
+ * localStorage snapshot until the task ends, independently of Web Lock delivery.
+ * A microtask (Promise.resolve) does not checkpoint that snapshot.
+ */
+function storageTaskBoundary(): Promise<void> {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = () => {
+      channel.port1.close();
+      channel.port2.close();
+      resolve();
+    };
+    channel.port2.postMessage(null);
+  });
+}
+
 export type LockOutcome<T> = { held: true; value: T } | { held: false; lockName: string };
 
 /**
@@ -31,7 +47,14 @@ export type LockOutcome<T> = { held: true; value: T } | { held: false; lockName:
 export async function withExclusiveLocks<T>(locks: LockRequester, names: readonly string[], task: () => Promise<T> | T): Promise<LockOutcome<T>> {
   const ordered = [...new Set(names)].sort();
   const step = async (index: number): Promise<LockOutcome<T>> => {
-    if (index === ordered.length) return { held: true, value: await task() };
+    if (index === ordered.length) {
+      if (!ordered.length) return { held: true, value: await task() };
+      // Read on a fresh task, then checkpoint writes/rollback before releasing
+      // any lock. Revision checks still reject stale callers; no unlocked retry.
+      await storageTaskBoundary();
+      try { return { held: true, value: await task() }; }
+      finally { await storageTaskBoundary(); }
+    }
     return locks.request(ordered[index], { ifAvailable: true }, (lock) => (lock ? step(index + 1) : { held: false, lockName: ordered[index] }));
   };
   return step(0);

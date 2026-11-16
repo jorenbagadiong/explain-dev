@@ -66,12 +66,16 @@ If a deployment reports `STATIC_BUILD_NO_OUT_DIR` for `dist`, check the framewor
 ## Commands
 
 ```sh
+yarn format     # Format only the approved new Phase 3 files
+yarn format:check # Check those files using semi: false
 yarn lint       # Next.js ESLint rules; warnings fail the check
 yarn typecheck  # Strict TypeScript checking
 yarn test       # Run storage, registry, navigation, and rendering tests once
 yarn build     # Production build
 yarn start     # Serve the production build after yarn build
 ```
+
+Prettier is pinned as a development dependency with `semi: false`. Formatting commands are scoped to new Phase 3 files. Existing mixed integration files retain their baseline style to keep the feature diff small; a repository-wide Prettier check would flag that legacy formatting and is deliberately not used. Historical QA and audited runtime/security files remain protected.
 
 ## Stack and structure
 

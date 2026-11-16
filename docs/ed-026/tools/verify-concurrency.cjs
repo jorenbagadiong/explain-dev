@@ -8,6 +8,8 @@ const engine = process.env.ENGINE || "chromium", root = process.cwd();
 const out = path.join(process.env.OUT || "/tmp/explain-dev-ed026-final-audit", engine, "concurrency");
 fs.mkdirSync(out, { recursive: true });
 const report = { engine, checks: [], errors: [], realWebLocks: false };
+const raceRepeats = Number(process.env.RACE_REPEATS || 1);
+if (!Number.isSafeInteger(raceRepeats) || raceRepeats < 1 || raceRepeats > 10_000) throw new Error("RACE_REPEATS must be an integer from 1 to 10000");
 const check = (name, passed, evidence) => { report.checks.push({ name, passed: Boolean(passed), evidence }); if (!passed) console.log("FAIL", name, JSON.stringify(evidence)); };
 const source = (catalogData) => `
 import * as activity from "@/lib/storage/lesson-activity";
@@ -71,17 +73,22 @@ async function run(browser, url, bundle) {
   report.realWebLocks = await a.evaluate(() => isSecureContext && typeof navigator.locks?.request === "function");
   check("real native Web Locks available on the isolated loopback origin", report.realWebLocks);
   if (!report.realWebLocks) throw new Error("Real Web Locks unavailable; audit cannot be substituted with fake locks");
-  const reset = () => a.evaluate(() => window.__ED026.reset());
+  // Direct fixture removal is outside the service lock. Synchronize both views
+  // before racing writers; likewise observe committed state on the retrying tab.
+  const reset = async () => {
+    await a.evaluate(() => window.__ED026.reset());
+    await Promise.all([a,b].map(page => page.waitForFunction(() => window.__ED026.raw() === null)));
+  };
   const act = (page, type, lessonId, revision, noLocks = false) => page.evaluate(([type,id,rev,noLocks]) => window.__ED026.act(type,id,rev,noLocks), [type,lessonId,revision,noLocks]);
   const snap = page => page.evaluate(() => window.__ED026.snapshot());
   const key = await a.evaluate(() => window.__ED026.key), counterKey = await a.evaluate(() => window.__ED026.counterKey);
 
-  for (const [label, ids, type] of [["different lessons",["use-state","use-effect"],"start"],["same lesson starts",["use-state","use-state"],"start"],["same lesson completion",["use-state","use-state"],"complete"]]) {
+  for (const [label, ids, type] of [...Array.from({ length: raceRepeats }, (_,i)=>["different lessons "+(i+1),["use-state","use-effect"],"start"]),["same lesson starts",["use-state","use-state"],"start"],["same lesson completion",["use-state","use-state"],"complete"]]) {
     await reset();
     const results = await Promise.all([act(a,type,ids[0],0),act(b,type,ids[1],0)]);
     const success = results.filter(r => r.ok), failure = results.find(r => !r.ok);
     check(label+": one writer succeeds and the stale/concurrent writer fails explicitly", success.length===1&&failure&&["locked","conflict"].includes(failure.error),results);
-    if(ids[0]!==ids[1]) { const failed=results[0].ok?1:0;const head=await snap(a);const retry=await act(failed?b:a,type,ids[failed],head.writeRevision);const latest=await snap(a);check("fresh explicit retry preserves both different-lesson actions",retry.ok&&latest.lessons.length===2&&latest.writeRevision===2,latest); }
+    if(ids[0]!==ids[1]) { const failed=results[0].ok?1:0;await Promise.all([a,b].map(page=>page.waitForFunction(()=>window.__ED026.snapshot().writeRevision===1)));const retryPage=failed?b:a;const head=await snap(retryPage);const retry=await act(retryPage,type,ids[failed],head.writeRevision);if(retry.ok)await Promise.all([a,b].map(page=>page.waitForFunction(()=>{const s=window.__ED026.snapshot();return s.writeRevision===2&&s.lessons.length===2})));const latest=await snap(a);check("fresh explicit retry preserves both different-lesson actions",retry.ok&&latest.lessons.length===2&&latest.writeRevision===2,latest); }
   }
 
   await reset(); await act(a,"start","use-state",0);

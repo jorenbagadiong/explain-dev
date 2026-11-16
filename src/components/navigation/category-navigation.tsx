@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FlaskConical, House } from "lucide-react";
+import { FlaskConical, House, ListChecks } from "lucide-react";
 
 import { PRACTICE_HREF } from "@/lib/lab/practice-route";
 import type { ReactLessonNavigationData } from "@/lib/learning/react-navigation";
@@ -45,6 +45,18 @@ export function CategoryNavigation({ lessonNavigation, onNavigate }: {
           <span className={styles.label}>Practice</span>
           <span className={styles.status}>Coding Lab prototype</span>
         </span>
+      </Link>
+      <Link
+        data-progress-link=""
+        href="/progress"
+        prefetch={false}
+        aria-current={pathname === "/progress" ? "page" : undefined}
+        data-route-match={pathname === "/progress" ? "exact" : undefined}
+        onClick={onNavigate}
+        className={`${styles.link} mt-1.5`}
+      >
+        <span className={styles.icon} aria-hidden="true"><ListChecks className="size-4" /></span>
+        <span className={styles.label}>Your Progress</span>
       </Link>
       <p className={styles.sectionLabel}>Learning categories</p>
       <ul className={styles.list}>
